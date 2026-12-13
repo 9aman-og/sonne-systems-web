@@ -1,106 +1,133 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Sonne Systems</title>
-  <meta name="description" content="Sonne Systems research into AI that learns over time, brain-inspired computing, and guarantees that state exactly where they stop.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030406">
+<meta name="description" content="Explore continual learning, world models, spiking neural networks and computer vision.">
+<title>Research | Sonne Systems</title><script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
   <link rel="canonical" href="https://sonnesystems.com/research.html">
-  <meta name="theme-color" content="#08090d">
-  <meta name="robots" content="index, follow, max-image-preview:large"><meta name="application-name" content="Sonne Systems"><meta name="apple-mobile-web-app-title" content="Sonne Systems">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/assets/SonneSystemsCompanyLogo.svg" color="#08090d"><link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Sonne Systems"><meta property="og:locale" content="en_US"><meta property="og:title" content="Research | Sonne Systems"><meta property="og:description" content="Controlled experiments for adaptive, sparse, and trustworthy AI."><meta property="og:url" content="https://sonnesystems.com/research.html"><meta property="og:image" content="https://sonnesystems.com/assets/og.png?v=brand4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sonne Systems radial mark and wordmark">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Research | Sonne Systems"><meta name="twitter:description" content="Controlled experiments for adaptive, sparse, and trustworthy AI."><meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4"><meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://sonnesystems.com/research.html#webpage","url":"https://sonnesystems.com/research.html","name":"Research | Sonne Systems","description":"Sonne Systems research into AI that learns over time, brain-inspired computing, and carefully limited robustness guarantees.","isPartOf":{"@id":"https://sonnesystems.com/#website"},"about":{"@id":"https://sonnesystems.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sonnesystems.com/assets/og.png","width":1200,"height":630},"inLanguage":"en"}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=clear9"><link rel="stylesheet" href="/css/studio.css?v=1"><script defer src="js/site.js?v=studio1"></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="Sonne Systems">
+  <meta name="apple-mobile-web-app-title" content="Sonne Systems">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/assets/SonneSystemsCompanyLogo.svg" color="#08090d">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sonne Systems">
+  <meta property="og:title" content="Research | Sonne Systems">
+  <meta property="og:description" content="Explore continual learning, world models, spiking neural networks and computer vision.">
+  <meta property="og:url" content="https://sonnesystems.com/research.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
+  <meta property="og:image:secure_url" content="https://sonnesystems.com/assets/og.png?v=brand4">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sonne Systems radial mark and wordmark">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research | Sonne Systems">
+  <meta name="twitter:description" content="Explore continual learning, world models, spiking neural networks and computer vision.">
+  <meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
+  <meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
+
+<link rel="preload" href="/assets/sonne-home/archivo.woff" as="font" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/assets/sonne-home/site.css?v=3">
+<script src="/assets/sonne-home/main.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/sonne-home/work.css?v=4">
+<script defer src="/assets/sonne-home/work.js?v=4"></script>
 </head>
-<body class="studio-secondary">
-  <div data-site-header></div>
-  <main id="main-content">
-    <header class="page-hero page-hero-research">
-      <div class="shell page-hero-grid">
-        <div><p class="signal-label" data-reveal>Research</p><h1 data-reveal>Claims should earn their confidence.</h1></div>
-        <p data-reveal="soft">We ask a simple question: what survives a fair test? That means matched comparisons, fresh data, saved failures, and plain limits on every result.</p>
-      </div>
-    </header>
+<body id="top" class="research" data-area="research">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
+<nav aria-label="Main"><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a aria-current="page" href="/research.html">Research</a><a href="/downloads/">Downloads</a></nav>
+<div class="right"><a href="/about.html">Company</a><button class="menu" aria-label="Open menu" aria-controls="panel" aria-expanded="false" aria-haspopup="dialog" data-panel="menu"><i></i><i></i></button></div>
+</header>
+<main id="main"><section class="banner "><img src="/assets/studio/substrate.webp" fetchpriority="high" alt=""><div><p class="eyebrow">Research</p>
+<h1>Learning from change</h1>
+<p class="intro">When a prediction fails, should a machine try an old solution, make a small correction or learn something new?</p>
+<a href="/2piarc/" class="action">Explore 2πarc</a></div>
+</section>
+<nav class="strip" aria-label="Research areas"><a href="#project-sol">World models</a><a href="#spiking-hybrids">Spiking networks</a><a href="#eos-f1">EOS-F1</a><a href="#robustness">Vision</a><a href="/papers.html">Papers</a></nav>
+<section class="pair lift" id="project-sol"><div><p class="eyebrow">Continual learning</p>
+<h2>EOS and Project SOL</h2>
+<p class="copy">A model should make a prediction before it sees the result. In EOS, a correction has to earn its place on fresh observations. Project SOL is the earlier work behind this approach.</p>
+</div>
+<div><a href="https://rexzen.si/research/actuator-map-reuse/" class="row"><strong>Model reuse</strong><span>When an old mechanism returns</span><i aria-hidden="true"></i></a><a href="/2piarc/#rex-wm" class="row"><strong>Rex-WM Micro</strong><span>A one-dimensional motion study</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Research papers</strong><span>Methods and controlled comparisons</span><i aria-hidden="true"></i></a></div>
+</section>
+<section class="pair lift" id="spiking-hybrids"><div><p class="eyebrow">Spiking networks</p>
+<h2>When does a neuron fire?</h2>
+<p class="copy">Incoming pulses add to a signal that decays over time. Move the controls to see when it crosses the threshold and resets. This example illustrates a simple leaky integrate-and-fire neuron.</p>
+<div class="linky"><a href="/papers.html#calif">Read the CA-LIF study</a></div>
+</div>
+<div><div class="experiment">
+<div class="sample-head"><span>Spike threshold</span><small>Interactive illustration</small></div>
+<canvas width="840" height="360" aria-label="Membrane potential over 160 steps. Each vertical tick marks a spike."></canvas>
+<label for="amp">Input strength <output id="ampval">0.24</output><input id="amp" aria-label="Input strength" type="range" min="5" max="48" value="24"></label>
+<label for="limit">Firing threshold <output id="limitval">1.00</output><input id="limit" aria-label="Firing threshold" type="range" min="55" max="160" value="100"></label>
+<div class="sample-base"><output aria-live="polite" id="spikes"></output><button class="under" data-defaults>Reset</button></div>
+</div></div>
+</section>
+<section class="pair lift" id="calif-study"><div><p class="eyebrow">Study result</p>
+<h2>CA-LIF</h2>
+<p class="copy">In a matched Fashion-MNIST experiment, a spiking hybrid used fewer estimated operations at low timestep counts. On CIFAR-10 the cost of preparing the input erased that advantage.</p>
+</div>
+<div><details open><summary>What was measured?</summary><p>The estimate counts operations. Power consumption on physical hardware remains an open question. The illustration above uses a simpler neuron than the research model.</p>
+</details>
+</div>
+</section>
+<section class="pair lift" id="eos-f1"><div><p class="eyebrow">Experimental model</p>
+<h2>EOS-F1</h2>
+<p class="copy">The small-model pilot passed seven of twelve fixed checks. The model remains unreleased.</p>
+</div>
+<div><details open><summary>What happened in the pilot?</summary><p>The 0.6B model trained and reloaded. Its responses fell short of the release criteria. A separate sparse model also lost to the dense baseline, so we closed that experiment.</p>
+</details>
+</div>
+</section>
+<section class="pair lift" id="robustness"><div><p class="eyebrow">Computer vision</p>
+<h2>What can brightness change?</h2>
+<p class="copy">An image can become brighter while keeping the same ordering of pixels. Our study asks which predictions can remain unchanged under that condition.</p>
+</div>
+<div><a href="/papers.html#nnn" class="row"><strong>Read the study</strong><span>Assumptions, ties and limits</span><i aria-hidden="true"></i></a></div>
+</section>
+<section class="pair lift" id="research-releases"><div><p class="eyebrow">Research index</p>
+<h2>Public work</h2>
+<p class="copy">Inspect the experiments and the documents behind them.</p>
+</div>
+<div><a href="/2piarc/" class="row"><strong>2πarc</strong><span>World models and experiments</span><i aria-hidden="true"></i></a><a href="/devices/#neural" class="row"><strong>Neural</strong><span>Synthetic coverage study</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Manuscripts</strong><span>Abstracts and protected PDFs</span><i aria-hidden="true"></i></a></div>
+</section>
+</main>
+
+<footer class="bottom"><div class="sign"><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
+<a href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></div>
+<nav aria-label="Footer"><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/papers.html">Papers</a><a href="/downloads/">Downloads</a><a href="/about.html">Company</a></nav>
+<div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><button aria-label="Close" class="close" autofocus></button></div>
+  <div id="panel-body"></div>
+</dialog>
+<template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
+<div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
+<div data-scene="products" style="background-image:url(/assets/studio/aero-film-poster.webp)"></div>
+<div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
+<div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
+<div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
+<div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
+</div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
+<div class="workLinks"><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></div>
+<a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
+<template id="credits">
+  <h2 id="panel-title">Credits</h2>
+  <p>The orbital sequence is a digital rendering. It uses Earth and night-light maps from <a href="https://github.com/vasturiano/three-globe/tree/master/example/img">three-globe</a> and cloud and ocean mask textures from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets">three.js</a>.</p>
+  <p>The silicon wafer is a digital study. Device images show mechanical and research prototypes.</p>
+  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Archivo.txt">Archivo</a>, <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a> and <a href="/assets/sonne-home/OFL-Instrument-Sans.txt">Instrument Sans</a>.</p>
+</template>
 
 
-    <section class="theme-link-block" aria-labelledby="research-releases">
-      <div class="shell">
-        <p class="signal-label">Public releases</p>
-        <h2 id="research-releases">Research at 2πarc</h2>
-        <p>Run the software, inspect the evidence and read the work behind our studies of learning from change.</p>
-        <div class="studio-note-grid">
-          <article><h3>Rex-WM Micro</h3><p>Source, weights and a recorded run for one-dimensional motion prediction.</p><a href="/2piarc/#rex-wm">Inspect the release</a></article>
-          <article><h3>Actuator-map reuse</h3><p>An EOS component study in a simulated three-dimensional system.</p><a href="https://rexzen.si/research/actuator-map-reuse/">Read the study</a></article>
-          <article><h3>Neural D4096</h3><p>A virtual electrode layout and an interactive coverage test.</p><a href="https://rexzen.si/research/bci/dense-4096/">Open the workbench</a></article>
-          <article><h3>Manuscripts</h3><p>Public summaries and encrypted research PDFs.</p><a href="/papers.html#2piarc">Browse the archive</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="research-entry section-coral" id="spiking-hybrids">
-      <div class="shell research-entry-grid">
-        <div class="research-entry-title" data-reveal><span class="topic-chip">Spiking intelligence</span><h2>When do spiking-convolutional hybrids help?</h2></div>
-        <div class="research-entry-body" data-reveal="soft">
-          <p class="lead">Some neural networks work with small bursts of activity. That is interesting, but it does not automatically make them better.</p>
-          <p>Our controlled study tests a content-adaptive spiking neuron called CA-LIF. Several apparent wins disappeared when we compared like with like. One narrower result remained: in a Fashion-MNIST comparison at low timestep counts, the hybrid used fewer estimated operations than the matched dense network.</p>
-          <div class="boundary"><strong>What this does not show</strong><p>The advantage disappeared on CIFAR-10, a colour-image benchmark, because preparing the input dominated the estimate. We did not measure energy on real hardware, so this is not a general efficiency claim.</p></div>
-          <a class="text-link" href="papers.html">Access the full paper</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="research-entry section-blue" id="project-sol">
-      <div class="shell research-entry-grid">
-        <div class="research-entry-title" data-reveal><span class="topic-chip">Continual learning</span><h2>When should a model reuse, repair, or grow?</h2></div>
-        <div class="research-entry-body" data-reveal="soft">
-          <p class="lead">A system that keeps learning needs a way to decide whether a surprise is truly new.</p>
-          <p>Project SOL is the earlier research program; EOS is the current system built from it. The controller can ask whether to reuse, combine, refine, recalibrate, repair, wait, or investigate a genuinely new mechanism. It must predict before learning from each confirmation observation, and a candidate stays quarantined until the exact evidence-earning state is recorded.</p>
-          <div class="boundary"><strong>What this does not show</strong><p>The results support a carefully scoped protocol for controlled adaptation. They do not prove a generally intelligent agent, unlimited lifelong growth, or a measured neuromorphic energy advantage.</p></div>
-          <a class="text-link" href="papers.html">Access the EOS / Project SOL papers</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="research-entry section-lime" id="eos-f1">
-      <div class="shell research-entry-grid">
-        <div class="research-entry-title" data-reveal><span class="topic-chip">EOS-F1</span><h2>Can the research system fail safely while it is still learning?</h2></div>
-        <div class="research-entry-body" data-reveal="soft">
-          <p class="lead">EOS-F1 is an ongoing small-model and systems track, not a finished general-purpose model.</p>
-          <p>The grounded interface can retrieve hash-bound evidence, refuse unsupported claims, abstain when its catalogue has no answer, replay a typed simulation, and withhold generation when a model has not earned release. A 0.6B pilot trained and reloaded correctly, but passed only 7 of 12 fixed boundary probes, so generation remained withheld.</p>
-          <p>A separate dense continued-pretraining baseline improved held-out next-token loss and retained two small task subsets. A matched sparse-specialist design then lost to the dense control, and even an oracle could not rescue those experts. That specialist lane is closed rather than being presented as a win.</p>
-          <div class="boundary"><strong>What this does not show</strong><p>EOS-F1 is not ready for a public model release. It does not establish broad reasoning, 3D cognition, hardware efficiency, autonomous research, or general intelligence.</p></div>
-          <a class="text-link" href="papers.html">Read the selected EOS papers</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="research-entry section-violet" id="robustness">
-      <div class="shell research-entry-grid">
-          <div class="research-entry-title" data-reveal><span class="topic-chip">Robustness</span><h2>What can an illumination guarantee actually cover?</h2></div>
-        <div class="research-entry-body" data-reveal="soft">
-          <p class="lead">A guarantee is only as broad as the change it was written to cover.</p>
-          <p>Our construction compares the ordering of image values, then studies what happens when brightness changes without changing that ordering. In that setting, the model can be exactly unchanged.</p>
-          <div class="boundary"><strong>What this does not show</strong><p>The result covers the declared class of brightness changes in rank space. Ties, flat regions, and a guarantee about ordinary pixel values remain open limits.</p></div>
-          <a class="text-link" href="papers.html">Access the full paper</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-night">
-      <div class="shell research-method">
-        <div><p class="signal-label" data-reveal>Research standard</p><h2 data-reveal>How we decide what to claim.</h2></div>
-        <div class="method-grid">
-          <article data-reveal="soft"><h3>Decide what we are testing</h3><p>Write down the comparison and decision rule before looking at the answer.</p></article>
-          <article data-reveal="soft"><h3>Make the comparison fair</h3><p>Keep budgets, settings, and random seeds comparable.</p></article>
-          <article data-reveal="soft"><h3>Keep the result that says no</h3><p>A failed idea is still useful information, so it stays in the record.</p></article>
-          <article data-reveal="soft"><h3>Say where it stops</h3><p>Separate what the evidence shows from what we still need to learn.</p></article>
-        </div>
-      </div>
-    </section>
-  </main>
-  <div data-site-footer></div>
-</body>
-</html>
+<div id="sweep" aria-hidden="true"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="54" height="54"></div>
+</body></html>
