@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030406">
-<meta name="description" content="Explore world models, motion prediction and the Rex-WM Micro release.">
+<meta name="description" content="Research on learning, model selection and evidence for persistent change.">
 <title>2πarc | Sonne Systems</title><script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
   <link rel="canonical" href="https://sonnesystems.com/2piarc/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sonne Systems">
   <meta property="og:title" content="2πarc | Sonne Systems">
-  <meta property="og:description" content="Explore world models, motion prediction and the Rex-WM Micro release.">
+  <meta property="og:description" content="Research on learning, model selection and evidence for persistent change.">
   <meta property="og:url" content="https://sonnesystems.com/2piarc/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
@@ -30,16 +30,16 @@
   <meta property="og:image:alt" content="Sonne Systems radial mark and wordmark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2πarc | Sonne Systems">
-  <meta name="twitter:description" content="Explore world models, motion prediction and the Rex-WM Micro release.">
+  <meta name="twitter:description" content="Research on learning, model selection and evidence for persistent change.">
   <meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
   <meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
 
-<link rel="preload" href="/assets/sonne-home/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/sonne-home/geist.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/sonne-home/site.css?v=3">
-<script src="/assets/sonne-home/main.js?v=3" defer></script>
-<link rel="stylesheet" href="/assets/sonne-home/work.css?v=4">
-<script defer src="/assets/sonne-home/work.js?v=4"></script>
+<link rel="stylesheet" href="/assets/sonne-home/site.css?v=6">
+<script src="/assets/sonne-home/main.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/sonne-home/work.css?v=6">
+<script defer src="/assets/sonne-home/work.js?v=6"></script>
 </head>
 <body id="top" class="research" data-area="research">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,21 +51,10 @@
 <h1>2πarc</h1>
 <p class="intro">Experiments in how machines predict motion, measure surprise and decide what to remember.</p>
 </section>
-<section class="pair lift" id="rex-wm"><div><p class="eyebrow">Public release</p>
-<h2>Rex-WM Micro</h2>
-<p class="copy">A local CPU release for comparing predicted motion to observations in a one-dimensional simulation. The retained corrections gave mixed results against predictions based on recent history.</p>
-</div>
-<div><a href="https://rexzen.si/releases/rex-wm-0.1.0/rex-wm-0.1.0.zip" class="row"><strong>Source and weights</strong><span>Version 0.1.0</span><i aria-hidden="true"></i></a><a href="https://rexzen.si/releases/rex-wm-0.1.0/README.txt" class="row"><strong>Release notes</strong><span>Run the original configuration</span><i aria-hidden="true"></i></a><a href="https://rexzen.si/releases/rex-wm-0.1.0/SHA256SUMS.txt" class="row"><strong>Checksums</strong><span>SHA-256</span><i aria-hidden="true"></i></a><a href="https://rexzen.si/media/rex-recorded-v22.mp4" class="row"><strong>Recorded run</strong><span>480 simulation steps</span><i aria-hidden="true"></i></a></div>
-</section>
-<section class="pair lift" id="comparison"><div><p class="eyebrow">Try a comparison</p>
-<h2>Prediction error</h2>
-<p class="copy">Change the speed of the reference object mid-run. Compare the result of holding the original velocity with a rule that updates its estimate after each observation. This is a teaching example, separate from the release.</p>
-</div>
-<div><div class="experiment"><div class="sample-head"><span>Motion model</span><small>Illustration</small></div>
-<canvas width="840" height="360" id="model" aria-label="Observed motion compared to fixed and adaptive estimates"></canvas><label for="speed">Velocity after step 30 <output id="speedval"></output><input id="speed" aria-label="Velocity after step 30" type="range" min="-16" max="24" value="-8"></label><div class="legend"><span>Observed</span><span>Fixed</span><span>Adaptive</span></div>
-<p id="model-result" aria-live="polite"></p>
-</div>
-</div></section>
+<section class="pair lift" id="rex-wm"><div><p class="eyebrow">World models</p><h2>When should a model change?</h2><p class="copy">A single missed prediction might come from a noisy sensor. Keeping every correction can make later predictions worse. We study how to decide which changes should persist.</p></div>
+<div><a href="/papers.html#2piarc" class="row"><strong>Read the manuscripts</strong><span>Models, evidence and limits</span><i aria-hidden="true"></i></a></div></section>
+<section class="pair lift" id="comparison"><div><p class="eyebrow">Methods</p><h2>What counts as evidence?</h2><p class="copy">We compare a new correction with the predictions a model could make using its recent history. The comparison uses later observations, separate from those that suggested the change.</p></div>
+<div><details open><summary>Model reuse</summary><p>Can a previously learned rule explain a change just as well?</p></details><details><summary>Model growth</summary><p>Does the extra state improve predictions after accounting for the cost of keeping it?</p></details></div></section>
 <section class="pair lift" id="eos"><div><p class="eyebrow">Related work</p>
 <h2>EOS</h2>
 <p class="copy">How much evidence does it take to keep a change?</p>
@@ -80,24 +69,24 @@
 <div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
 </footer>
 <dialog id="panel" aria-labelledby="panel-title">
-  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><button aria-label="Close" class="close" autofocus></button></div>
+  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><span>Sonne Systems</span><button aria-label="Close" class="close" autofocus></button></div>
   <div id="panel-body"></div>
 </dialog>
 <template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
 <div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
-<div data-scene="products" style="background-image:url(/assets/studio/aero-film-poster.webp)"></div>
+<div data-scene="products" style="background-image:url(/assets/lyfe.svg)"></div>
 <div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
 <div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
 <div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
 <div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
 </div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
-<div class="workLinks"><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></div>
+<nav aria-label="Products and papers" class="workLinks"><a href="/lyfe/">Open Lyfe</a><a href="/lyfe/connect.html">Connect</a><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></nav>
 <a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
 <template id="credits">
   <h2 id="panel-title">Credits</h2>
   <p>The orbital sequence is a digital rendering. It uses Earth and night-light maps from <a href="https://github.com/vasturiano/three-globe/tree/master/example/img">three-globe</a> and cloud and ocean mask textures from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets">three.js</a>.</p>
-  <p>The silicon wafer is a digital study. Device images show mechanical and research prototypes.</p>
-  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Archivo.txt">Archivo</a>, <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a> and <a href="/assets/sonne-home/OFL-Instrument-Sans.txt">Instrument Sans</a>.</p>
+  <p>The silicon wafer is a digital study. Device illustrations show CAD models and proposed layouts.</p>
+  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Geist.txt">Geist</a> and <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a>.</p>
 </template>
 
 

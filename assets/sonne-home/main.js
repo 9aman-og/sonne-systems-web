@@ -41,7 +41,7 @@ function draw() {
   const y=Math.max(0,scrollY),h=innerHeight,end=root.scrollHeight-h;
   const bounds=sections.map(s=>s.getBoundingClientRect());
   if(Math.abs(y-last)>4) {
-    header.classList.toggle('away',y>last && y>160 && y<end-10);
+    header.classList.toggle('away',y>last && y>160 && y<end-10 && !document.querySelector('.strip'));
     last=y;
     clearTimeout(returnHeader);
     returnHeader=setTimeout(()=>header.classList.remove('away'),460);
@@ -114,10 +114,13 @@ function openPanel(name){
   menu.setAttribute('aria-expanded',String(name==='menu'));
   if(name==='menu'){
     preview(document.body.dataset.area);
+    body.querySelectorAll('a').forEach(link=>{
+      if(link.pathname===location.pathname)link.setAttribute('aria-current','page');
+    });
     body.querySelectorAll('.menuList > *').forEach((el,i)=>el.style.setProperty('--row',i));
   }
   if(!panel.open)panel.showModal();
-  document.querySelectorAll('.film video').forEach(v=>v.pause());
+
   panel.scrollTop=0;
   $('.close').focus({preventScroll:true});
   playback();

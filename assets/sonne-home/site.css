@@ -1,10 +1,9 @@
-@font-face{font-family:Archivo;src:url(archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Wordmark;src:url(wordmark.woff) format("woff");font-weight:300 700;font-display:swap}
-@font-face{font-family:Instrument;src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--pad:clamp(24px,5.3vw,126px);--inset:clamp(30px,7.5vw,184px);--ease:cubic-bezier(.21,.71,.23,1);--edge:1px solid #ffffff42}
 *{box-sizing:border-box}
 html{background:black;color:white;scroll-behavior:smooth}
-body{margin:0;font-family:Instrument,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Geist,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 a{text-decoration:none}
 button{border:none;background:none;padding:0}
@@ -14,14 +13,14 @@ header,header nav,.brand,.right,.panelTop,footer{display:flex;align-items:center
 header{position:fixed;inset:0 0 auto;padding:0 var(--pad);height:clamp(80px,11.3vh,118px);z-index:4;justify-content:space-between;transition:background .4s,transform .5s var(--ease);background:linear-gradient(black,transparent)}
 header.scrolled{background:#030406eb;backdrop-filter:blur(10px);height:76px}
 header.away:not(:focus-within){transform:translateY(-102%)}
-.brand{gap:9px;white-space:nowrap;letter-spacing:-.02em;font:600 1.25rem Wordmark,Instrument,sans-serif}
+.brand{gap:9px;white-space:nowrap;letter-spacing:-.02em;font:600 1.25rem Wordmark,Geist,sans-serif}
 .brand span{letter-spacing:-.02em}
 .brand img,.panelTop img{filter:brightness(0) invert(1)}
 .brand img{height:34px;width:34px;transition:rotate .9s var(--ease)}
 .brand:hover img{rotate:36deg}
 header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:#ffffff9c;transform-origin:left;transform:scaleX(var(--read,0));}
 header nav{gap:clamp(26px,2.6vw,56px);margin-right:2.25vw}
-header nav a,.right a,.action,footer,.email,summary{font-family:Archivo,Instrument,sans-serif;font-weight:610;font-size:.875rem;text-transform:uppercase;letter-spacing:.04em}
+header nav a,.right a,.action,footer,.email,summary{font-family:Geist,sans-serif;font-weight:610;font-size:.875rem;text-transform:uppercase;letter-spacing:.04em}
 header a:not(.brand){position:relative;line-height:3}
 header a:not(.brand):after{content:'';position:absolute;inset:auto 0 6px;height:1px;background:currentColor;transform-origin:right;transform:scaleX(0);transition:transform .38s var(--ease)}
 header a:not(.brand):is(:hover,:focus-visible,[aria-current]):after{transform-origin:left;transform:scaleX(1)}
@@ -41,7 +40,7 @@ header a:not(.brand):is(:hover,:focus-visible,[aria-current]):after{transform-or
 .screen:after{content:'';z-index:-1;background:linear-gradient(90deg,#000c 0%,#0006 45%,transparent 90%),linear-gradient(0deg,#0009,transparent 68%)}
 .hero:after{background:linear-gradient(90deg,#010204ad 0%,#01020466 33%,transparent 62%),linear-gradient(transparent 60%,#0006)}
 .caption{position:relative;max-width:100%}
-h1,.screen h2{font-family:Archivo,Arial,sans-serif;font-weight:630;text-transform:uppercase;letter-spacing:-.043em;line-height:.94;margin-left:-.047em}
+h1,.screen h2{font-family:Geist,Arial,sans-serif;font-weight:630;text-transform:uppercase;letter-spacing:-.043em;line-height:.94;margin-left:-.047em}
 h1{font-size:clamp(4.3rem,min(6.56vw,11.5svh),10.8rem);font-stretch:103%;letter-spacing:-.041em;line-height:.965}
 h1 span,h1 b{display:block;white-space:nowrap;font-weight:inherit}
 h1 span{overflow:hidden;padding:.05em .08em;margin:-.05em -.08em}
@@ -159,7 +158,7 @@ details p{font-size:1rem}
 .menuList>:is(a,button):hover{opacity:1}
 .menuList>*:after{content:"";position:absolute;right:0;top:50%;height:1px;width:42px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .menuList>*:is(:hover,:focus-visible):after{transform:scaleX(1)}
-dialog h2,.menuList>*,#company h2{font-family:Archivo,Arial,sans-serif}
+dialog h2,.menuList>*,#company h2{font-family:Geist,Arial,sans-serif}
 dialog h2{font-weight:570}
 details p{animation:openText .36s var(--ease)}
 details summary{transition:color .3s}

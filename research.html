@@ -34,12 +34,12 @@
   <meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
   <meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
 
-<link rel="preload" href="/assets/sonne-home/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/sonne-home/geist.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/sonne-home/site.css?v=3">
-<script src="/assets/sonne-home/main.js?v=3" defer></script>
-<link rel="stylesheet" href="/assets/sonne-home/work.css?v=4">
-<script defer src="/assets/sonne-home/work.js?v=4"></script>
+<link rel="stylesheet" href="/assets/sonne-home/site.css?v=6">
+<script src="/assets/sonne-home/main.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/sonne-home/work.css?v=6">
+<script defer src="/assets/sonne-home/work.js?v=6"></script>
 </head>
 <body id="top" class="research" data-area="research">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,34 +52,15 @@
 <p class="intro">When a prediction fails, should a machine try an old solution, make a small correction or learn something new?</p>
 <a href="/2piarc/" class="action">Explore 2πarc</a></div>
 </section>
-<nav class="strip" aria-label="Research areas"><a href="#project-sol">World models</a><a href="#spiking-hybrids">Spiking networks</a><a href="#eos-f1">EOS-F1</a><a href="#robustness">Vision</a><a href="/papers.html">Papers</a></nav>
+<nav class="strip" aria-label="Research areas"><a href="#project-sol">World models</a><a href="#spiking-hybrids">Spiking networks</a><a href="#eos-f1">EOS-F1</a><a href="#eeg">EEG</a><a href="#robustness">Vision</a><a href="/papers.html">Papers</a></nav>
 <section class="pair lift" id="project-sol"><div><p class="eyebrow">Continual learning</p>
 <h2>EOS and Project SOL</h2>
 <p class="copy">A model should make a prediction before it sees the result. In EOS, a correction has to earn its place on fresh observations. Project SOL is the earlier work behind this approach.</p>
 </div>
-<div><a href="https://rexzen.si/research/actuator-map-reuse/" class="row"><strong>Model reuse</strong><span>When an old mechanism returns</span><i aria-hidden="true"></i></a><a href="/2piarc/#rex-wm" class="row"><strong>Rex-WM Micro</strong><span>A one-dimensional motion study</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Research papers</strong><span>Methods and controlled comparisons</span><i aria-hidden="true"></i></a></div>
+<div><a href="/2piarc/" class="row"><strong>2πarc</strong><span>Model selection and memory</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Research papers</strong><span>Methods and controlled comparisons</span><i aria-hidden="true"></i></a></div>
 </section>
-<section class="pair lift" id="spiking-hybrids"><div><p class="eyebrow">Spiking networks</p>
-<h2>When does a neuron fire?</h2>
-<p class="copy">Incoming pulses add to a signal that decays over time. Move the controls to see when it crosses the threshold and resets. This example illustrates a simple leaky integrate-and-fire neuron.</p>
-<div class="linky"><a href="/papers.html#calif">Read the CA-LIF study</a></div>
-</div>
-<div><div class="experiment">
-<div class="sample-head"><span>Spike threshold</span><small>Interactive illustration</small></div>
-<canvas width="840" height="360" aria-label="Membrane potential over 160 steps. Each vertical tick marks a spike."></canvas>
-<label for="amp">Input strength <output id="ampval">0.24</output><input id="amp" aria-label="Input strength" type="range" min="5" max="48" value="24"></label>
-<label for="limit">Firing threshold <output id="limitval">1.00</output><input id="limit" aria-label="Firing threshold" type="range" min="55" max="160" value="100"></label>
-<div class="sample-base"><output aria-live="polite" id="spikes"></output><button class="under" data-defaults>Reset</button></div>
-</div></div>
-</section>
-<section class="pair lift" id="calif-study"><div><p class="eyebrow">Study result</p>
-<h2>CA-LIF</h2>
-<p class="copy">In a matched Fashion-MNIST experiment, a spiking hybrid used fewer estimated operations at low timestep counts. On CIFAR-10 the cost of preparing the input erased that advantage.</p>
-</div>
-<div><details open><summary>What was measured?</summary><p>The estimate counts operations. Power consumption on physical hardware remains an open question. The illustration above uses a simpler neuron than the research model.</p>
-</details>
-</div>
-</section>
+<section class="pair lift" id="spiking-hybrids"><div><p class="eyebrow">Spiking networks</p><h2>CA-LIF</h2><p class="copy">On Fashion-MNIST, a spiking hybrid used fewer estimated operations at low timestep counts. On CIFAR-10, preparing the input erased that advantage.</p></div>
+<div><details id="calif-study" open><summary>What was measured?</summary><p>The study estimates operation counts. Power use on physical hardware remains an open question.</p></details><a href="/papers.html#calif" class="row"><strong>CA-LIF paper</strong><span>Methods and results</span><i aria-hidden="true"></i></a></div></section>
 <section class="pair lift" id="eos-f1"><div><p class="eyebrow">Experimental model</p>
 <h2>EOS-F1</h2>
 <p class="copy">The small-model pilot passed seven of twelve fixed checks. The model remains unreleased.</p>
@@ -88,6 +69,8 @@
 </details>
 </div>
 </section>
+<section class="pair lift" id="eeg"><div><p class="eyebrow">Recorded EEG / Offline evaluation</p><h2>Aero Signal</h2><p class="copy">We tested three classifiers on public EEG Motor Movement/Imagery recordings. Ten held-out participants contributed 1,500 test windows. These recordings came from scalp electrodes in the dataset. The headset is still a fit model.</p></div>
+<div><table><caption>Balanced accuracy on held-out windows</caption><tbody><tr><th scope="row">Always idle</th><td>33.33%</td></tr><tr><th scope="row">Log bandpower LDA</th><td>40.89%</td></tr><tr><th scope="row">Log covariance LDA</th><td>45.38%</td></tr></tbody></table><details><summary>Why the result matters</summary><p>The covariance model flagged 40 of 1,050 idle windows. Those false triggers rule out using its predictions to control a device.</p></details><a href="/devices/#ecosystem" class="row"><strong>Signal</strong><span>See the headset design</span><i aria-hidden="true"></i></a></div></section>
 <section class="pair lift" id="robustness"><div><p class="eyebrow">Computer vision</p>
 <h2>What can brightness change?</h2>
 <p class="copy">An image can become brighter while keeping the same ordering of pixels. Our study asks which predictions can remain unchanged under that condition.</p>
@@ -98,7 +81,7 @@
 <h2>Public work</h2>
 <p class="copy">Inspect the experiments and the documents behind them.</p>
 </div>
-<div><a href="/2piarc/" class="row"><strong>2πarc</strong><span>World models and experiments</span><i aria-hidden="true"></i></a><a href="/devices/#neural" class="row"><strong>Neural</strong><span>Synthetic coverage study</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Manuscripts</strong><span>Abstracts and protected PDFs</span><i aria-hidden="true"></i></a></div>
+<div><a href="/2piarc/" class="row"><strong>2πarc</strong><span>World models and experiments</span><i aria-hidden="true"></i></a><a href="/devices/#neural" class="row"><strong>Neural</strong><span>Electrode layout</span><i aria-hidden="true"></i></a><a href="/papers.html" class="row"><strong>Manuscripts</strong><span>Abstracts and protected PDFs</span><i aria-hidden="true"></i></a></div>
 </section>
 </main>
 
@@ -108,24 +91,24 @@
 <div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
 </footer>
 <dialog id="panel" aria-labelledby="panel-title">
-  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><button aria-label="Close" class="close" autofocus></button></div>
+  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><span>Sonne Systems</span><button aria-label="Close" class="close" autofocus></button></div>
   <div id="panel-body"></div>
 </dialog>
 <template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
 <div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
-<div data-scene="products" style="background-image:url(/assets/studio/aero-film-poster.webp)"></div>
+<div data-scene="products" style="background-image:url(/assets/lyfe.svg)"></div>
 <div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
 <div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
 <div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
 <div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
 </div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
-<div class="workLinks"><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></div>
+<nav aria-label="Products and papers" class="workLinks"><a href="/lyfe/">Open Lyfe</a><a href="/lyfe/connect.html">Connect</a><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></nav>
 <a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
 <template id="credits">
   <h2 id="panel-title">Credits</h2>
   <p>The orbital sequence is a digital rendering. It uses Earth and night-light maps from <a href="https://github.com/vasturiano/three-globe/tree/master/example/img">three-globe</a> and cloud and ocean mask textures from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets">three.js</a>.</p>
-  <p>The silicon wafer is a digital study. Device images show mechanical and research prototypes.</p>
-  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Archivo.txt">Archivo</a>, <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a> and <a href="/assets/sonne-home/OFL-Instrument-Sans.txt">Instrument Sans</a>.</p>
+  <p>The silicon wafer is a digital study. Device illustrations show CAD models and proposed layouts.</p>
+  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Geist.txt">Geist</a> and <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a>.</p>
 </template>
 
 

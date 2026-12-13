@@ -153,7 +153,7 @@
         return { id: text(thread.id, 100), title: text(thread.context || "Conversation", 180), detail: text(last.text, 260) };
       }));
     addSource(sources, sourcePolicy.connect !== false, "connect", "Connect",
-      conversations.length + " conversations · " + list(suite.savedOpportunities).length + " saved opportunities · " + list(suite.pinnedMessages).length + " pins",
+      conversations.length + " notes · " + notifications.length + " follow-ups due",
       connectItems, "private-connect");
 
     var gmail = list(input.gmail);

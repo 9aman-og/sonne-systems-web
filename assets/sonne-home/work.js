@@ -60,93 +60,78 @@
       item.addEventListener('focusin',()=>item.classList.add('seen'));
     });
   }
-  const choices = all('[data-index]'), photos = all('.plates a');
-  const showChoice = i => [choices,photos].forEach(list=>list.forEach((el,n)=>el.classList.toggle('on', n===i)));
-  choices.forEach((item,i)=>{
-    item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showChoice(i)});
-    item.addEventListener('focus',()=>showChoice(i));
-  });
+  const chapters=all('.strip a[href^="#"]').map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,el])=>el);
+  const scenes=all('.lyfeHero,.product-line,.hardware,.spotlight,.banner,.screen');
+  const rail=one('.strip');
+  const scrollFrame=()=>{
+    const h=innerHeight;
+    let active;
+    for(const [link,section] of chapters){
+      if(section.getBoundingClientRect().top<=h*.5)active=link;
+    }
+    if(rail && rail.querySelector('[aria-current]')!==active){
+      for(const [a] of chapters)a.removeAttribute('aria-current');
+      if(active){
+        active.setAttribute('aria-current','location');
+        if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=active.offsetLeft-24;
+      }
+    }
+    if(reducedMotion.matches||html.hasAttribute('data-paused'))return;
+    for(const scene of scenes){
+      const bounds=scene.getBoundingClientRect();
+      if(bounds.top>h||bounds.bottom<0)continue;
+      const position=Math.max(-1,Math.min(1,(bounds.top+bounds.height/2-h/2)*2/(h+bounds.height)));
+      scene.style.setProperty('--offset',position.toFixed(4));
+      scene.style.setProperty('--away',Math.abs(position).toFixed(4));
+    }
+  };
+  let pending=false;
+  function scrollRequest(){
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;scrollFrame()});
+  }
+  addEventListener('scroll',scrollRequest,{passive:true});
+  addEventListener('resize',scrollRequest);
+  addEventListener('pageshow',scrollRequest);
+  document.addEventListener('toggle',scrollRequest,true);
+  scrollFrame();
+
   all('.hardware figure').forEach(el=>{
     const photo=one('.photo',el), buttons=all('[data-pic]',el);
-    if(buttons.length){
-      const switchPhoto = i => {
-        mark(buttons, buttons[i]);
-        all('img',photo).forEach((img,j)=>{
-          img.classList.toggle('shown',i===j);
-          img.setAttribute('aria-hidden',String(i!==j));
-        });
-      };
-      let startX=0;
-      photo.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
-      photo.addEventListener('touchend',e=>{
-        const dx=e.changedTouches[0].clientX-startX;
-        if(Math.abs(dx)>42)switchPhoto(dx<0?1:0);
-      });
-      buttons.forEach((b,i)=>b.onclick=()=>switchPhoto(i));
-      switchPhoto(0);
-    }else{
-      const zoom=one('[data-detail]',el);
-      zoom.onclick=()=>{
-        const on=photo.classList.toggle('zoomed');
-        zoom.setAttribute('aria-pressed',String(on));
-        zoom.textContent=on?'Show full view':'Inspect detail';
-      };
-      photo.addEventListener('pointermove',e=>{
-        if(!photo.classList.contains('zoomed'))return;
-        const r=photo.getBoundingClientRect();
-        photo.style.setProperty('--point',((e.clientX-r.left)*100/r.width)+'% '+((e.clientY-r.top)*100/r.height)+'%');
-      });
-    }
-  });
-
-  all('[data-flow]').forEach(box=>{
-    const samples=[
-      ['When are the lab notes due?','The project checklist says Friday at 4 pm. Would you like a reminder?','Send lab notes','Friday',16,'Lab project'],
-      ['When do we review the frame?','The hardware calendar lists a review on Tuesday at 2 pm.','Review the frame','Tuesday',14,'Hardware'],
-      ['When does my train leave?','The saved ticket lists departure on Sunday at 10 am.','Catch the train','Sunday',10,'Travel']
-    ];
-    const tabs=all('[data-ask]',box),act=one('[data-review]',box),quote=one('[data-quote]',box),reply=one('[data-reply]',box);
-    let step=0,index=0;
-    function show(i){
-      index=i;step=0;
-      mark(tabs,tabs[i]);
-      quote.textContent=samples[i][0];
-      reply.textContent=samples[i][1];
-      act.textContent='Prepare reminder';
-      replay(one('.answer',box));
-    }
-    tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
-    one('[data-reset]',box).onclick=()=>show(index);
-    act.onclick=()=>{
-      const [,,task,day,hour,where]=samples[index];
-      if(step===0){
-        quote.textContent=task;
-        reply.textContent='Draft in '+where+' · '+day;
-        const choice=document.createElement('select');
-        choice.setAttribute('aria-label','Reminder time');
-        [2,1,0].forEach(offset=>{
-          const t=hour-offset;
-          choice.add(new Option((t%12||12)+(t>=12?' pm':' am'),String(t)));
-        });
-        choice.selectedIndex=1;
-        reply.append(choice);
-        act.textContent='Approve example';
-        step++;
-      }else if(step===1){
-        const selected=one('select',box).selectedOptions[0].text;
-        reply.textContent='Saved in this example · '+where+' · '+day+' at '+selected;
-        act.textContent='Try another';
-        step++;
-      }else show((index+1)%samples.length);
-      replay(one('.answer',box));
+    const zoom=one('[data-detail]',el);
+    const magnify=on=>{
+      zoom.setAttribute('aria-pressed',String(on));
+      zoom.textContent=on?'Zoom out':'Zoom in';
+      photo.classList.toggle('zoomed',on);
     };
+    const switchPhoto=i=>{
+      mark(buttons,buttons[i]);
+      all('img',photo).forEach((img,j)=>{
+        img.classList.toggle('shown',i===j);
+        img.setAttribute('aria-hidden',String(i!==j));
+      });
+      magnify(false);
+    };
+    buttons.forEach((b,i)=>b.onclick=()=>switchPhoto(i));
+    zoom.onclick=()=>magnify(!photo.classList.contains('zoomed'));
+    const position=e=>{
+      const r=photo.getBoundingClientRect();
+      photo.style.setProperty('--point',((e.clientX-r.left)*100/r.width)+'% '+((e.clientY-r.top)*100/r.height)+'%');
+    };
+    photo.addEventListener('pointermove',e=>{
+      if(photo.classList.contains('zoomed')&&e.pointerType==='mouse')position(e);
+    });
+    let start;
+    photo.onpointerdown=e=>{if(e.target.tagName==='IMG')start=e.clientX};
+    photo.onclick=e=>{
+      if(e.target.tagName!=='IMG')return;
+      if(buttons.length && Math.abs(e.clientX-start)>42){switchPhoto(e.clientX<start?1:0);return}
+      position(e);
+      zoom.click();
+    };
+    switchPhoto(0);
   });
-  const day=one('.day');
-  if(day)day.onchange=()=>{
-    const n=all('input:checked',day).length;
-    one('progress',day).value=n;
-    one('output',day).textContent=n+' of 3 complete';
-  };
   const filters=all('[data-filter]');
   filters.forEach(button=>button.onclick=()=>{
     mark(filters,button);
@@ -167,66 +152,23 @@
     };
     query.oninput=find;find();
   }
-  const experiment=one('.experiment');
-  if(experiment){
-    const canvas=one('canvas',experiment),ctx=canvas.getContext('2d');
-    const axes=()=>{
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      ctx.strokeStyle='#333842';
-      ctx.lineWidth=1;
-      ctx.beginPath();
-      for(let i=20;i<360;i+=64){ctx.moveTo(20,i);ctx.lineTo(820,i)}
-      for(let i=20;i<=820;i+=80){ctx.moveTo(i,20);ctx.lineTo(i,340)}
-      ctx.stroke();
-    };
-    const plot=(pts,color,dash=[])=>{
-      ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=3;
-      pts.forEach((y,i)=>ctx.lineTo(20+i*800/(pts.length-1),y));
-      ctx.stroke();ctx.setLineDash([]);
-    };
-    function simulate(){
-      axes();
-      if(canvas.id==='model'){
-        const v=one('#speed').value/10;
-        one('#speedval').textContent=v.toFixed(1);
-        let x=0,estimate=0,velocity=1,loss=0,baseline=0;
-        const fixed=[],adapt=[],truth=[];
-        for(let t=0;t<=70;t++){
-          if(t){x+=t>30?v:1;estimate+=velocity}
-          if(t>30){loss+=Math.abs(estimate-x);baseline+=Math.abs(t-x)}
-          truth.push(265-1.85*x);adapt.push(265-1.85*estimate);fixed.push(265-1.85*t);
-          velocity+=.045*(x-estimate);
-          estimate+=.14*(x-estimate);
-        }
-        plot(truth,'white');plot(fixed,'#f6be80',[14,9]);plot(adapt,'#81cdff',[7,5]);
-        one('#model-result').textContent='Mean absolute error after step 30 in position units · Fixed '+(baseline/40).toFixed(2)+' · Adaptive '+(loss/40).toFixed(2);
-      }else{
-        let value=0,spikes=0;
-        const points=[],threshold=one('#limit').value/100,amp=one('#amp').value/100;
-        one('#ampval').textContent=amp.toFixed(2);
-        one('#limitval').textContent=threshold.toFixed(2);
-        plot([332-threshold*160,332-threshold*160],'#f6be80',[12,10]);
-        for(let t=0;t<160;t++){
-          value=value*.855+amp*(.75+.43*Math.sin(t/10)+.16*Math.cos(t*.51));
-          if(value>=threshold){
-            spikes++;
-            ctx.fillStyle='#f6be80';ctx.fillRect(19+800*t/159,15,4,22);value=0;
-          }
-          points.push(332-value*160);
-        }
-        plot(points,'#95d5ff');
-        one('#spikes').textContent=spikes+(spikes===1?' spike':' spikes')+' in 160 steps';
-      }
-    }
-    all('input',experiment).forEach(r=>r.oninput=simulate);
-    const reset=one('[data-defaults]');
-    if(reset)reset.onclick=()=>{one('#limit').value=100;one('#amp').value=24;simulate()};
-    simulate();
-  }
   const pad=one('#pad');
   if(pad){
     const ctx=pad.getContext('2d'), pens=all('[data-tool]'),undo=one('#undo'),clear=one('#clear');
     let lines=[],stroke=null,pen='ink',pointer=null;
+    const redo=one('#redo'), status=one('#draw-state'), key='sonne.aerodeck.drawing.1';
+    const future=[];
+    const store=()=>{
+      try{
+        localStorage.setItem(key,JSON.stringify(lines));
+        status.textContent='Saved in this browser';
+      }catch{status.textContent='Storage unavailable. Export a PNG to keep this drawing.'}
+    };
+    try{
+      const saved=JSON.parse(localStorage.getItem(key));
+      if(Array.isArray(saved)&&saved.every(l=>l&&Array.isArray(l.points)&&l.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))lines=saved;
+      if(lines.length)status.textContent='Restored from this browser';
+    }catch{}
     const paint=(line,i)=>{
       const a=line.points[Math.max(0,i-1)],b=line.points[i];
       ctx.lineWidth=line.pen==='erase'?50:5;
@@ -237,6 +179,7 @@
       ctx.fillStyle='white';ctx.fillRect(0,0,pad.width,pad.height);
       lines.forEach(line=>line.points.forEach((p,i)=>paint(line,i)));
       undo.disabled=clear.disabled=!lines.length;
+      redo.disabled=!future.length;
     }
     pens.forEach(b=>b.onclick=()=>{pen=b.dataset.tool;mark(pens,b)});
     function draw(e){
@@ -248,13 +191,18 @@
     pad.onpointerdown=e=>{
       if(pointer!==null || e.button!==0)return;
       pointer=e.pointerId;pad.setPointerCapture(pointer);
+      future.length=0;redo.disabled=true;
       stroke={pen,points:[]};lines.push(stroke);draw(e);
       undo.disabled=clear.disabled=false;
     };
     pad.onpointermove=draw;
-    pad.onlostpointercapture=()=>{pointer=null;stroke=null};
-    undo.onclick=()=>{lines.pop();render()};
-    clear.onclick=()=>{lines=[];render()};
+    pad.onlostpointercapture=()=>{pointer=null;stroke=null;store()};
+    undo.onclick=()=>{if(!pointer&&lines.length){future.push(lines.pop());render();store()}};
+    redo.onclick=()=>{if(!pointer&&future.length){lines.push(future.pop());render();store()}};
+    clear.onclick=()=>{
+      if(pointer || !confirm('Clear this drawing from this browser?'))return;
+      lines=[];future.length=0;render();store();
+    };
     one('#save').onclick=()=>{
       const a=document.createElement('a');a.href=pad.toDataURL('image/png');a.download='Aerodeck.png';a.click();
     };

@@ -249,10 +249,10 @@ const PADS = {
 };
 
 function aeroBrandMark(px, cls) {
-  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/aero_logo.svg" alt=""></span>`;
+  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/lyfe-aero.svg" alt=""></span>`;
 }
 
-const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/aero_logo.svg" alt=""></span>`;
+const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/lyfe-aero.svg" alt=""></span>`;
 
 /* small stroke icons - inline svg, themed via currentColor.
    Two visual languages: ORBIT (dark, sharp editorial) and CRYSTAL
@@ -424,36 +424,7 @@ function defaultData() {
 }
 
 function firstRunData() {
-  const d = defaultData();
-  const now = Date.now();
-  d.notes.push({
-    id: uid(),
-    title: "Welcome to Lyfe",
-    body:
-`Lyfe keeps what matters close, and Aero helps you find your next step.
-
-THE SHORT TOUR
-
-Today - what needs you now, nothing more.
-Aero - your personal intelligence. Ask what matters, use shorthand, or propose a task, note, project or work log. Aero shows every workspace change before applying it.
-Tracking - tasks, projects, goals and work logs in one place.
-Library - quick notes and longer docs together.
-Profile - your identity, learning, and the details you choose to share with Connect.
-
-GOOD TO KNOW
-
-You can use Lyfe privately on this device or sign in to sync it. Gmail connects only when you choose it, and messages enter your Library only when you save them.
-Aero can use Today, Tracking, Library, Connect, Gmail metadata and Profile only when you enable those sources. Its memory is typed, visible and yours to forget.`,
-    pinned: true,
-    createdAt: now,
-    updatedAt: now,
-  });
-  d.chat.push(
-    { id: uid(), role: "sol", text: "I’m Aero.", ts: now },
-    { id: uid(), role: "sol", text: "I use the Lyfe context you allow and preview changes before they happen.", ts: now + 1 },
-    { id: uid(), role: "sol", text: "Ask what matters now, or show me a workflow you repeat.", ts: now + 2 },
-  );
-  return d;
+  return defaultData();
 }
 
 /* The consumer companion is now Aero. Keep the storage schema and
@@ -480,7 +451,7 @@ function normalize(raw) {
     base[k] = Array.isArray(raw[k]) ? raw[k].filter(x => x && typeof x === "object") : [];
   }
   base.chat = base.chat.map(message => Object.assign({}, message, {
-    text: String(message.text || "").replace(/\s*[—–]\s*/g, ", "),
+    text: String(message.text || "").replace(/\s*[\u2014\u2013]\s*/g, ", "),
   }));
   base.chat = base.chat.map(message => {
     if (message.role === "user") return message;
@@ -647,7 +618,7 @@ function gmailRailHtml() {
       return `<article class="gmail-card"><header><span>${esc(message.sender)}</span><time>${esc(message.date)}</time></header><h3>${esc(message.subject || "(no subject)")}</h3><p>${esc(message.snippet)}</p><div class="gmail-card-actions"><button type="button" data-action="gmail-save" data-id="${esc(message.id)}" ${alreadySaved ? "disabled" : ""}>${alreadySaved ? "Saved" : "Save to Library"}</button><button type="button" data-action="aero-from-source" data-source="gmail" data-id="${esc(message.id)}">Ask Aero</button></div></article>`;
     }).join("")}</div>`;
   }
-  return `<section class="home-gmail panel" id="gmail-home"><header><div><span class="eyebrow">INBOX SIGNALS / READ-ONLY</span><h2>Gmail, without the feed.</h2></div><div class="gmail-controls"><button type="button" data-action="aero-from-source" data-source="gmail" data-prompt="scan my recent inbox and tell me only what needs action">Ask Aero</button>${token ? `<button type="button" data-action="gmail-refresh" aria-label="Refresh Gmail">Refresh</button>` : ""}<button type="button" data-action="gmail-scroll" data-dir="-1" aria-label="Scroll inbox left">←</button><button type="button" data-action="gmail-scroll" data-dir="1" aria-label="Scroll inbox right">→</button></div></header>${body}</section>`;
+  return `<section class="home-gmail panel" id="gmail-home"><header><div><span class="eyebrow">INBOX SIGNALS / READ-ONLY</span><h2>Gmail</h2></div><div class="gmail-controls"><button type="button" data-action="aero-from-source" data-source="gmail" data-prompt="scan my recent inbox and tell me only what needs action">Ask Aero</button>${token ? `<button type="button" data-action="gmail-refresh" aria-label="Refresh Gmail">Refresh</button>` : ""}<button type="button" data-action="gmail-scroll" data-dir="-1" aria-label="Scroll inbox left">←</button><button type="button" data-action="gmail-scroll" data-dir="1" aria-label="Scroll inbox right">→</button></div></header>${body}</section>`;
 }
 
 function refreshGmailRail() {
@@ -1183,350 +1154,10 @@ function weekHours() {
 
 function viewToday() {
   const d = state.data;
-  const t = todayStr();
-  const hour = new Date().getHours();
-  const part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-  const partCap = part.charAt(0).toUpperCase() + part.slice(1);   // "Good Morning"
-  const name = (d.settings.name || "").trim();
-  const who = name || "Human";   // greeting knows their name once onboarded
-
-  const open = d.tasks.filter(x => x.status !== "done");
-  const overdue = open.filter(x => x.due && x.due < t).sort(taskCmp);
-  const dueToday = open.filter(x => x.due === t).sort(taskCmp);
-  const doneToday = d.tasks
-    .filter(x => x.status === "done" && x.completedAt && isoOf(new Date(x.completedAt)) === t)
-    .sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
-
-  const allActiveProjects = d.projects.filter(p => p.status === "active")
-    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  const activeProjects = allActiveProjects.slice(0, 3);
-  const recentNotes = d.notes.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 3);
-  const connectSuite = readConnectSuiteState();
-  const workspacePins = (connectSuite.savedReels || []).length +
-    (connectSuite.savedOpportunities || []).length +
-    (connectSuite.pinnedMessages || []).length;
-  const homeTabs = `<nav class="home-tabs" aria-label="Quick views">
-    <button class="home-tab" type="button" data-action="home-tab" data-home-tab="pins"><span>Pins</span><b>${workspacePins}</b></button>
-    <button class="home-tab" type="button" data-action="home-tab" data-home-tab="projects"><span>Projects</span><b>${allActiveProjects.length}</b></button>
-    <button class="home-tab" type="button" data-action="home-tab" data-home-tab="pending"><span>Pending</span><b>${open.length}</b></button>
-  </nav>`;
-
-  const wh = weekHours();
-
-  const wanderPlace = PLACES[state.wanderIndex % PLACES.length];
-  const wanderFact = FACTS[state.factIndex % FACTS.length];
-  const [wanderName, wanderCountry, wanderBlurb, wanderWiki] = wanderPlace;
-  const wanderHome = `<section class="home-wander" aria-labelledby="home-wander-title">
-    <div class="home-wander-head"><div><span class="eyebrow">WANDER / A FIVE MINUTE WINDOW</span><h2 id="home-wander-title">Put a little world back into the day.</h2></div><div><button class="btn" data-action="save-wander">Keep this</button><button class="btn btn-primary" data-action="new-wander">Somewhere else ↗</button></div></div>
-    <section class="wander-hero home-wander-hero tilt" data-wiki="${esc(wanderWiki)}">
-      <div class="wander-loading" aria-hidden="true"><i></i><span class="wl-tuning">TUNING SIGNAL..</span><span class="wl-lost">NO SIGNAL · IMAGINE IT..</span></div>
-      <img id="wander-photo" alt="${esc(wanderName)}, ${esc(wanderCountry)}">
-      <div class="wander-scan" aria-hidden="true"></div>
-      <div class="wander-meta"><span>PLACE ${String(state.wanderIndex + 1).padStart(3, "0")} / ${PLACES.length}</span><span>LOOK UP · BREATHE OUT</span></div>
-      <div class="wander-copy"><span>${esc(wanderCountry)}</span><h3>${esc(wanderName)}</h3><p>${esc(wanderBlurb)}</p></div>
-    </section>
-    <section class="fact-panel home-fact"><span class="eyebrow">STRANGE BUT TRUE</span><p>${esc(wanderFact)}</p><button class="linklike" data-action="new-fact">another fact ↻</button></section>
-  </section>`;
-
-  const calmHome = `<section class="panel tilt calm-card home-calm cx-moment" aria-labelledby="home-calm-title">
-    <img class="calm-img" alt="A quiet landscape selected for a short pause" loading="lazy"
-      src="https://picsum.photos/seed/lyfe-calm-${state.calmIndex}/1400/700"
-      onerror="this.closest('.calm-card').style.display='none'">
-    <div class="calm-cap"><div><span class="eyebrow">MOMENT OF CALM</span><strong id="home-calm-title">A small pause before the next thing.</strong></div><button class="btn" type="button" data-action="new-calm">Explore again ↻</button></div>
-  </section>`;
-
-  const connectActivity = connectSummary();
-  const connectInbox = `<a class="connect-inbox-card" href="connect.html#notifications">
-    <span class="connect-inbox-icon"><img src="../assets/lyfe_connect_logo.svg" alt=""></span>
-    <span class="connect-inbox-copy"><span class="eyebrow">CONNECT NOTIFICATIONS</span><strong>${connectActivity.unread ? connectActivity.unread + " unread update" + (connectActivity.unread === 1 ? "" : "s") : "Your Connect inbox is quiet."}</strong><small>${esc(connectActivity.latest)}</small></span>
-    <span class="connect-inbox-meta"><b>${connectActivity.threads}</b> drafts · <b>${connectActivity.saved}</b> saved</span>
-  </a>`;
-
-  const dayList = (overdue.length || dueToday.length || doneToday.length)
-    ? `<ul class="task-list">${
-        overdue.map(x => taskRow(x)).join("")}${
-        dueToday.map(x => taskRow(x, { hideDue: true })).join("")}${
-        doneToday.map(x => taskRow(x, { hideDue: true })).join("")}</ul>`
-    : emptyState("Nothing on your plate today.");
-
-  const projList = activeProjects.length
-    ? activeProjects.map(p => `
-        <div class="mini-row">
-          <div class="mini-top"><span class="mini-name">${esc(p.name)}</span></div>
-          ${bar(p.progress || 0)}
-        </div>`).join("")
-    : emptyState("No projects in motion.");
-
-  const noteList = recentNotes.length
-    ? recentNotes.map(n => `
-        <div class="mini-row mini-note" role="button" tabindex="0" data-action="open-note" data-id="${esc(n.id)}" aria-label="Open note: ${esc((n.title || "").trim() || "Untitled")}">
-          <div class="mini-top">
-            <span class="mini-name">${esc((n.title || "").trim() || "Untitled")}${n.pinned ? ` <span class="pin-mark">${icon("pin")}</span>` : ""}</span>
-            <span class="mini-time">${esc(timeAgo(n.updatedAt))}</span>
-          </div>
-        </div>`).join("")
-    : emptyState("No notes yet.");
-
-  const li = levelInfo();
-  const level = li.lvl + 1;
-  const score = li.pct;
-  const finished = d.tasks.filter(x => x.status === "done").length;
-  const streak = (d.game && d.game.streak) || 0;
-  // daily tracker: today's completed vs a gentle goal of 3
-  const doneN = doneToday.length;
-  const goalN = Math.max(3, doneN);
-  const ringPct = Math.min(100, Math.round(doneN / goalN * 100));
-  const dailyRing = `<div class="daily-ring-wrap">
-    <div class="daily-ring" style="--p:${ringPct}"><span>${doneN}<small>/${goalN}</small></span></div>
-    <div class="daily-ring-meta"><span class="eyebrow">TODAY</span><b>${doneN} done</b><p>${streak > 0 ? "▲ " + streak + " day streak" : "start a streak today"}</p></div>
-  </div>`;
-  const aeroHomeThought = overdue.length
-    ? "One thing slipped. Pick it up or give it a new date."
-    : "Nothing is urgent. Use the space well.";
-  const aeroHomeBody = `<div class="aero-home-lockup"><img src="../assets/aero_logo.svg" alt=""><span><small>AERO</small><b>Ready with your Lyfe context</b></span></div>
-    <h2>${aeroHomeThought}</h2>
-    <div class="aero-home-prompts" aria-label="Ask Aero">
-      <button type="button" data-action="aero-from-source" data-source="today" data-prompt="what actually matters right now?">what matters?</button>
-      <button type="button" data-action="aero-from-source" data-source="today" data-prompt="plan my next focused hour">plan an hour</button>
-      <button type="button" data-action="aero-from-source" data-source="today" data-prompt="what changed across my Lyfe?">what changed?</button>
-    </div>
-    <button class="btn" data-action="nav" data-view="sol">Open Aero</button>`;
-
-  // the two identities are two different buildings on the same data.
-  // CRYSTAL (light): glass showroom - 3D disc hero, bento deck, holo endcap.
-  if (resolvedTheme() === "light") {
-    const learning = d.education.filter(x => x.status === "in-progress").length;
-    return `<div class="cx-stage">
-    <section class="cx-hero" data-reveal>
-      <div class="cx-hero-copy">
-        <div class="cx-kicker home-index">LYFE ::CRYSTAL • ${esc(fmtLongISO(t))}</div>
-        <h1 class="cx-title">Good ${partCap},<br>${esc(who)}<span class="blink-dot">.</span></h1>
-        <p class="cx-deck">${open.length
-          ? `<b>${open.length} open loop${open.length === 1 ? "" : "s"}</b> in orbit - everything else is handled.`
-          : `Nothing waiting on you. <b>Choose what deserves your attention.</b>`}</p>
-        <div class="cx-cta">
-          <button class="btn btn-primary cx-btn-big" data-action="new-task">+ capture</button>
-          <button class="btn cx-btn-big" data-action="nav" data-view="sol">${icon("sol")} talk to Aero</button>
-        </div>
-      </div>
-
-      <div class="cx-hero-disc" aria-hidden="true">
-        <div class="cx-float">
-          <i class="cx-petal p1"></i><i class="cx-petal p2"></i><i class="cx-petal p3"></i>
-          <div class="cx-core">
-            <i class="cx-core-ring rb"></i>
-            <span class="cx-core-logo"><img src="../assets/aero_logo.svg" alt=""></span>
-            <i class="cx-core-ring rf"></i>
-            <i class="cx-core-orbiter"><i></i></i>
-            <span class="cx-core-badge">::2K</span>
-            <span class="cx-core-label">personal system · crystal</span>
-          </div>
-          <span class="cx-glint g1">✦</span><span class="cx-glint g2">✧</span><span class="cx-glint g3">✦</span>
-        </div>
-      </div>
-
-      <div class="cx-stats">
-        <button class="cx-stat" data-action="nav" data-view="tasks"><b>${overdue.length + dueToday.length}</b><span>due now</span></button>
-        <button class="cx-stat" data-action="nav" data-view="projects"><b>${activeProjects.length}</b><span>projects live</span></button>
-        <button class="cx-stat" data-action="nav" data-view="work"><b>${fmtHours(wh)}h</b><span>work logged</span></button>
-        <button class="cx-stat" data-action="nav" data-view="education"><b>${learning}</b><span>learning</span></button>
-        <button class="cx-stat cx-stat-sol" data-action="nav" data-view="sol">${aeroBrandMark(30, "aero-home-status")}<span>aero</span></button>
-      </div>
-    </section>
-
-    ${homeTabs}
-
-    ${gmailRailHtml()}
-
-    <section class="cx-bento">
-      <section class="panel tilt cx-tile cx-queue">
-        <div class="panel-head">
-          <div><span class="eyebrow">TODAY'S QUEUE</span><h2>Do the next thing.</h2></div>
-          <span class="queue-count">${overdue.length + dueToday.length} live</span>
-        </div>
-        <div class="panel-body">
-          <form class="quick-add command-add" data-form="quick-task-today">
-            <span>+</span>
-            <input type="text" id="qa-title" name="title" maxlength="200" placeholder="Type it before it disappears…" autocomplete="off">
-            <button class="btn btn-primary btn-sm" type="submit">LOCK</button>
-          </form>
-          ${dayList}
-        </div>
-      </section>
-
-      <section class="panel tilt cx-tile cx-level">
-        <span class="eyebrow">${esc(li.name.toUpperCase())} · ${li.xp} XP</span>
-        <div class="cx-level-row">
-          <div class="level-orb" style="--score:${score * 3.6}deg"><span>LVL</span><b>${String(level).padStart(2, "0")}</b></div>
-          <div class="cx-level-copy"><b>${finished}</b><p>things finished · ${li.need - li.into} XP to level ${level + 1}</p></div>
-        </div>
-      </section>
-
-      <section class="panel tilt cx-tile cx-ring">${dailyRing}</section>
-
-      <section class="panel tilt cx-tile heat-card cx-heat">
-        <span class="eyebrow">LAST 30 DAYS</span>
-        ${heat30()}
-        <p class="heat-cap">brighter = more finished · dot = you showed up</p>
-      </section>
-
-      <section class="panel tilt cx-tile cx-projects">
-        <div class="panel-head"><h2>Projects</h2><button class="linklike" data-action="nav" data-view="projects">OPEN ALL ↗</button></div>
-        <div class="panel-body">${projList}</div>
-      </section>
-
-      <section class="panel tilt cx-tile cx-notes">
-        <div class="panel-head"><h2>Memory bank</h2><button class="linklike" data-action="nav" data-view="notes">OPEN NOTES ↗</button></div>
-        <div class="panel-body">${noteList}</div>
-      </section>
-
-      <section class="panel tilt cx-tile mini-sol-card cx-solcard">
-        ${aeroHomeBody}
-      </section>
-
-      <a class="cx-connect-card" href="connect.html">
-        <span class="cx-connect-mark"><img src="../assets/lyfe_connect_logo.svg" alt=""></span>
-        <span class="cx-connect-copy"><span class="eyebrow">LYFE CONNECT / PRIVATE PREVIEW</span><strong>Find the people and rooms your work needs.</strong><span>A calmer network for collaborators, work posts, focused Circles, and shared project pages.</span></span>
-        <span class="cx-connect-link">OPEN CONNECT <span aria-hidden="true">↗</span></span>
-      </a>
-      ${connectInbox}
-    </section>
-
-    <div class="home-reset-deck">${wanderHome}${calmHome}</div>
-
-    <section class="cx-endcap" data-reveal>
-      <i class="cx-endcap-disc" aria-hidden="true"></i>
-      <span class="cx-endcap-kicker">START WHERE YOU ARE.</span>
-      <h2>Choose one thing.<br>Begin there.</h2>
-      <a class="btn btn-primary" href="#home-wander-title">open Wander ${icon("wander")}</a>
-    </section>
-  </div>`;
-  }
-
-  // ORBIT (dark): the cinematic control room, unchanged.
-  return `<div class="home-stage">
-    <section class="home-intro">
-      <div class="home-index">LYFE / ${String(new Date().getMonth() + 1).padStart(2, "0")}.${String(new Date().getDate()).padStart(2, "0")}</div>
-      <div class="home-title-row">
-        <h1>Good ${partCap}, ${esc(who)}<span class="blink-dot">.</span></h1>
-        <div class="home-actions">
-          <button class="btn ghost-pill" data-action="nav" data-view="sol">${icon("sol")} talk to Aero</button>
-          <button class="btn btn-primary punch-pill" data-action="new-task">+ capture</button>
-        </div>
-      </div>
-      <p class="home-deck">Everything important, held lightly. <span>No clutter. No guilt.</span></p>
-    </section>
-
-    <section class="cosmos-hero">
-      <div class="grid-scene" aria-hidden="true">
-        <div class="sky-body" id="sky-body"><i class="sky-crater c1"></i><i class="sky-crater c2"></i><i class="sky-crater c3"></i></div>
-        <div class="grid-glow" id="grid-glow-line"></div>
-        <div class="grid-floor"></div>
-        <div class="scanlines"></div>
-      </div>
-      <div class="cosmos-top"><span>PERSONAL SYSTEM / LIVE</span><span>${esc(fmtLongISO(t))}</span></div>
-      <div class="cosmos-copy">
-        <span class="signal-dot"></span>
-        <p>YOUR DAY, RIGHT NOW</p>
-        <h2>${open.length}<small> open loop${open.length === 1 ? "" : "s"}</small></h2>
-      </div>
-      <button class="sol-chip" data-action="nav" data-view="sol" aria-label="Open Aero">
-        ${aeroBrandMark(42, "aero-home-status")}
-        <span class="sol-chip-txt">
-          <span class="sol-chip-main">AERO</span>
-          <span class="sol-chip-sub">tap to use your Lyfe context</span>
-        </span>
-      </button>
-      <div class="orbit-dock">
-        <button data-action="nav" data-view="tasks"><b>${overdue.length + dueToday.length}</b><span>due now</span></button>
-        <button data-action="nav" data-view="projects"><b>${activeProjects.length}</b><span>projects</span></button>
-        <button data-action="nav" data-view="work"><b>${fmtHours(wh)}h</b><span>work logged</span></button>
-        <button data-action="nav" data-view="education"><b>${d.education.filter(x => x.status === "in-progress").length}</b><span>learning</span></button>
-      </div>
-    </section>
-
-    ${homeTabs}
-
-    ${gmailRailHtml()}
-
-    <section class="home-grid">
-      <div class="home-focus">
-        <div class="section-number">01 / NOW</div>
-        <section class="panel tilt home-task-panel">
-          <div class="panel-head">
-            <div><span class="eyebrow">TODAY'S QUEUE</span><h2>Do the next thing.</h2></div>
-            <span class="queue-count">${overdue.length + dueToday.length} live</span>
-          </div>
-          <div class="panel-body">
-            <form class="quick-add command-add" data-form="quick-task-today">
-              <span>+</span>
-              <input type="text" id="qa-title" name="title" maxlength="200" placeholder="Type it before it disappears…" autocomplete="off">
-              <button class="btn btn-primary btn-sm" type="submit">LOCK</button>
-            </form>
-            ${dayList}
-          </div>
-        </section>
-      </div>
-
-      <div class="home-side">
-        <div class="section-number">02 / SIGNAL</div>
-        <section class="panel tilt level-card">
-          <div class="level-orb" style="--score:${score * 3.6}deg"><span>LVL</span><b>${String(level).padStart(2, "0")}</b></div>
-          <div><span class="eyebrow">${esc(li.name.toUpperCase())} · ${li.xp} XP</span><h2>${finished} things finished</h2><p>${li.need - li.into} XP to level ${level + 1}.</p></div>
-        </section>
-        <section class="panel tilt">${dailyRing}</section>
-        <section class="panel tilt heat-card">
-          <span class="eyebrow">LAST 30 DAYS</span>
-          ${heat30()}
-          <p class="heat-cap">brighter = more finished · dot = you showed up</p>
-        </section>
-      </div>
-    </section>
-
-    <section class="home-wide">
-      <div class="section-number">03 / IN MOTION</div>
-      <div class="wide-columns">
-        <section class="panel tilt">
-          <div class="panel-head"><h2>Projects</h2><button class="linklike" data-action="nav" data-view="projects">OPEN ALL ↗</button></div>
-          <div class="panel-body">${projList}</div>
-        </section>
-        <section class="panel tilt">
-          <div class="panel-head"><h2>Memory bank</h2><button class="linklike" data-action="nav" data-view="notes">OPEN NOTES ↗</button></div>
-          <div class="panel-body">${noteList}</div>
-        </section>
-        <section class="panel tilt mini-sol-card">
-          ${aeroHomeBody}
-        </section>
-        <a class="panel tilt connect-card" href="connect.html">
-          <span class="connect-card-mark"><img src="../assets/lyfe_connect_logo.svg" alt=""></span>
-          <span class="eyebrow">LYFE CONNECT / PRIVATE PREVIEW</span>
-          <strong>Find the people and rooms your work needs.</strong>
-          <span>Discover collaborators, share work in context, and turn a useful thread into organized action.</span>
-          <span class="btn">open connect <span aria-hidden="true">↗</span></span>
-        </a>
-        ${connectInbox}
-      </div>
-    </section>
-
-    <div class="home-reset-deck">${wanderHome}${calmHome}</div>
-
-    <section class="home-endcap">
-      <span>START WHERE YOU ARE.</span>
-      <h2>Choose one thing.<br>Begin there.</h2>
-      <a class="btn btn-primary" href="#home-wander-title">open Wander ${icon("wander")}</a>
-    </section>
-  </div>`;
-}
-
-/* Today is the attention layer of Lyfe. It deliberately shows less than the
-   underlying product: one brief, a ranked queue, external signals, and living
-   workspaces. Aero is the synthesis and action layer across all of them. */
-function viewTodayAttentionDashboard() {
-  const d = state.data;
   const today = todayStr();
   const hour = new Date().getHours();
   const part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-  const name = (d.settings.name || "").trim() || "Human";
+  const name = (d.settings.name || "").trim() || "";
 
   const open = d.tasks.filter(task => task.status !== "done");
   const overdue = open.filter(task => task.due && task.due < today).sort(taskCmp);
@@ -1542,7 +1173,8 @@ function viewTodayAttentionDashboard() {
     task.status === "done" && task.completedAt && isoOf(new Date(task.completedAt)) === today
   ).length;
 
-  const activeProjects = d.projects.filter(project => project.status === "active")
+  const allActiveProjects = d.projects.filter(project => project.status === "active");
+  const activeProjects = allActiveProjects.slice()
     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
   const recentNotes = d.notes.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 4);
   const connectActivity = connectSummary();
@@ -1550,24 +1182,17 @@ function viewTodayAttentionDashboard() {
   const metrics = window.AeroCore ? AeroCore.metrics(d.aero) : {
     activeMemories: 0, compressionSamples: 0, compression: null, firstPassRate: null,
   };
-  const gmailConnected = !!(window.LyfeCloud && LyfeCloud.gmailToken);
-  const signalCount = connectActivity.unread + (gmailConnected ? gmailMessages.length : 0);
+  const signalCount = connectActivity.unread;
   const sourceLabels = context.sources.map(source => aeroSourceLabel(source.id));
 
   const briefTitle = overdue.length
-    ? `${overdue.length} overdue ${overdue.length === 1 ? "commitment needs" : "commitments need"} a decision.`
-    : dueToday.length
-      ? `${dueToday.length} ${dueToday.length === 1 ? "thing needs" : "things need"} you today.`
-      : open.length
-        ? `${open.length} open ${open.length === 1 ? "loop is" : "loops are"} held. None is urgent.`
-        : "The system is quiet. Choose what matters next.";
-  const briefDetail = activeProjects.length
-    ? `${activeProjects.length} active ${activeProjects.length === 1 ? "workspace" : "workspaces"} · ${signalCount} new ${signalCount === 1 ? "signal" : "signals"} · ${doneToday} finished today.`
-    : `${signalCount} new ${signalCount === 1 ? "signal" : "signals"} · ${doneToday} finished today. Capture an outcome when you are ready.`;
+    ? overdue.length + ' overdue ' + (overdue.length === 1 ? 'task' : 'tasks')
+    : dueToday.length ? dueToday.length + ' due today' : 'Nothing due today';
+  const briefDetail = open.length + ' open ' + (open.length === 1 ? 'task' : 'tasks') + ' · ' + doneToday + ' completed today';
 
   const attentionList = attentionTasks.length
     ? `<ul class="task-list today-task-list">${attentionTasks.map(task => taskRow(task)).join("")}</ul>`
-    : emptyState("Nothing needs your attention right now.");
+    : emptyState("No open tasks.");
 
   const projectList = activeProjects.length
     ? activeProjects.map(project => `
@@ -1575,7 +1200,7 @@ function viewTodayAttentionDashboard() {
           <span><strong>${esc(project.name)}</strong><small>${esc(project.description || "Active workspace")}</small></span>
           ${bar(project.progress || 0)}
         </button>`).join("")
-    : `<div class="today-module-empty"><strong>No active workspaces.</strong><span>Turn an outcome into a project when it needs history, decisions and momentum.</span><button class="btn btn-sm" data-action="new-project">Create project</button></div>`;
+    : `<div class="today-module-empty"><strong>No projects yet.</strong><span>Group related tasks in one place.</span><button class="btn btn-sm" data-action="new-project">Create project</button></div>`;
 
   const noteList = recentNotes.length
     ? recentNotes.map(note => `
@@ -1584,37 +1209,37 @@ function viewTodayAttentionDashboard() {
           <strong>${esc((note.title || "").trim() || "Untitled")}</strong>
           <small>${esc(snippet(note.body))}</small>
         </button>`).join("")
-    : `<div class="today-module-empty"><strong>Your Library is ready.</strong><span>Save the context you will want Aero to recover later.</span><button class="btn btn-sm" data-action="new-note">Add note</button></div>`;
+    : `<div class="today-module-empty"><strong>No notes yet.</strong><span>Create a note to see it here.</span><button class="btn btn-sm" data-action="new-note">Add note</button></div>`;
 
-  const learningLine = metrics.compressionSamples > 0 && metrics.compression != null
+  const learningLine = metrics.compressionSamples > 0 && metrics.compression != null && metrics.compression > 0
     ? `${Math.max(0, Math.round(metrics.compression * 100))}% less restating across repeated successful workflows.`
-    : "Learning begins only after repeated, successful, user-rated workflows.";
+    : "";
 
   return `<div class="today-system">
     <section class="today-hero" aria-labelledby="today-title">
       <div class="today-topline">
         <span>LYFE / ${esc(fmtLongISO(today))}</span>
-        <span class="today-live"><i></i> AERO CONTEXT READY</span>
+
       </div>
 
       <div class="today-hero-grid">
         <div class="today-hero-copy">
-          <span class="eyebrow">YOUR ATTENTION, NOT ANOTHER FEED</span>
-          <h1 id="today-title">Good ${esc(part)}, ${esc(name)}.</h1>
+
+          <h1 id="today-title">Good ${esc(part)}${name ? ", " + esc(name) : ""}.</h1>
           <h2>${esc(briefTitle)}</h2>
           <p>${esc(briefDetail)}</p>
           <div class="today-hero-actions">
-            <button class="btn btn-primary" type="button" data-action="aero-from-source" data-source="today" data-prompt="what actually matters right now, and why?">Ask Aero what matters</button>
-            <button class="btn" type="button" data-action="new-task">Quick capture</button>
+            <button class="btn btn-primary" type="button" data-action="aero-from-source" data-source="today" data-prompt="what actually matters right now, and why?">Ask Aero</button>
+            <button class="btn" type="button" data-action="new-task">Add task</button>
           </div>
         </div>
 
         <aside class="today-aero-presence" aria-label="Aero context status">
           <div class="today-aero-lockup">
-            <span class="today-logo"><img src="../assets/aero_logo.svg" alt="Aero"></span>
-            <span><b>Aero</b><small>across Lyfe</small></span>
+            <span class="today-logo"><img src="../assets/lyfe-aero.svg" alt="Aero"></span>
+            <span><b>Aero</b><small>Workspace access</small></span>
           </div>
-          <p>${sourceLabels.length} connected context ${sourceLabels.length === 1 ? "source" : "sources"} are available for this brief.</p>
+          <p>${sourceLabels.length} ${sourceLabels.length === 1 ? "source" : "sources"} available</p>
           <div class="today-source-chips">${sourceLabels.map(label => `<span>${esc(label)}</span>`).join("")}</div>
           <small class="today-learning-line">${esc(learningLine)}</small>
           <button class="linklike" type="button" data-action="nav" data-view="sol">Open Aero workspace →</button>
@@ -1623,30 +1248,30 @@ function viewTodayAttentionDashboard() {
 
       <div class="today-metrics" aria-label="Today at a glance">
         <button type="button" data-action="nav" data-view="tasks"><b>${attentionCount}</b><span>need attention</span></button>
-        <button type="button" data-action="nav" data-view="projects"><b>${activeProjects.length}</b><span>active workspaces</span></button>
-        <a href="connect.html#notifications"><b>${signalCount}</b><span>new signals</span></a>
-        <button type="button" data-action="nav" data-view="sol"><b>${metrics.activeMemories || 0}</b><span>trusted memories</span></button>
+        <button type="button" data-action="nav" data-view="projects"><b>${allActiveProjects.length}</b><span>active projects</span></button>
+        <a href="connect.html#notifications"><b>${signalCount}</b><span>follow-ups</span></a>
+        <button type="button" data-action="nav" data-view="sol"><b>${metrics.activeMemories || 0}</b><span>memories</span></button>
       </div>
     </section>
 
     <section class="today-main-grid">
       <section class="panel today-attention-card">
         <header>
-          <div><span class="eyebrow">01 / ATTENTION</span><h2>Only the next five.</h2></div>
+          <div><span class="eyebrow">01 / TODAY</span><h2>Upcoming tasks</h2></div>
           <button class="linklike" type="button" data-action="nav" data-view="tasks">View all ${open.length} →</button>
         </header>
         <form class="quick-add command-add" data-form="quick-task-today">
           <span>+</span>
-          <input type="text" id="qa-title" name="title" maxlength="200" placeholder="Capture a commitment…" autocomplete="off">
+          <input type="text" id="qa-title" name="title" maxlength="200" placeholder="Add a task for today" autocomplete="off">
           <button class="btn btn-primary btn-sm" type="submit">Add</button>
         </form>
         ${attentionList}
       </section>
 
       <section class="panel today-aero-actions">
-        <span class="eyebrow">02 / ASK WITH CONTEXT</span>
-        <h2>Say the short version.</h2>
-        <p>Aero already has the Lyfe surfaces you allowed. Start with the outcome, not the backstory.</p>
+        <span class="eyebrow">02 / AERO</span>
+        <h2>Ask Aero</h2>
+        <p>Use your tasks and notes to plan what to do next.</p>
         <div class="today-prompt-list">
           <button type="button" data-action="aero-from-source" data-source="today" data-prompt="plan my next focused block">Plan my next block <span>→</span></button>
           <button type="button" data-action="aero-from-source" data-source="today" data-prompt="catch me up on what changed">Catch me up <span>→</span></button>
@@ -1659,23 +1284,23 @@ function viewTodayAttentionDashboard() {
     ${gmailRailHtml()}
 
     <section class="today-section-head">
-      <div><span class="eyebrow">03 / LIVING CONTEXT</span><h2>Workspaces, memory and people.</h2></div>
-      <p>The durable state behind the brief. Aero reads only the sources you enable.</p>
+      <div><span class="eyebrow">03 / WORKSPACE</span><h2>Projects and notes</h2></div>
+      <p>Aero can use the sources you enable in Settings.</p>
     </section>
     <section class="today-workspace-grid">
       <section class="panel today-module">
-        <header><div><span class="eyebrow">TRACKING</span><h2>Active workspaces</h2></div><button class="linklike" type="button" data-action="nav" data-view="projects">Open →</button></header>
+        <header><div><span class="eyebrow">TRACKING</span><h2>Active projects</h2></div><button class="linklike" type="button" data-action="nav" data-view="projects">Open →</button></header>
         <div>${projectList}</div>
       </section>
       <section class="panel today-module">
-        <header><div><span class="eyebrow">LIBRARY</span><h2>Recent context</h2></div><button class="linklike" type="button" data-action="nav" data-view="notes">Open →</button></header>
+        <header><div><span class="eyebrow">LIBRARY</span><h2>Recent notes</h2></div><button class="linklike" type="button" data-action="nav" data-view="notes">Open →</button></header>
         <div>${noteList}</div>
       </section>
       <a class="panel today-connect-module" href="connect.html">
         <div class="today-connect-head"><img src="../assets/lyfe_connect_logo.svg" alt=""><span class="eyebrow">LYFE CONNECT</span></div>
-        <h2>People are part of the work.</h2>
-        <p>${connectActivity.unread ? esc(connectActivity.latest) : "Conversations, collaborators and saved opportunities become usable Aero context."}</p>
-        <div class="today-connect-stats"><span><b>${connectActivity.unread}</b> unread</span><span><b>${connectActivity.threads}</b> threads</span><span><b>${connectActivity.saved}</b> saved</span></div>
+        <h2>People and follow-ups</h2>
+        <p>${connectActivity.unread ? esc(connectActivity.latest) : "Add someone, record a conversation or schedule a follow-up."}</p>
+        <div class="today-connect-stats"><span><b>${connectActivity.unread}</b> due</span><span><b>${connectActivity.threads}</b> notes</span><span><b>${connectActivity.saved}</b> saved</span></div>
         <span class="today-connect-open">Open Connect →</span>
       </a>
     </section>
@@ -1752,22 +1377,30 @@ function sectionTabs(group, current) {
   ).join("")}</nav>`;
 }
 
+function contactKey() {
+  return "lyfe.people.1." + ACTIVE_KEY;
+}
+
 function readConnectState() {
   try {
-    const raw = JSON.parse(localStorage.getItem("lyfe.connect.preview.v1") || "null");
-    return raw && typeof raw === "object" ? raw : null;
-  } catch (e) {
-    return null;
-  }
+    const book = JSON.parse(localStorage.getItem(contactKey())) || {};
+    const people = Array.isArray(book.people) ? book.people : [];
+    const today = isoOf(new Date());
+    return {
+      profile: book.profile || {},
+      saved: people.map(p => p.id),
+      conversations: people.filter(p => p.note).map(p => ({
+        id: p.id, context: p.name, messages: [{text:p.note}]
+      })),
+      notifications: people.filter(p => p.date && p.date <= today)
+        .map(p => ({id:p.id, text:"Follow up with " + p.name, kind:"Follow-up"})),
+    };
+  } catch { return null; }
 }
 
 function readConnectSuiteState() {
-  try {
-    const raw = JSON.parse(localStorage.getItem("lyfe.connect.suite.v1") || "null");
-    return raw && typeof raw === "object" ? raw : {};
-  } catch (e) {
-    return {};
-  }
+  try { return JSON.parse(localStorage.getItem("lyfe.connect.suite.v1")) || {}; }
+  catch { return {}; }
 }
 
 function connectSummary() {
@@ -1776,7 +1409,7 @@ function connectSummary() {
   const unread = notifications.filter(item => !item.read).length;
   const latest = notifications[0] && notifications[0].text
     ? String(notifications[0].text)
-    : "Your Connect activity and conversations will appear here.";
+    : "Add a contact in Connect to track your follow-ups.";
   return {
     unread,
     latest,
@@ -1805,7 +1438,7 @@ function aeroContextPack(surfaceOverride, query) {
     lyfe: state.data,
     aero: state.data.aero,
     connect: readConnectState() || {},
-    connectSuite: readConnectSuiteState() || {},
+    connectSuite: {},
     gmail: gmailMessages,
     knowledge: window.AeroKnowledge ? AeroKnowledge.context(query || "", 6) : [],
     surface,
@@ -1822,7 +1455,14 @@ function aeroSourceLabel(id) {
 }
 
 function syncProfileToConnect() {
-  if (!state.data.settings.connectSync) return;
+  if (!state.data.settings.connectSync) {
+    try {
+      const book = JSON.parse(localStorage.getItem(contactKey())) || {};
+      delete book.profile;
+      localStorage.setItem(contactKey(), JSON.stringify(book));
+    } catch {}
+    return;
+  }
   try {
     const connect = readConnectState() || {};
     const s = state.data.settings;
@@ -1837,7 +1477,9 @@ function syncProfileToConnect() {
       prompt: s.bio || s.headline || "",
     });
     connect.onboarded = connect.onboarded === true || !!s.name;
-    localStorage.setItem("lyfe.connect.preview.v1", JSON.stringify(connect));
+    const book = JSON.parse(localStorage.getItem(contactKey())) || {};
+    book.profile = connect.profile;
+    localStorage.setItem(contactKey(), JSON.stringify(book));
     connectUiDigest = connectDigest();
   } catch (e) {
     toast("Profile saved in Lyfe, but Connect could not be updated on this device");
@@ -1890,8 +1532,8 @@ function viewProfile() {
         <img src="../assets/lyfe_connect_logo.svg" alt="">
         <span class="eyebrow">LYFE CONNECT</span>
         <h2>One profile. Clear boundaries.</h2>
-        <p>Your public identity can travel. Your private workspace does not.</p>
-        <div class="profile-connect-stats"><span><b>${connect.saved}</b> saved people</span><span><b>${connect.threads}</b> private drafts</span></div>
+        <p>Review the profile details available in Connect.</p>
+        <div class="profile-connect-stats"><span><b>${connect.saved}</b> contacts</span><span><b>${connect.threads}</b> notes</span></div>
         <a class="btn" href="connect.html#profile">Review in Connect ↗</a>
       </aside>
     </div>`;
@@ -2361,32 +2003,32 @@ function viewSol() {
   const metrics = AeroCore.metrics(state.data.aero);
   const sourceCards = context.sources.map(source => `<article class="aero-source-card"><span>${esc(source.label)}</span><p>${esc(source.detail)}</p></article>`).join("");
   const allMemories = AeroCore.normalize(state.data.aero).memories.slice().sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
-  const memories = allMemories.length ? allMemories.map(memory => `<li class="is-${esc(memory.status)}"><span>${esc(memory.type)} · ${esc(memory.status)}</span><p>${esc(memory.claim)}</p><small>${memory.sourceMode === "explicit" ? "Taught by you" : Math.round(memory.confidence * 100) + "% confidence · " + (memory.successCount || 0) + " successful signal" + ((memory.successCount || 0) === 1 ? "" : "s")}</small><button type="button" data-action="aero-forget" data-id="${esc(memory.id)}" aria-label="Forget this memory">Forget</button></li>`).join("") : `<li class="aero-memory-empty"><p>Aero is not carrying anything yet.</p></li>`;
+  const memories = allMemories.length ? allMemories.map(memory => `<li class="is-${esc(memory.status)}"><span>${esc(memory.type)} · ${esc(memory.status)}</span><p>${esc(memory.claim)}</p><small>${memory.sourceMode === "explicit" ? "Taught by you" : Math.round(memory.confidence * 100) + "% confidence · " + (memory.successCount || 0) + " successful signal" + ((memory.successCount || 0) === 1 ? "" : "s")}</small><button type="button" data-action="aero-forget" data-id="${esc(memory.id)}" aria-label="Forget this memory">Forget</button></li>`).join("") : `<li class="aero-memory-empty"><p>No saved memories.</p></li>`;
   const firstPass = metrics.firstPassRate == null ? "&mdash;" : Math.round(metrics.firstPassRate * 100) + "%";
   const compression = metrics.compressionSamples ? (metrics.compression > 0 ? "+" : "") + Math.round(metrics.compression * 100) + "%" : "&mdash;";
   const memoryCount = metrics.activeMemories + " kept" + (metrics.candidateMemories ? " · " + metrics.candidateMemories + " candidate" + (metrics.candidateMemories === 1 ? "" : "s") : "");
   const proofLabel = metrics.proofReady ? "working" : "learning your baseline";
   return `<header class="aero-head">
-      <div class="aero-title-lockup"><img src="../assets/aero_logo.svg" alt=""><div><span class="eyebrow">YOUR OPERATING LAYER</span><h1>Aero</h1><p>One context. Clear routes. Reviewable actions.</p></div></div>
+      <div class="aero-title-lockup"><img src="../assets/lyfe-aero.svg" alt=""><div><span class="eyebrow">PERSONAL AI</span><h1>Aero</h1><p>Your assistant in Lyfe</p></div></div>
       <div class="aero-head-actions"><span class="sol-status">${statusHtml}</span><button class="linklike" data-action="settings">Controls</button><button class="linklike" data-action="sol-clear">Clear chat</button></div>
     </header>
     <div class="aero-workspace">
       <section class="aero-conversation panel">
         <div class="aero-conversation-context"><span>Working from</span><b>${esc(aeroSourceLabel(context.surface))}</b><button class="linklike" type="button" data-action="aero-context">Available context</button></div>
-        <div id="chat-log">${log || `<div class="aero-empty"><img src="../assets/aero_logo.svg" alt=""><h2>What should move?</h2><p>Say the outcome. Aero finds the context, chooses a route, and previews any changes.</p></div>`}</div>
+        <div id="chat-log">${log || `<div class="aero-empty"><img src="../assets/lyfe-aero.svg" alt=""><h2>Ask Aero</h2><p>Find a note, plan your day or add a task.</p></div>`}</div>
         <div class="sol-chips">${SOL_CHIPS.map(([c, send]) =>
           `<button class="chip" data-action="sol-chip" data-send="${send ? 1 : 0}" data-t="${esc(c)}">${esc(c.trim())}</button>`).join("")}
         </div>
         <form class="composer" data-form="sol">
-          <input type="text" id="sol-input" maxlength="2000" placeholder="Tell Aero the outcome, or use your own shorthand…" autocomplete="off" aria-label="Message Aero">
+          <input type="text" id="sol-input" maxlength="2000" placeholder="Message Aero" autocomplete="off" aria-label="Message Aero">
           <button class="btn btn-primary" type="submit">Send</button>
         </form>
         <p class="aero-composer-note">Workspace changes stay in preview until you approve them.</p>
       </section>
       <aside class="aero-rail">
-        <section class="aero-rail-card"><header><span class="eyebrow">AVAILABLE CONTEXT</span><b>${Math.round(context.provenanceCoverage * 100)}% ready</b></header><div class="aero-source-grid">${sourceCards || `<p>No sources are enabled.</p>`}</div><button class="linklike" type="button" data-action="settings">Choose sources →</button></section>
+        <section class="aero-rail-card"><header><span class="eyebrow">AVAILABLE CONTEXT</span><b>${context.sources.length} available</b></header><div class="aero-source-grid">${sourceCards || `<p>No sources are enabled.</p>`}</div><button class="linklike" type="button" data-action="settings">Choose sources →</button></section>
         <section class="aero-rail-card"><header><span class="eyebrow">WHAT AERO KNOWS</span><b>${memoryCount}</b></header><ul class="aero-memory-list">${memories}</ul><button class="linklike" type="button" data-action="aero-teach">Teach Aero →</button></section>
-        <section class="aero-rail-card aero-proof"><header><span class="eyebrow">GETTING EASIER</span><b>${proofLabel}</b></header><div class="aero-proof-grid"><div><strong>${metrics.scored}</strong><span>rated results</span></div><div><strong>${firstPass}</strong><span>right first time</span></div><div><strong>${metrics.averageWords ? metrics.averageWords.toFixed(1) : "&mdash;"}</strong><span>words needed</span></div><div><strong>${compression}</strong><span>less explaining</span></div></div><p>${metrics.compressionSamples} successful repeat${metrics.compressionSamples === 1 ? "" : "s"} compared so far.</p></section>
+        ${metrics.scored ? `<section class="aero-rail-card aero-proof"><header><span class="eyebrow">FEEDBACK</span><b>${proofLabel}</b></header><div class="aero-proof-grid"><div><strong>${metrics.scored}</strong><span>rated results</span></div><div><strong>${firstPass}</strong><span>right first time</span></div><div><strong>${metrics.averageWords ? metrics.averageWords.toFixed(1) : "&mdash;"}</strong><span>words needed</span></div><div><strong>${compression}</strong><span>less explaining</span></div></div><p>${metrics.compressionSamples} successful repeat${metrics.compressionSamples === 1 ? "" : "s"} compared so far.</p></section>` : ''}
       </aside>
     </div>`;
 }
@@ -2435,7 +2077,7 @@ async function solSay(bubbles, meta) {
   for (let index = 0; index < bubbles.length; index++) {
     const raw = bubbles[index];
     // sol never uses em dashes, whatever brain produced the text
-    const text = String(raw).replace(/\s*[—–]\s*/g, ", ");
+    const text = String(raw).replace(/\s*[\u2014\u2013]\s*/g, ", ");
     showTyping();
     await sleep(Math.min(420 + text.length * 14, 1500));
     hideTyping();
@@ -2680,7 +2322,7 @@ function solLocal(raw) {
     const hello = pick([`Hey${name ? " " + name.split(/\s+/)[0] : ""}.`, "Hey.", "Hello."]);
     const follow = c.dueToday.length || c.overdue.length
       ? `${c.dueToday.length + c.overdue.length} item${c.dueToday.length + c.overdue.length === 1 ? "" : "s"} need attention today.`
-      : "Nothing is pressing. What should move?";
+      : "Nothing is pressing. Ask Aero";
     return { bubbles: [hello, follow], actions: [] };
   }
 
@@ -3363,7 +3005,7 @@ function settingsModal() {
   const groqReady = !!(window.LyfeCloud && LyfeCloud.configured && LyfeCloud.aeroGatewayEnabled && LyfeCloud.user);
   const sourceToggle = (id, title, detail) => `<label class="aero-source-toggle"><input type="checkbox" name="source_${id}" ${sources[id] === false ? "" : "checked"}><span><b>${esc(title)}</b><small>${esc(detail)}</small></span></label>`;
   openModal(
-    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/aero_logo.svg" alt=""></div>
+    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/lyfe-aero.svg" alt=""></div>
      <form data-form="settings" class="settings-form">
        <section class="settings-section settings-account">
          <div class="settings-section-copy"><span>01</span><div><h4>Account</h4><p>Your Lyfe identity and sync.</p></div></div>
@@ -3375,7 +3017,7 @@ function settingsModal() {
            ${sourceToggle("today", "Today", "Due items and the immediate plan")}
            ${sourceToggle("tracking", "Tracking", "Tasks, projects, goals and work logs")}
            ${sourceToggle("library", "Library", "Notes, docs and saved items")}
-           ${sourceToggle("connect", "Connect", "People, threads, opportunities and workspace activity")}
+           ${sourceToggle("connect", "Connect", "Contact notes and follow-ups")}
            ${sourceToggle("gmail", "Gmail", "Recent sender, subject and snippet metadata only")}
            ${sourceToggle("profile", "Profile", "The identity and goals you chose to add")}
            ${sourceToggle("knowledge", "Knowledge vault", "ChatGPT, Gemini, and other files imported on this device")}
@@ -3557,13 +3199,13 @@ function renderNav() {
     <span>Connect</span>
     ${connectActivity.unread ? `<span class="nav-count">${connectActivity.unread}</span>` : `<span class="nav-connect-pulse" aria-hidden="true"></span>`}
   </a>`;
-  document.getElementById("nav").innerHTML = sunNav() + VIEWS.map(v => `
+  document.getElementById("nav").innerHTML = '<button class="lyfe-word" data-action="nav" data-view="today"><img src="../assets/lyfe.svg" alt="">Lyfe</button>' + VIEWS.map(v => `
     <button class="nav-item ${topSectionOf(state.view) === v.id ? "active" : ""}" data-action="nav" data-view="${v.id}">
       ${icon(v.id, "nav-ic")}
       <span>${v.label}</span>
       ${v.id === "tracking" && openCt ? `<span class="nav-count">${openCt}</span>` : ""}
       ${v.id === "sol" && state.unread > 0 ? `<span class="nav-dot" title="${state.unread} new"></span>` : ""}
-    </button>${v.id === "sol" ? connectNav : ""}`).join("") + hudHtml();
+    </button>${v.id === "sol" ? connectNav : ""}`).join("");
 }
 
 /* ray hover shows the section name under the sun */
@@ -3830,7 +3472,7 @@ function render() {
   // entrance + reveal animations only replay when the view actually changes
   const sameView = renderedView === state.view;
   renderedView = state.view;
-  const aeroEntry = state.view === "sol" ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/aero_logo.svg" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
+  const aeroEntry = ["sol","today"].includes(state.view) ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/lyfe-aero.svg" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
   main.innerHTML = `<div class="view-anim${sameView ? " same-view" : ""}">${html}</div>${aeroEntry}`;
 
   autoDecorate(main, sameView);
@@ -3839,7 +3481,6 @@ function render() {
   tickSky();
   if (state.view === "today") {
     loadGmailInbox(false);
-    loadWanderPhoto();
   }
 
   const det = document.getElementById("done-details");
@@ -4904,7 +4545,7 @@ let connectUiDigest = connectDigest();
 
 window.addEventListener("storage", (e) => {
   if (e.key === ACTIVE_KEY && revOfRaw(e.newValue) > (state.data.rev || 0)) absorbStored();
-  if (e.key === "lyfe.connect.preview.v1") {
+  if (e.key === contactKey()) {
     connectUiDigest = connectDigest();
     if (state.view === "today") render(); else renderNav();
   }
@@ -4994,9 +4635,12 @@ function bootApp() {
   }
 
   render();
-  maybeOfferConnectPlan();
-  maybeGreet();
-  scheduleNudge();
+  if (location.hash === "#/settings") {
+    history.replaceState(null, "", location.pathname + "#/today");
+    settingsModal();
+  } else {
+    maybeOfferConnectPlan();
+  }
 
   // important-task alarms: check now (fires immediately if one is overdue)
   // and keep watching the clock while the app is open
@@ -5070,9 +4714,9 @@ function showOnboarding() {
       <aside class="onb-story">
         <div class="onb-brand"><img src="../assets/lyfe_logo.png" alt=""><span>Lyfe</span></div>
         <div class="onb-story-main">
-          <span class="onb-kicker">YOUR SPACE, YOUR DEFAULTS</span>
-          <h2>Start with what matters.</h2>
-          <p>Give Lyfe a little direction now. Aero can make the rest feel lighter from day one.</p>
+          <span class="onb-kicker">LYFE</span>
+          <h2>Set up Lyfe</h2>
+          <p>Choose your preferences. You can change them later in Settings.</p>
           <div class="onb-story-points">
             <div><b>01</b><span><strong>Personal from the start</strong><small>Your priorities shape what Lyfe surfaces.</small></span></div>
             <div><b>02</b><span><strong>Always adjustable</strong><small>Change any answer later in Settings.</small></span></div>

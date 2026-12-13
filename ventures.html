@@ -34,12 +34,12 @@
   <meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
   <meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
 
-<link rel="preload" href="/assets/sonne-home/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/sonne-home/geist.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/sonne-home/site.css?v=3">
-<script src="/assets/sonne-home/main.js?v=3" defer></script>
-<link rel="stylesheet" href="/assets/sonne-home/work.css?v=4">
-<script defer src="/assets/sonne-home/work.js?v=4"></script>
+<link rel="stylesheet" href="/assets/sonne-home/site.css?v=6">
+<script src="/assets/sonne-home/main.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/sonne-home/work.css?v=6">
+<script defer src="/assets/sonne-home/work.js?v=6"></script>
 </head>
 <body id="top" class="products" data-area="products">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,50 +47,32 @@
 <nav aria-label="Main"><a aria-current="page" href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/downloads/">Downloads</a></nav>
 <div class="right"><a href="/about.html">Company</a><button class="menu" aria-label="Open menu" aria-controls="panel" aria-expanded="false" aria-haspopup="dialog" data-panel="menu"><i></i><i></i></button></div>
 </header>
-<main id="main"><section class="titleblock"><p class="eyebrow">Personal AI and software</p>
-<h1>Lyfe ecosystem</h1>
-<p class="intro">Plan your day in Lyfe. Ask Aero about a deadline, sketch an idea in Aerodeck and share it with your team in Connect.</p>
+<main id="main">
+<section class="lyfeHero" id="lyfe">
+<div class="emblem"><svg class="lyfe-sign" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#fff">
+
+<path d="M6 16 18 4v46a32 32 0 0 0 32 32h46L84 94H50A44 44 0 0 1 6 50Z"/>
+<path d="M23 16 35 4v46a15 15 0 0 0 15 15h46L84 77H50a27 27 0 0 1-27-27Z"/>
+<path d="M40 16 52 4v44h44L84 60H50a10 10 0 0 1-10-10Z"/>
+<circle cx="76" cy="24" r="12"/>
+</svg>
+</div>
+<div class="lyfeText lift"><p class="eyebrow">Personal workspace</p><h1>Lyfe</h1>
+<p class="intro">One place for your notes, tasks and calendar. Ask Aero to find what matters and review changes before you save them.</p><a href="/lyfe/" class="action">Open Lyfe</a></div>
 </section>
-<nav class="strip" aria-label="Software directory"><a href="#lyfe">Lyfe</a><a href="#aero">Aero</a><a href="#lyfe-connect">Connect</a><a href="#aerodeck">Aerodeck</a></nav>
-<section class="paper-light lift" id="lyfe"><div><p class="eyebrow">Personal workspace</p>
-<h2>Lyfe</h2>
-<p>Keep reminders, a reading list and your notes for the day together. Start in guest mode on this device or sign in to sync.</p>
-<a href="/lyfe/" class="action">Open Lyfe</a></div>
-<div class="day"><div class="sample-head"><span>Today</span><small>Sample list</small></div>
-<label><input type="checkbox" checked>Review the experiment plan</label><label><input type="checkbox">Calibrate the cameras</label><label><input type="checkbox">Write up the results</label><progress max="3" value="1" aria-label="Sample tasks completed"></progress><output>1 of 3 complete</output></div>
+<nav class="strip" aria-label="Lyfe ecosystem"><a href="#lyfe">Lyfe</a><a href="#aero">Aero</a><a href="#lyfe-connect">Connect</a><a href="#aerodeck">Aerodeck</a></nav>
+<section class="product-line lift" id="aero"><div class="symbol aero" aria-hidden="true"></div>
+<div><p class="eyebrow">Personal AI</p><h2>Aero</h2><p class="intro">Search your notes, check what’s due and turn a request into a plan. You decide which sources Aero can use.</p><div class="hero-actions"><a href="/lyfe/#/aero" class="action">Open Aero</a><a class="under" href="/aero/">How it works</a></div></div>
 </section>
-<section class="pair lift" id="aero"><div><p class="eyebrow">Personal AI</p>
-<h2>Aero</h2>
-<p class="copy">Ask a question about your work, check where the answer came from, then review a change before it takes effect.</p>
-<div class="linky"><a href="/aero/">Explore Aero</a><a href="/lyfe/#/aero">Open in Lyfe</a></div>
-</div>
-<div><div class="sample" data-flow>
-<div class="sample-head"><span>Aero</span><small>Interactive example</small></div>
-<div class="steps" role="group" aria-label="Choose an example"><button data-ask="0" aria-pressed="true">Lab notes</button><button data-ask="1" aria-pressed="false">Design review</button><button data-ask="2" aria-pressed="false">Travel</button></div>
-<div class="answer" aria-live="polite"><p data-quote>When are the lab notes due?</p>
-<p data-reply>The project checklist says Friday at 4 pm. Would you like a reminder?</p>
-</div>
-<div class="sample-base"><button class="solid" data-review>Prepare reminder</button><button class="under" data-reset>Reset</button></div>
-<p class="disclosure">Sample data only. Changes stay in this demo.</p>
-</div>
-</div></section>
-<section class="pair lift" id="lyfe-connect"><div><p class="eyebrow">Shared workspace</p>
-<h2>Lyfe Connect</h2>
-<p class="copy">Bring a question to a team, share a page and keep track of the next step. Your private notes stay in Lyfe unless you choose to share them.</p>
-<div class="linky"><a href="/lyfe/connect.html">Open Lyfe Connect</a></div>
-</div>
-<div><div class="connectArt"><img loading="lazy" src="/assets/lyfe_connect_logo.svg" alt="Lyfe Connect"></div>
-</div></section>
-<section class="pair lift" id="aerodeck"><div><p class="eyebrow">Digital notebook</p>
-<h2>Aerodeck</h2>
-<p class="copy">Sketch a circuit, solve an equation or annotate an idea. Try the canvas without an account, or sign in to the original notebook workspace.</p>
-</div>
-<div><a href="/aerodeck/" class="row"><strong>Try Aerodeck</strong><span>Draw on this device</span><i aria-hidden="true"></i></a><a href="https://rexzen.si/aerobook/" class="row"><strong>Existing workspace</strong><span>Sign in</span><i aria-hidden="true"></i></a></div>
+<section class="product-line lift" id="lyfe-connect"><div class="symbol lyfe-connect" aria-hidden="true"></div>
+<div><p class="eyebrow">People and projects</p><h2>Lyfe Connect</h2><p class="intro">Keep a record of the people you work with. Write down the next step and pick a date to follow up.</p><div class="hero-actions"><a href="/lyfe/connect.html" class="action">Open Connect</a></div></div>
 </section>
-<section class="more lift" id="lyfe-store"><h2>Hardware and research</h2>
-<a href="/devices/" class="row"><strong>Wearables</strong><span>Aero Locket, Glasses and Neural</span><i aria-hidden="true"></i></a><a href="/downloads/" class="row"><strong>Software releases</strong><span>Builds and engineering kits</span><i aria-hidden="true"></i></a><div id="eos-f1"><a href="/research.html#eos-f1" class="row"><strong>EOS-F1</strong><span>Research status and limitations</span><i aria-hidden="true"></i></a></div>
+<section class="product-line lift" id="aerodeck"><div class="symbol aerodeck" aria-hidden="true"></div>
+<div><p class="eyebrow">Drawing notebook</p><h2>Aerodeck</h2><p class="intro">Draw with a pen, a finger or a mouse. Return to your sketch in this browser or export it as a PNG.</p><div class="hero-actions"><a href="/aerodeck/" class="action">Start drawing</a><a class="under" href="https://rexzen.si/aerobook/">Existing workspace</a></div></div>
 </section>
-</main>
+<section class="pair lift" id="eos-f1"><div><p class="eyebrow">Beyond the workspace</p><h2>Hardware and research</h2><p class="copy">Explore the designs and studies behind our work.</p></div>
+<div><a href="/devices/" class="row"><strong>Devices</strong><span>Mechanical design</span><i aria-hidden="true"></i></a><a href="/research.html#eos-f1" class="row"><strong>EOS-F1</strong><span>Model evaluation</span><i aria-hidden="true"></i></a><a href="/downloads/" class="row"><strong>Downloads</strong><span>Software and fit kits</span><i aria-hidden="true"></i></a></div></section>
+<a class="next" href="/devices/"><small>Explore next</small><span>Devices</span><i aria-hidden="true"></i></a></main>
 
 <footer class="bottom"><div class="sign"><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
 <a href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></div>
@@ -98,24 +80,24 @@
 <div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
 </footer>
 <dialog id="panel" aria-labelledby="panel-title">
-  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><button aria-label="Close" class="close" autofocus></button></div>
+  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><span>Sonne Systems</span><button aria-label="Close" class="close" autofocus></button></div>
   <div id="panel-body"></div>
 </dialog>
 <template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
 <div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
-<div data-scene="products" style="background-image:url(/assets/studio/aero-film-poster.webp)"></div>
+<div data-scene="products" style="background-image:url(/assets/lyfe.svg)"></div>
 <div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
 <div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
 <div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
 <div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
 </div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
-<div class="workLinks"><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></div>
+<nav aria-label="Products and papers" class="workLinks"><a href="/lyfe/">Open Lyfe</a><a href="/lyfe/connect.html">Connect</a><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></nav>
 <a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
 <template id="credits">
   <h2 id="panel-title">Credits</h2>
   <p>The orbital sequence is a digital rendering. It uses Earth and night-light maps from <a href="https://github.com/vasturiano/three-globe/tree/master/example/img">three-globe</a> and cloud and ocean mask textures from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets">three.js</a>.</p>
-  <p>The silicon wafer is a digital study. Device images show mechanical and research prototypes.</p>
-  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Archivo.txt">Archivo</a>, <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a> and <a href="/assets/sonne-home/OFL-Instrument-Sans.txt">Instrument Sans</a>.</p>
+  <p>The silicon wafer is a digital study. Device illustrations show CAD models and proposed layouts.</p>
+  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Geist.txt">Geist</a> and <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a>.</p>
 </template>
 
 
