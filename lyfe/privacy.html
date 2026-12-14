@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy | Lyfe</title>
-  <meta name="description" content="How Lyfe and Aero Connect handle your account, private workspace, local contacts, and optional Gmail connection.">
+  <meta name="description" content="How Lyfe and Lyfe Connect handle your account, private workspace, local contacts, and optional Gmail connection.">
   <link rel="canonical" href="https://sonnesystems.com/lyfe/privacy.html">
   <meta name="theme-color" content="#101112">
   <link rel="icon" type="image/png" href="favicon-32.png">
@@ -12,6 +12,7 @@
 <script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
 <link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
 <script defer src="/assets/sonne-home/movement.js?v=10"></script>
+<link rel="stylesheet" href="/assets/sonne-home/app-motion.css?v=15">
 </head>
 <body>
   <header>
@@ -26,8 +27,8 @@
     <section>
       <h2>What Lyfe keeps</h2>
       <p>If you use Lyfe without an account, your tasks, notes, tracking, Library, settings, and Aero conversations stay in your browser. If you sign in, that private Lyfe state is synced to your own protected account record so it can follow you between devices.</p>
-      <p>File imports are read in your browser. When you approve an import, the resulting notes, projects and tasks follow the same storage settings as your Lyfe workspace. Opening an original Rexzen service takes you to a separate website with separate account access.</p>
-      <p>Connect saves contacts, notes and follow-up dates in this browser. Signed-in and guest contact lists are separate. Your profile can be copied to Connect from Lyfe. If Connect is enabled in Aero, Aero can use your contact notes and due dates as context.</p>
+      <p>File imports are read in your browser. When you approve an import, the resulting notes, projects and tasks follow the same storage settings as your Lyfe workspace. A workspace import does not create a public post.</p>
+      <p>The private contacts page saves contacts, notes and follow-up dates in this browser. Signed-in and guest contact lists are separate. Your Lyfe details can be copied to the private contacts page. If Connect is enabled in Aero, Aero can use your contact notes and due dates as context.</p>
     </section>
 
     <section>
@@ -64,7 +65,10 @@
     </section>
 
     <footer><span>Last updated 14 December 2026</span><a href="../">Sonne Systems</a></footer>
-  </main>
+  <section><h2>Lyfe Connect and public identity</h2>
+<p>Your Connect name, headline, signing key, saved posts and follows stay in this browser. Clearing site data removes the key and access to the same Lyfe ID. A Lyfe ID identifies a key, not a verified person.</p>
+<p>Creating a post saves it locally. Copying a share link puts its signed content into the link. Anyone with that link can read and forward it. Removing your copy cannot recall shared links. Opening external media contacts the linked host.</p>
+<p>When network publishing is enabled, Publish sends the signed post and display profile to the public feed using your Lyfe account. Anyone can read and copy a public post. Remove it from the feed using the same account. Private contacts, messages and tasks are never published by this feature.</p></section></main>
 <div id="sweep" aria-hidden="true"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="54" height="54"></div>
 </body>
 </html>

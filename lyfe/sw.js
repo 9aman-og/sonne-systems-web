@@ -2,8 +2,9 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-studio-10";
+const CACHE = "lyfe-shell-15";
 const SHELL = [
+  "../assets/sonne-home/app-motion.css?v=15",
   "./",
   "./index.html",
   "../assets/sonne-home/movement.css?v=10",
@@ -11,19 +12,19 @@ const SHELL = [
   "../assets/sonne-home/dusk.webp",
   "./styles.css?v=aero-core-14",
   "./supabase-config.js?v=aero-core-12",
-  "./cloud.js?v=aero-core-12",
+  "./cloud.js?v=network-12",
   "./aero-core.js?v=lyfe-10",
   "./aero-knowledge.js?v=aero-core-10",
-  "./app.js?v=lyfe-10",
-  "./desk.css?v=10",
-  "./desk.js?v=10",
-  "../aero/rexzen.js?v=9",
-  "../assets/lyfe-aero.svg?v=9",
+  "./app.js?v=lyfe-14",
+  "./desk.css?v=14",
+  "./desk.js?v=14",
+  "../aero/workspace.js?v=12",
+  "../assets/lyfe-aero.svg?v=14",
   "../assets/sonne-home/ridge.webp",
-  "./connect.html",
+  "./connect.html","./people.html","./network.js?v=14","./network.css?v=12","../assets/lyfe.svg?v=12",
   "./connect.css?v=people10",
   "./identity.css?v=7",
-  "./connect.js?v=people10",
+  "./connect.js?v=people12",
   "../assets/lyfe.svg",
   "../assets/sonne-home/geist.woff2",
   "../assets/sonne-home/orbit.webp",
@@ -33,10 +34,10 @@ const SHELL = [
   "./legal.css?v=2",
   "../assets/lyfe_connect_logo.png",
   "../assets/lyfe_connect_logo.svg",
-  "../assets/lyfe-aero.svg",
+  "./connect-512.png",
   "../assets/lyfe_logo.png",
   "./manifest.webmanifest",
-  "./icon-192.png?v=lyfe-10",
+  "./icon-192.png?v=lyfe-13",
   "./favicon-32.png?v=lyfe-10",
   "./icon-192.png",
   "./icon-512.png",
@@ -67,14 +68,16 @@ self.addEventListener("fetch", (e) => {
     (req.headers.get("accept") || "").includes("text/html");
 
   if (isDoc) {
+    const pageKey = url.pathname === '/lyfe/' ? './index.html' : './'+url.pathname.split('/').pop();
+    if (!['./connect.html','./index.html','./people.html','./privacy.html'].includes(pageKey)) return;
     // network-first so the app shell updates the moment you're online
     e.respondWith(
       fetch(req, { cache: "no-store" }).then((res) => {
         const copy = res.clone();
-        const pageKey = url.pathname.endsWith("/connect.html") ? "./connect.html" : "./index.html";
+        if (!res.ok || res.redirected) return res;
         caches.open(CACHE).then((c) => c.put(pageKey, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match(req).then((h) => h || caches.match(url.pathname.endsWith("/connect.html") ? "./connect.html" : "./index.html")))
+      }).catch(() => caches.match(pageKey))
     );
     return;
   }
@@ -93,7 +96,10 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // versioned static assets: cache-first, then fill the cache
+  // Ignore data endpoints, access tokens and cross-scope navigations.
+  if (req.headers.has("authorization") || !/\.(?:js|css|woff2?|png|svg|webp|webmanifest)$/i.test(url.pathname)) return;
+  if ([...url.searchParams.keys()].some(key => key !== "v")) return;
+  // Versioned static assets are cache-first.
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.status === 200 && res.type === "basic") {

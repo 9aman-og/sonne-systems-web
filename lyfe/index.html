@@ -34,8 +34,7 @@
   });
 })();
 </script>
-<link rel="icon" type="image/png" href="/lyfe/favicon-32.png?v=lyfe-10">
-<link rel="icon" type="image/png" sizes="192x192" href="/lyfe/icon-192.png?v=lyfe-10">
+<link rel="icon" href="/assets/lyfe.svg?v=12" type="image/svg+xml">
 
 <!-- installable Android / PWA -->
 <link rel="manifest" href="/lyfe/manifest.webmanifest">
@@ -44,7 +43,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lyfe">
-<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-10">
+<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-13">
 
 <!-- warm up the photo pipes so Wander and the daily calm land faster -->
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
@@ -52,10 +51,14 @@
 <link rel="dns-prefetch" href="https://picsum.photos">
 <link rel="stylesheet" href="/lyfe/styles.css?v=aero-core-14">
 <link rel="stylesheet" href="/lyfe/identity.css?v=7">
-<link rel="stylesheet" href="/lyfe/desk.css?v=10">
+<link rel="stylesheet" href="/lyfe/desk.css?v=14">
 <script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
 <link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
 <script defer src="/assets/sonne-home/movement.js?v=10"></script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Sonne Systems">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sonnesystems.com/lyfe/#webpage","url":"https://sonnesystems.com/lyfe/","name":"Lyfe | Sonne Systems","description":"Keep your notes, tasks and calendar in Lyfe. Ask Aero to find a note or help plan your day.","isPartOf":{"@id":"https://sonnesystems.com/#website"},"publisher":{"@id":"https://sonnesystems.com/#organization"},"breadcrumb":{"@id":"https://sonnesystems.com/lyfe/#navigation"},"inLanguage":"en","mainEntity":{"@type":"WebApplication","name":"Lyfe","url":"https://sonnesystems.com/lyfe/","applicationCategory":"ProductivityApplication","operatingSystem":"Web","description":"Keep your notes, tasks and calendar in Lyfe. Ask Aero to find a note or help plan your day."}},{"@type":"BreadcrumbList","@id":"https://sonnesystems.com/lyfe/#navigation","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonne Systems","item":"https://sonnesystems.com/"},{"@type":"ListItem","position":2,"name":"Lyfe","item":"https://sonnesystems.com/ventures.html"},{"@type":"ListItem","position":3,"name":"Workspace","item":"https://sonnesystems.com/lyfe/"}]}]}</script>
+<link rel="stylesheet" href="/assets/sonne-home/app-motion.css?v=15">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -80,12 +83,12 @@
   <div class="auth-shell">
     <section class="auth-story" aria-label="Lyfe by Sonne Systems">
       <a href="/" class="maker"><img src="../assets/SonneSystemsCompanyLogo.svg" alt="">Sonne Systems</a>
-      <div class="identity"><img src="../assets/lyfe.svg" alt="">Lyfe</div>
-      <a href="/ventures.html" class="about-link">Explore the ecosystem ↗</a>
+      <div class="identity"><img src="/assets/lyfe.svg?v=12" alt="">Lyfe</div>
+      <a href="/ventures.html" class="about-link">Explore Lyfe ↗</a>
     </section>
     <section class="auth-card">
       <div class="auth-mark" aria-hidden="true">
-        <img src="../assets/lyfe_logo.png" alt="">
+        <img src="/assets/lyfe.svg?v=12" alt="">
       </div>
       <h1 class="auth-title">Open Lyfe</h1>
       <p class="auth-tag">Your notes, tasks and personal AI.</p>
@@ -113,7 +116,7 @@
       <p class="auth-error" data-auth-error role="alert" hidden></p>
       <button class="auth-btn auth-guest" data-action="auth-guest" type="button">Continue as guest</button>
       <p class="auth-fine">Guest work stays in this browser. Sign in for sync.</p>
-      <p class="auth-fine"><a style="color:inherit" href="/ventures.html">Lyfe ecosystem</a> &nbsp; · &nbsp; <a style="color:inherit" href="/lyfe/connect.html">Connect</a> &nbsp; · &nbsp; <a style="color:inherit" href="/aerodeck/">Aerodeck</a></p>
+      <p class="auth-fine"><a style="color:inherit" href="/ventures.html">About Lyfe</a> &nbsp; · &nbsp; <a style="color:inherit" href="/lyfe/connect.html">Connect</a> &nbsp; · &nbsp; <a style="color:inherit" href="/aerodeck/">Aerodeck</a></p>
     </section>
   </div>
 </div>
@@ -123,18 +126,18 @@
 <div id="modal-root"></div>
 <div id="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/lyfe/supabase-config.js?v=aero-core-12"></script>
-<script src="/lyfe/cloud.js?v=aero-core-12"></script>
+<script src="/lyfe/cloud.js?v=network-12"></script>
 <script src="/lyfe/aero-core.js?v=lyfe-10"></script>
 <script src="/lyfe/aero-knowledge.js?v=aero-core-10"></script>
-<script src="/aero/rexzen.js?v=9"></script>
-<script src="/lyfe/desk.js?v=10"></script>
-<script src="/lyfe/app.js?v=lyfe-10"></script>
+<script src="/aero/workspace.js?v=12"></script>
+<script src="/lyfe/desk.js?v=14"></script>
+<script src="/lyfe/app.js?v=lyfe-14"></script>
 <script>
 /* register the service worker so Lyfe installs + runs offline on Android.
    only over http/https (not file://). */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js?v=lyfe-10").catch(function () { /* offline install optional */ });
+    navigator.serviceWorker.register("sw.js?v=lyfe-12").catch(function () { /* offline install optional */ });
   });
 }
 </script>

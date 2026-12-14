@@ -86,8 +86,11 @@ def check_papers():
             if f.read(4) != b"SSE1":
                 PROBLEMS.append(f"papers: {enc.name} lacks the SSE1 header (not our format?)")
     html = (ROOT / "papers.html").read_text(encoding="utf-8")
-    if re.search(r'(?:href|data-paper)=["\'][^"\']+\.pdf["\']', html, re.IGNORECASE):
-        PROBLEMS.append("papers: archive page links to a plaintext PDF")
+    public = {"/releases/research/neural-r0.pdf", "/releases/research/d4096.pdf"}
+    for link in LINK_RE.findall(html):
+        path = link.split("#")[0].split("?")[0]
+        if path.lower().endswith(".pdf") and path not in public:
+            PROBLEMS.append(f"papers: unexpected public document {path}")
 
 
 def png_size(path: Path):
@@ -179,19 +182,30 @@ def check_brand_and_indexing():
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locations = {node.text for node in sitemap.findall(".//s:loc", namespace)}
         expected_locations = {
+            "https://sonnesystems.com/devices/glasses/",
+            "https://sonnesystems.com/devices/locket/",
+            "https://sonnesystems.com/devices/earphones/",
+            "https://sonnesystems.com/devices/beanie/",
+            "https://sonnesystems.com/devices/view/",
+            "https://sonnesystems.com/devices/dock/",
+
             "https://sonnesystems.com/",
-            "https://sonnesystems.com/research.html",
             "https://sonnesystems.com/ventures.html",
+            "https://sonnesystems.com/lyfe/",
             "https://sonnesystems.com/aero/",
-            "https://sonnesystems.com/projects/",
+            "https://sonnesystems.com/lyfe/connect.html",
             "https://sonnesystems.com/focus/",
             "https://sonnesystems.com/aerodeck/",
-            "https://sonnesystems.com/lyfe/",
-            "https://sonnesystems.com/lyfe/connect.html",
-            "https://sonnesystems.com/about.html",
+            "https://sonnesystems.com/store/",
+            "https://sonnesystems.com/projects/",
             "https://sonnesystems.com/devices/",
-            "https://sonnesystems.com/2piarc/",
+            "https://sonnesystems.com/devices/development/",
+            "https://sonnesystems.com/research.html",
+            "https://sonnesystems.com/research/eos-wm/",
+            "https://sonnesystems.com/research/eos-f1/",
+            "https://sonnesystems.com/papers.html",
             "https://sonnesystems.com/downloads/",
+            "https://sonnesystems.com/about.html",
         }
         if locations != expected_locations:
             PROBLEMS.append("indexing: sitemap.xml does not contain exactly the canonical public URLs")
@@ -243,6 +257,8 @@ def check_lyfe_shell():
 
 
 def main() -> int:
+    from validate_release import validate
+    PROBLEMS.extend(validate(ROOT))
     check_dashes()
     check_links()
     for asset in ("assets/engineering/glasses.mesh", "assets/lyfe.svg", "assets/sonne-home/geist.woff2"):

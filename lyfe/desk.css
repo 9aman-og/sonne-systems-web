@@ -4,7 +4,7 @@ html:root[data-theme] #app #sidebar #nav{display:flex;flex:1;align-items:center;
 #app #nav .desk-brand,.desk-tabs,.desk-tabs>*,.desk-label,.desk-row,.day-shortcuts,.day-shortcuts button,.desk-entry,.desk-add,.chat-options,.desk-prompts,.desk-prompt .desk-row>div{display:flex;align-items:center;gap:10px}
 #app :is(.desk-brand,.desk-tabs>*,.desk-home),.desk-entry,.desk-day button:not([class]),.desk-chat button:not(.btn),.desk-row button,.desk-panel button:not(.btn){border:none;box-shadow:none;background:none;text-decoration:none;margin:0;color:inherit;font:inherit;cursor:pointer;transition:color .2s,background .2s,transform .25s}
 #app #nav .desk-brand{font-size:26px;font-weight:560;letter-spacing:-.055em;padding:0}
-html[data-theme=light] :is(.desk-brand,.desk-home) img{filter:brightness(0)}
+html[data-theme=light] .desk-home img{filter:brightness(0)}
 .desk-home img{display:block;transition:transform .65s cubic-bezier(.17,.8,.2,1)}
 .desk-home:hover img{transform:rotate(50deg)}
 #app #nav .desk-tabs{gap:2px}
@@ -60,7 +60,7 @@ html:root[data-theme] #app #main[data-view=sol]{padding-bottom:0;max-width:1650p
 .desk-chat:not(.has-chat) .desk-compose{margin-block:auto;padding-bottom:7vh}
 .desk-chat:not(.has-chat) #chat-log,.has-chat .desk-intro,.has-chat .desk-prompts{display:none}
 .desk-intro{text-align:center}
-.air{width:clamp(190px,28vw,320px);max-height:16vh;color:#e66b32;overflow:visible}
+.air{width:clamp(190px,28vw,320px);max-height:16vh;color:#607ff8;overflow:visible}
 .air path{transform-origin:center;animation:ripple 6s ease-in-out infinite alternate}
 .air path:nth-child(3n){animation-delay:-1s}
 .air path:nth-child(3n+1){animation-delay:-2s}
@@ -135,3 +135,25 @@ html:root[data-theme] #app #sidebar .side-foot{width:auto;position:static;flex:n
 #app .desk-entry:focus-visible,#app .desk-chat button:focus-visible,.desk-tabs>*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 html:root[data-theme] #app .internal-view [data-reveal]{opacity:1;transform:none;filter:none}
 @media(max-width:370px){html:root[data-theme] #app #sidebar .side-foot{gap:7px}.day-shortcuts{gap:5px}#app .day-shortcuts button{font-size:11px;padding:8px}#app .desk-dates button{font-size:17px}}
+
+#auth-gate .identity img,.desk-brand img,#nav img[src*="lyfe-aero"]{filter:none!important;border-radius:25%;object-fit:contain}
+#auth-gate .identity{gap:.17em}
+#auth-gate .identity img{transition:transform .6s cubic-bezier(.21,.71,.23,1)}
+#auth-gate .identity:hover img{transform:translateY(-6px) rotate(-4deg)}
+#app .desk-prompt{transition:border-color .25s,box-shadow .25s}
+#app .desk-prompt:focus-within{border-color:#e27147;box-shadow:0 8px 52px #d84d2014}
+#app .desk-send{transition:transform .28s}
+#app .desk-send:hover{transform:translateY(-2px)}
+#app .desk-label img{filter:none}
+@media(prefers-reduced-motion:reduce){#app .air path,#auth-gate .identity img,#app .desk-send{animation:none;transition:none}}
+
+.air-orbit{position:relative;display:grid;place-items:center;margin:0 auto;isolation:isolate;max-width:100%}
+.air-orbit .air{grid-area:1/1;color:#ee6436;opacity:.59;width:clamp(240px,31vw,430px)}
+.air-orbit img{grid-area:1/1;z-index:1;width:clamp(56px,7.2vw,90px);border-radius:26%;box-shadow:0 12px 40px #32170221;animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-5px)}}
+#app .desk-row .desk-send{background:#ff6b38;color:#1b1c1e}
+#app .desk-prompts button{transition:transform .25s,background-color .25s}
+#app .desk-prompts button:hover{transform:translateY(-2px)}
+#app .desk-prompt textarea{line-height:1.45}
+@media(prefers-reduced-motion:reduce){.air-orbit img{animation:none}}
+@media(max-height:680px){.air-orbit img{width:42px}}

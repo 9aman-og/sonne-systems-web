@@ -38,7 +38,7 @@
       for(const [a] of chapters)a.removeAttribute('aria-current');
       if(active){
         active.setAttribute('aria-current','location');
-        if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=active.offsetLeft-24;
+        if(active.offsetWidth && rail.scrollWidth>rail.clientWidth)rail.scrollLeft=active.offsetLeft-24;
       }
     }
     if(reducedMotion.matches||html.hasAttribute('data-paused'))return;

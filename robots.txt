@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /papers.html
+Disallow: /tests/
+Disallow: /lyfe/tests/
+Disallow: /altpsi/
 Disallow: /papers/
 
 Sitemap: https://sonnesystems.com/sitemap.xml

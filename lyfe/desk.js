@@ -1,7 +1,24 @@
 'use strict';
 const deskZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let deskDay='', deskDraft='', deskWaiting=0;
-const deskMark='<img src="/assets/lyfe-aero.svg?v=9" width="26" height="26" alt="">';
+const aeroStarts=new Map([['plan','Plan my day'],['task','Add a task to '],['remind','Remind me in 20 minutes to ']]);
+const aeroStart=aeroStarts.get(new URLSearchParams(location.search).get('start'));
+if(location.pathname.startsWith('/aero/') && aeroStart) {
+  const draftObserver=new MutationObserver(()=>{
+    const input=document.getElementById('sol-input');
+    if(!input)return;
+    draftObserver.disconnect();
+    if(!input.value&&!deskDraft){
+      input.value=aeroStart;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    const url=new URL(location.href);
+    url.searchParams.delete('start');
+    history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+  });
+  draftObserver.observe(document.body,{childList:true,subtree:true});
+}
+const deskMark='<img src="/assets/lyfe-aero.svg?v=14" width="26" height="26" alt="">';
 const deskIcon=(name)=>{
   const paths={
     today:'M3 6h18v15H3zM7 3v6m10-6v6M3 11h18m-13 5h3',
@@ -21,9 +38,9 @@ const deskIcon=(name)=>{
 };
 function deskNav(){
   const current=topSectionOf(state.view),chat=current==='sol';
-  const items=[['today','Today','today'],['sol','Aero',''],['tracking','Tracking','tasks'],['library','Library','library'],['profile','Profile','profile']];
+  const items=[['today','Today','today'],['sol','Aero',''],['tracking','Tasks','tasks'],['library','Library','library'],['profile','Profile','profile']];
   const nav=items.map(([id,label,glyph])=>`<button data-action="nav" data-view="${id}" ${current===id?'aria-current="page"':''}>${glyph?deskIcon(glyph):deskMark}${label}</button>`).join('');
-  document.getElementById('nav').innerHTML=`<a class="desk-brand" href="/lyfe/"><img src="/assets/lyfe.svg" alt="" width="30" height="30">Lyfe</a><div class="desk-tabs">${nav}<a href="/lyfe/connect.html">${deskIcon('people')}Connect</a></div>`;
+  document.getElementById('nav').innerHTML=`<a class="desk-brand" href="/lyfe/"><img src="/assets/lyfe.svg?v=12" alt="" width="30" height="30">Lyfe</a><div class="desk-tabs">${nav}<a href="/lyfe/connect.html">${deskIcon('people')}Connect</a></div>`;
   document.title=(chat?'Aero':(items.find(i=>i[0]===current)?.[1]||'Today')+' | Lyfe')+' · Sonne Systems';
   document.body.classList.toggle('in-chat',chat);
 }
@@ -58,13 +75,13 @@ function deskToday(){
   <section><div class="desk-row"><h2>Projects</h2><button data-action="new-project">＋ New</button></div>
   ${projects.slice(0,4).map(p=>`<button class="desk-entry" data-action="nav" data-view="projects">${deskIcon('memory')}<strong>${esc(p.name)}</strong><small>${data.tasks.filter(t=>t.projectId===p.id&&t.status!=='done').length} open</small></button>`).join('')||'<p class="desk-hint">Group related tasks in a project.</p>'}
   <button class="desk-entry" data-desk="import">${deskIcon('import')}Import from Aero or a file</button>
-  </section><a class="desk-entry" href="/lyfe/connect.html#notifications">${deskIcon('people')}Follow-ups <small>${connectSummary().unread||0} due ↗</small></a></div></div></div>`;
+  </section><a class="desk-entry" href="/lyfe/people.html#notifications">${deskIcon('people')}Follow-ups <small>${connectSummary().unread||0} due ↗</small></a></div></div></div>`;
 }
 function deskArt(){
-  return '<svg class="air" viewBox="0 0 320 134" fill="none" aria-hidden="true">'+Array.from({length:42},(_,i)=>{
+  return '<div class="air-orbit"><img src="/assets/lyfe-aero.svg?v=14" alt=""><svg class="air" viewBox="0 0 320 134" fill="none" aria-hidden="true">'+Array.from({length:42},(_,i)=>{
     const a=i/41,offset=32*Math.sin(a*Math.PI),y=16+100*a;
     return `<path stroke="currentColor" stroke-width=".95" stroke-opacity="${.32+.65*Math.sin(a*Math.PI)}" d="M 24 74 C 30 ${146-y} 96 ${y-offset} 160 ${67-offset} S 273 ${y+13} 296 60 C 260 ${151-y} 231 ${133-y} 160 ${67+offset} S 52 ${y} 24 74 Z"/>`;
-  }).join('')+'</svg>';
+  }) .join('')+'</svg></div>';
 }
 function deskChat(){
   const d=state.data;
@@ -77,7 +94,7 @@ function deskChat(){
     <button aria-label="Chat history" data-desk="threads">${deskIcon('clock')}<span>History</span></button><button aria-label="New chat" data-desk="fresh">${deskIcon('add')}<span>New chat</span></button><button data-desk="options" aria-label="Chat tools">•••</button></div></div>
     <div id="chat-log" aria-live="polite">${log}</div>
     <div class="desk-compose">
-    <div class="desk-intro">${deskArt()}<h1>What’s on your mind?</h1></div>
+    <div class="desk-intro">${deskArt()}<h1>What should we work on?</h1></div>
     <form class="desk-prompt" data-form="sol">
     <textarea id="sol-input" maxlength="2000" rows="2" aria-label="Message Aero" placeholder="Ask Aero or plan your day…"></textarea>
     <div class="desk-row"><div><button type="button" data-desk="import" title="Import a file" aria-label="Import a file">${deskIcon('add')}</button>
@@ -188,14 +205,12 @@ document.addEventListener('click',e=>{
     case 'options':
       deskPanel('Models & connections',`<p>The planner works in this browser. For open questions, connect Ollama or configure cloud AI in Settings.</p>
       <button class="desk-entry" data-action="settings">Model settings ↗</button><button class="desk-entry" data-action="aero-context">Choose sources ↗</button><button class="desk-entry" data-desk="memory">Memory ↗</button>
-      <a class="desk-entry" href="/lyfe/connect.html">Aero Connect ↗</a><a class="desk-entry" href="/focus/">How Aero works ↗</a>
-      <p>Original Aero services use your separate Rexzen account and storage.</p>
-      <a class="desk-entry" href="https://rexzen.si/aero/">Aero on Rexzen ↗</a>
-      <a class="desk-entry" href="https://rexzen.si/aero/spaces/">Spaces ↗</a>
-      <a class="desk-entry" href="https://rexzen.si/aero/chat/">On-device model ↗</a>
-      <a class="desk-entry" href="https://rexzen.si/aero/download/#android-setup">Android setup ↗</a>`);break;
+      <a class="desk-entry" href="/lyfe/connect.html">Lyfe Connect ↗</a><a class="desk-entry" href="/focus/">How Aero works ↗</a>
+      <a class="desk-entry" href="/aerodeck/">Aerodeck ↗</a>
+      <a class="desk-entry" href="/lyfe/people.html">Private contacts ↗</a>
+      <a class="desk-entry" href="/downloads/#software">Apps and installation ↗</a>`);break;
     case 'import':
-      deskPanel('Import to Lyfe','<p>Choose an Aero workspace export, a text or Markdown note, a saved email or a Slack day file. Review the contents before saving.</p><input id="desk-file" aria-label="Choose file" type="file" accept=".json,.md,.eml,.txt"><p><a href="https://rexzen.si/aero/work/" target="_blank" rel="noopener">Open original Aero workspace ↗</a></p>');
+      deskPanel('Import to Lyfe','<p>Choose an Aero workspace export, a text or Markdown note, a saved email or a Slack day file. Review the contents before saving.</p><input id="desk-file" aria-label="Choose file" type="file" accept=".json,.md,.eml,.txt">');
       document.getElementById('desk-file').onchange=e=>deskImport(e.target.files[0]).catch(err=>toast(err.message));break;
     case 'dictate':{
       const input=document.getElementById('sol-input');

@@ -177,5 +177,5 @@
       el('#new').disabled=false;
     }catch{notice.textContent='This browser could not open contact storage. Check site data permissions.'}
   })();
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=lyfe-10').catch(()=>{});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=lyfe-12').catch(()=>{});
 })();
