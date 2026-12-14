@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive layout tests | Sonne Systems</title>
+<style>
+*{box-sizing:border-box}
+body{background:#222426;color:#fff;margin:10px;font:14px system-ui}
+nav,main{display:flex;gap:10px;align-items:start}
+nav{flex-wrap:wrap;margin-bottom:8px}
+button{background:#454748;color:white;font:inherit;cursor:pointer;border:none;border-radius:5px;padding:6px 12px}
+button[aria-pressed=true]{background:#fafafa;color:#101112}
+iframe{display:block;background:white;border:0}
+output{display:block;line-height:24px}
+</style>
+</head>
+<body>
+<nav aria-label="Test a page"></nav>
+<main></main>
+<script>
+const pages = {Home:'/',Lyfe:'/lyfe/',Aero:'/aero/',Connect:'/lyfe/connect.html',Devices:'/devices/',Projects:'/projects/',Research:'/research.html',Ecosystem:'/ventures.html'};
+const screens = [[320,667],[390,844],[430,830]];
+const main=document.querySelector('main');
+for(const [name,path] of Object.entries(pages)){
+  const button=document.createElement('button');
+  button.textContent=name;
+  document.querySelector('nav').append(button);
+  button.onclick=()=>{
+    for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+    main.replaceChildren();
+    for(const [width,height] of screens){
+      const section=document.createElement('section');
+      const out=document.createElement('output');
+      const frame=document.createElement('iframe');
+      frame.width=width;frame.height=height;frame.title=name+' '+width;
+      frame.onload=()=>{
+        const doc=frame.contentDocument;
+        if(!doc)return;
+        const measure=()=>{
+          const extra=doc.documentElement.scrollWidth-width;
+          out.textContent=width+' × '+height+(extra>0?' / Overflow '+extra+'px':' / Fits');
+        };
+        new ResizeObserver(measure).observe(doc.body);
+        doc.fonts.ready.then(measure);
+      };
+      frame.src=path;
+      section.append(out,frame);
+      main.append(section);
+    }
+  };
+}
+</script>
+</body>
+</html>
