@@ -150,7 +150,7 @@ document.addEventListener('click',e=>{
   if(a && a.hash){e.preventDefault();closePanel(a.hash)}
   else if(e.target.closest('.close')||(e.target===panel&&e.clientX<panel.getBoundingClientRect().left))closePanel();
 });
-panel.addEventListener('close',playback);
+panel.addEventListener('close',()=>{menu.setAttribute('aria-expanded','false');playback()});
 panel.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
 addEventListener('popstate',()=>{if(panel.open)closePanel()});
 draw();root.classList.add('js');

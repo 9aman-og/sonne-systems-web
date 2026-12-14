@@ -1,0 +1,134 @@
+:root{--bar:76px;--dock:0px}
+html:root[data-theme] #app #sidebar{height:var(--bar);min-height:0;padding:0 4vw;display:flex;flex-direction:row;align-items:center;gap:20px;top:0;position:sticky;background:var(--bg);border-bottom:1px solid var(--hair-soft);overflow:visible;backdrop-filter:none;transform:none}
+html:root[data-theme] #app #sidebar #nav{display:flex;flex:1;align-items:center;justify-content:flex-start;gap:4vw;overflow:visible;position:static;width:auto;background:none;margin:0;padding:0;border:0;box-shadow:none;transform:none;min-width:0}
+#app #nav .desk-brand,.desk-tabs,.desk-tabs>*,.desk-label,.desk-row,.day-shortcuts,.day-shortcuts button,.desk-entry,.desk-add,.chat-options,.desk-prompts,.desk-prompt .desk-row>div{display:flex;align-items:center;gap:10px}
+#app :is(.desk-brand,.desk-tabs>*,.desk-home),.desk-entry,.desk-day button:not([class]),.desk-chat button:not(.btn),.desk-row button,.desk-panel button:not(.btn){border:none;box-shadow:none;background:none;text-decoration:none;margin:0;color:inherit;font:inherit;cursor:pointer;transition:color .2s,background .2s,transform .25s}
+#app #nav .desk-brand{font-size:26px;font-weight:560;letter-spacing:-.055em;padding:0}
+html[data-theme=light] :is(.desk-brand,.desk-home) img{filter:brightness(0)}
+.desk-home img{display:block;transition:transform .65s cubic-bezier(.17,.8,.2,1)}
+.desk-home:hover img{transform:rotate(50deg)}
+#app #nav .desk-tabs{gap:2px}
+#app #nav .desk-tabs>*{font-size:14px;color:var(--ink-2);gap:7px;border-radius:9px;padding:11px clamp(8px,1vw,22px);font-weight:500;line-height:20px;justify-content:center}
+#app #nav .desk-tabs img{width:19px;height:19px}
+#app #nav .desk-tabs>*:hover,.desk-panel button:not(.btn):hover,.desk-row button:hover,.desk-day .desk-entry:hover,.desk-chat button:hover{background:var(--panel-2);color:var(--ink)}
+#app #nav .desk-tabs>[aria-current]{background:var(--ink);color:var(--bg)}
+html[data-theme=light] .desk-tabs>[aria-current] img{outline:1px solid #aaa;border-radius:5px}
+#app .view-anim{animation:desk-in .45s cubic-bezier(.2,.8,.23,1) both}
+#app .view-anim.same-view{animation:none}
+@keyframes desk-in{from{opacity:0;translate:0 9px}to{opacity:1;translate:none}}
+html:root[data-theme] #app #main:not(.internal-view){padding:0 4vw calc(48px + var(--dock));width:100%;max-width:1490px}
+.desk-day{padding-top:clamp(18px,2.4vw,44px)}
+.day-art{isolation:isolate;position:relative;display:flex;align-items:flex-end;overflow:hidden;min-height:clamp(245px,31vh,400px);border-radius:15px;color:white;padding:clamp(26px,3vw,58px);background:#171a1d}
+.day-art:before,.day-art:after{content:"";position:absolute;inset:0;z-index:-1}
+.day-art:before{background:url(/assets/sonne-home/ridge.webp) center 51%/cover;animation:breathe 30s alternate infinite ease-in-out}
+.day-art:after{background:linear-gradient(90deg,#030509b5,transparent 86%),linear-gradient(0deg,#03050844,transparent)}
+@keyframes breathe{to{transform:scale(1.08) translateY(-2%)}}
+.day-art p{font-size:15px;opacity:.92;margin:0}
+#app .day-art h1{font-size:clamp(43px,5.6vw,92px);font-weight:420;letter-spacing:-.06em;line-height:1.05;color:white;margin:10px 0 28px;overflow-wrap:anywhere}
+#app .day-shortcuts button{border:1px solid #ffffff52;color:white;border-radius:24px;background:#18181844;backdrop-filter:blur(14px);padding:10px 16px;font-size:14px;gap:7px;line-height:20px}
+#app .day-shortcuts button:first-child,#app .day-shortcuts button:hover{background:#fff;color:#131415}
+.day-shortcuts img{width:19px;height:19px}
+.desk-columns{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:6vw}
+.desk-columns section{padding:32px 0;border-bottom:1px solid var(--hair-soft)}
+.desk-columns section:last-child{border:0}
+.desk-row{justify-content:space-between}
+#app .desk-columns h2,.desk-panel h2,.desk-week strong{margin:0;font-size:clamp(21px,1.8vw,30px);line-height:1.22;font-weight:510;letter-spacing:-.045em}
+#app .desk-row button,.desk-panel button:not(.btn){display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--ink-2)}
+.desk-panel .desk-row{margin-bottom:20px}
+.desk-panel p,.desk-hint,.desk-disclose{color:var(--ink-3);font-size:14px;line-height:1.6;margin:17px 0 0}
+.desk-panel p{margin-bottom:16px}
+.desk-entry{width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--hair-soft);font-size:15px;line-height:1.45;overflow-wrap:anywhere;padding:10px 2px}
+.desk-entry small,.desk-entry button:last-child{margin-left:auto;white-space:nowrap;color:var(--ink-3)}
+.desk-entry input{width:18px}
+.desk-entry strong{font-weight:480;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.desk-entry[hidden]{display:none}
+.desk-add{background:var(--panel);border:1px solid var(--hair);border-radius:10px;padding:6px 7px 6px 16px;margin-top:22px}
+.desk-add:focus-within,#app .desk-prompt:focus-within{border-color:var(--ink-3)}
+#app .desk-add input{flex:1;background:transparent;box-shadow:none;border:none;outline:none;padding:8px 0;font-size:16px;min-width:0}
+#app .desk-add button{color:var(--bg);background:var(--ink);padding:9px 17px;border-radius:6px;font-size:14px}
+.desk-dates{margin-top:16px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#app .desk-dates button{position:relative;display:grid;justify-content:center;gap:6px;padding:13px 0 19px;border-radius:10px;font-size:20px}
+.desk-dates small{font-size:12px;opacity:.8}
+.desk-dates i{width:5px;height:5px;position:absolute;bottom:8px;left:calc(50% - 2px);border-radius:50%;background:#f67944}
+#app .desk-dates button:hover{background:var(--panel-2)}
+#app .desk-dates button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:root[data-theme] #app #main[data-view=sol]{padding-bottom:0;max-width:1650px}
+.desk-chat{height:calc(100dvh - var(--bar) - var(--dock));min-height:490px;display:flex;flex-direction:column;padding-bottom:14px}
+.chat-top{padding:18px 0}
+.desk-label{font-weight:540;letter-spacing:-.042em;font-size:23px}
+.desk-compose,#app .desk-chat #chat-log{width:min(760px,100%);margin-inline:auto}
+.desk-chat:not(.has-chat) .desk-compose{margin-block:auto;padding-bottom:7vh}
+.desk-chat:not(.has-chat) #chat-log,.has-chat .desk-intro,.has-chat .desk-prompts{display:none}
+.desk-intro{text-align:center}
+.air{width:clamp(190px,28vw,320px);max-height:16vh;color:#e66b32;overflow:visible}
+.air path{transform-origin:center;animation:ripple 6s ease-in-out infinite alternate}
+.air path:nth-child(3n){animation-delay:-1s}
+.air path:nth-child(3n+1){animation-delay:-2s}
+@keyframes ripple{from{transform:scale(.98,.83) rotate(-4deg)}to{transform:scale(1.05,1.17) rotate(6deg)}}
+#app .desk-intro h1{font-weight:430;letter-spacing:-.056em;font-size:clamp(36px,4.35vw,72px);margin:10px 0 clamp(25px,4vh,50px)}
+.desk-prompt{background:var(--panel);border-radius:23px;border:1px solid var(--hair);padding:17px 14px 12px;box-shadow:0 6px 13px #13141405,0 16px 44px #13141409;transition:border-color .25s}
+#app .desk-prompt #sol-input{resize:none;min-height:64px;max-height:22vh;field-sizing:content;width:100%;display:block;padding:3px 8px;margin:0 0 7px;outline:none;box-shadow:none;border:0;background:transparent;font-size:17px;line-height:1.5;color:var(--ink)}
+.desk-prompt .desk-row>div{gap:3px}
+#app .desk-row .desk-send{border-radius:50%;width:42px;height:42px;background:var(--ink);color:var(--bg)}
+#app .desk-row .desk-send:hover{background:var(--accent-deep);color:white;transform:translateY(-2px)}
+.desk-prompts{justify-content:center;flex-wrap:wrap;margin-top:22px}
+#app .desk-prompts button{display:flex;align-items:center;gap:7px;border-radius:28px;padding:10px 16px;font-size:14px;border:1px solid var(--hair);color:var(--ink-2)}
+#app .desk-prompts button:hover{background:var(--panel);border-color:var(--ink-3)}
+.desk-disclose{text-align:center;font-size:12px}
+.desk-disclose button{padding:4px}
+#app .desk-chat #chat-log{flex:1 1 auto;overflow:auto;min-height:0;max-height:none;border:none;background:none;padding:20px 8px;scrollbar-width:thin}
+#app .desk-chat .msg{display:flex;gap:11px;align-items:flex-start;margin-bottom:26px;animation:desk-in .28s ease-out}
+#app .desk-chat .bubble{max-width:85%;font-size:16px;line-height:1.65;color:var(--ink);border:none;letter-spacing:-.012em;box-shadow:none;overflow-wrap:anywhere;white-space:normal;background:none;padding:0}
+#app .desk-chat .user .bubble{margin-left:auto;padding:11px 18px;background:var(--panel-2);border-radius:18px;white-space:pre-wrap}
+#app .desk-chat .msg-time{display:none}
+.bubble p{margin:0 0 10px}
+.bubble ul{padding-left:20px}
+.bubble pre{overflow:auto}
+@media(max-width:1060px){
+#app #nav .desk-tabs>*{font-size:13px;gap:5px;padding:10px}
+#app #nav .desk-tabs svg{display:none}
+}
+@media(max-width:880px){
+:root{--bar:60px;--dock:calc(66px + env(safe-area-inset-bottom))}
+html:root[data-theme] #app #sidebar{padding:0 5vw;z-index:36}
+html:root[data-theme] #app #sidebar .side-foot{display:flex}
+#app #nav .desk-brand{font-size:23px}
+#app #nav .desk-brand img{width:24px;height:24px}
+#app #nav .desk-tabs{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--bg);border-top:1px solid var(--hair-soft);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 3px calc(6px + env(safe-area-inset-bottom));z-index:50}
+#app #nav .desk-tabs>*{font-size:10.5px;padding:5px 0;flex-direction:column;line-height:15px;gap:4px}
+#app #nav .desk-tabs svg{display:block}
+html:root[data-theme] #app #main.internal-view{padding-bottom:calc(94px + var(--dock))}
+#app #main .aero-global{bottom:calc(var(--dock) + 15px)}
+.desk-columns{grid-template-columns:100%;gap:0}
+.desk-columns section{padding:23px 0}
+.chat-top{padding:10px 0}
+.chat-options{gap:2px}
+.chat-options span{display:none}
+.desk-chat:not(.has-chat) .desk-compose{padding-bottom:3vh}
+}
+@media(max-width:560px){
+.day-art{padding:18px;min-height:214px}
+#app .day-art h1{font-size:36px}
+.day-shortcuts{gap:6px;flex-wrap:wrap}
+#app .day-shortcuts button{font-size:12px;padding:8px 10px;gap:4px}
+.day-shortcuts svg,.day-shortcuts img{height:15px;width:15px}
+.desk-prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px auto;width:min(100%,340px)}
+#app .desk-prompts button{padding:10px;justify-content:center;font-size:13px}
+.desk-prompt{padding:12px 9px 8px}
+#app .desk-prompt .desk-row button{font-size:13px;padding:6px}
+.desk-disclose{font-size:11px;margin-top:10px}
+#app .desk-intro h1{font-size:clamp(28px,8vw,38px)}
+#app .desk-chat .bubble{max-width:91%;font-size:15px}
+}
+@media(max-height:680px){.air{max-height:10vh}.desk-chat{min-height:360px}.desk-intro .air{display:none}.desk-chat:not(.has-chat) .desk-compose{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html:root[data-theme] #app #sidebar,html:root[data-theme] #app #sidebar #nav{flex-wrap:nowrap}
+html:root[data-theme] #app #sidebar .side-foot{width:auto;position:static;flex:none}
+#app .desk-chat .msg.sol .aero-avatar{flex:0 0 29px;height:29px}
+#app .desk-chat .bubble .aero-proposal{font-size:14px}
+#app .desk-chat .aero-avatar img{width:100%}
+#app .desk-chat .msg .bubble{min-width:0}
+#app .desk-week .desk-row{flex-wrap:wrap}
+#app .desk-entry:focus-visible,#app .desk-chat button:focus-visible,.desk-tabs>*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:root[data-theme] #app .internal-view [data-reveal]{opacity:1;transform:none;filter:none}
+@media(max-width:370px){html:root[data-theme] #app #sidebar .side-foot{gap:7px}.day-shortcuts{gap:5px}#app .day-shortcuts button{font-size:11px;padding:8px}#app .desk-dates button{font-size:17px}}

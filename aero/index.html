@@ -1,87 +1,133 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030406">
-<meta name="description" content="Manage tasks and find notes with Aero, the personal assistant in Lyfe.">
-<title>Aero | Sonne Systems</title><script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
-  <link rel="canonical" href="https://sonnesystems.com/aero/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="application-name" content="Sonne Systems">
-  <meta name="apple-mobile-web-app-title" content="Sonne Systems">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="mask-icon" href="/assets/SonneSystemsCompanyLogo.svg" color="#08090d">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sonne Systems">
-  <meta property="og:title" content="Aero | Sonne Systems">
-  <meta property="og:description" content="Manage tasks and find notes with Aero, the personal assistant in Lyfe.">
-  <meta property="og:url" content="https://sonnesystems.com/aero/">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
-  <meta property="og:image:secure_url" content="https://sonnesystems.com/assets/og.png?v=brand4">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sonne Systems radial mark and wordmark">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aero | Sonne Systems">
-  <meta name="twitter:description" content="Manage tasks and find notes with Aero, the personal assistant in Lyfe.">
-  <meta name="twitter:image" content="https://sonnesystems.com/assets/og.png?v=brand4">
-  <meta name="twitter:image:alt" content="Sonne Systems radial mark and wordmark">
+<meta name="color-scheme" content="dark light">
+<title>Aero | Sonne Systems</title>
+<link rel="canonical" href="https://sonnesystems.com/aero/">
+<meta name="description" content="Ask Aero to plan your day, find a note or draft a reminder. Review changes before saving to Lyfe.">
+<meta property="og:title" content="Aero | Sonne Systems">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonnesystems.com/aero/">
+<meta property="og:image" content="https://sonnesystems.com/lyfe/icon-512.png">
+<meta property="og:image:alt" content="Lyfe by Sonne Systems">
+<meta property="og:description" content="A workspace for notes, tasks, calendars and personal AI.">
+<meta name="twitter:card" content="summary">
+<script>
+/* apply saved theme before first paint - light=Crystal, dark=Orbit, auto=by clock
+   (legacy "day"/"night" values from older backups still resolve) */
+(function () {
+  var set = "light";   // default to Crystal light for the landing + login
+  try {
+    var d = JSON.parse(localStorage.getItem("lyfe.v1"));
+    if (d && d.settings && d.settings.theme) set = d.settings.theme;
+  } catch (e) { /* default light */ }
+  var mode;
+  if (set === "day" || set === "light") mode = "light";
+  else if (set === "night" || set === "dark") mode = "dark";
+  else { var h = new Date().getHours(); mode = (h >= 7 && h < 18) ? "light" : "dark"; }
+  document.documentElement.setAttribute("data-theme", mode);
+  document.addEventListener("DOMContentLoaded", function () {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "light" ? "#f4f4f1" : "#050505");
+  });
+})();
+</script>
+<link rel="icon" href="/assets/lyfe-aero.svg?v=9">
 
-<link rel="preload" href="/assets/sonne-home/geist.woff2" as="font" type="font/woff2" crossorigin>
+<!-- installable Android / PWA -->
 
-<link rel="stylesheet" href="/assets/sonne-home/site.css?v=6">
-<script src="/assets/sonne-home/main.js?v=6" defer></script>
-<link rel="stylesheet" href="/assets/sonne-home/work.css?v=6">
-<script defer src="/assets/sonne-home/work.js?v=6"></script>
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lyfe">
+<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-9">
+
+<!-- warm up the photo pipes so Wander and the daily calm land faster -->
+<link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
+<link rel="dns-prefetch" href="https://upload.wikimedia.org">
+<link rel="dns-prefetch" href="https://picsum.photos">
+<link rel="stylesheet" href="/lyfe/styles.css?v=aero-core-14">
+<link rel="stylesheet" href="/lyfe/identity.css?v=7">
+<link rel="stylesheet" href="/lyfe/desk.css?v=9">
+<script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
+<link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
+<script defer src="/assets/sonne-home/movement.js?v=10"></script>
 </head>
-<body id="top" class="products" data-area="products">
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
-<nav aria-label="Main"><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/downloads/">Downloads</a></nav>
-<div class="right"><a href="/about.html">Company</a><button class="menu" aria-label="Open menu" aria-controls="panel" aria-expanded="false" aria-haspopup="dialog" data-panel="menu"><i></i><i></i></button></div>
-</header>
-<main id="main">
-<section class="product-line lead" id="workspace"><div class="symbol aero" aria-hidden="true"></div><div><p class="eyebrow">Personal AI in Lyfe</p><h1>Aero</h1><p class="intro">Ask about your tasks, find a note and review a change before it reaches your workspace.</p><div class="hero-actions"><a class="action" href="/lyfe/#/aero">Open Aero</a><a href="https://rexzen.si/aero/" class="under">Private workspace</a></div></div></section><section class="pair lift" id="sources"><div><p class="eyebrow">Workspace access</p><h2>What can Aero see?</h2><p class="copy">Choose which parts of Lyfe to include. Start with your tasks and notes, then add other sources when you need them.</p></div>
-<div><details open><summary>Sources</summary><p>In Lyfe settings, you can turn access to Today, Tracking, Library, Connect, Profile and Gmail on or off separately. Gmail requires a separate connection.</p></details>
-<details><summary>Memory</summary><p>Review saved preferences and remove a memory when it no longer applies.</p></details>
-<details><summary>Approval</summary><p>Check proposed edits before applying them. You can dismiss a proposal and keep the original entry.</p></details></div></section>
-<section class="pair lift" id="models"><div><p class="eyebrow">Model settings</p><h2>Choose how it runs</h2><p class="copy">Built-in tools handle workspace requests. For language model responses, connect a local Ollama server or configure Groq in Lyfe.</p></div>
-<div><a href="/lyfe/#/settings" class="row"><strong>Settings</strong><span>Configure Aero</span><i aria-hidden="true"></i></a><a href="/lyfe/privacy.html" class="row"><strong>Privacy</strong><span>Account and data controls</span><i aria-hidden="true"></i></a></div></section>
-<a class="next" href="/devices/"><small>Explore next</small><span>Devices</span><i aria-hidden="true"></i></a></main>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="stars" aria-hidden="true"></div>
+<div id="bg-glow" aria-hidden="true"></div>
 
-<footer class="bottom"><div class="sign"><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
-<a href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></div>
-<nav aria-label="Footer"><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/papers.html">Papers</a><a href="/downloads/">Downloads</a><a href="/about.html">Company</a></nav>
-<div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
-</footer>
-<dialog id="panel" aria-labelledby="panel-title">
-  <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><span>Sonne Systems</span><button aria-label="Close" class="close" autofocus></button></div>
-  <div id="panel-body"></div>
-</dialog>
-<template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
-<div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
-<div data-scene="products" style="background-image:url(/assets/lyfe.svg)"></div>
-<div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
-<div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
-<div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
-<div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
-</div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
-<nav aria-label="Products and papers" class="workLinks"><a href="/lyfe/">Open Lyfe</a><a href="/lyfe/connect.html">Connect</a><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></nav>
-<a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
-<template id="credits">
-  <h2 id="panel-title">Credits</h2>
-  <p>The orbital sequence is a digital rendering. It uses Earth and night-light maps from <a href="https://github.com/vasturiano/three-globe/tree/master/example/img">three-globe</a> and cloud and ocean mask textures from <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets">three.js</a>.</p>
-  <p>The silicon wafer is a digital study. Device illustrations show CAD models and proposed layouts.</p>
-  <p>Typefaces under the SIL Open Font License include <a href="/assets/sonne-home/OFL-Geist.txt">Geist</a> and <a href="/assets/sonne-home/OFL-Space-Grotesk.txt">Space Grotesk</a>.</p>
-</template>
+<div id="app">
+  <aside id="sidebar">
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <a href="/" aria-label="Sonne Systems" class="desk-home"><img src="/assets/SonneSystemsCompanyLogo.svg" width="24" alt=""></a>
+      <button class="linklike" data-action="settings">Settings</button>
+      <span class="sep" id="signin-sep">·</span>
+      <button class="linklike signin-link" id="signin-link" data-action="sign-in-gate">Sign in</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
 
+<div id="auth-gate" hidden role="dialog" aria-modal="true" aria-label="Sign in to Lyfe">
+  <div class="auth-shell">
+    <section class="auth-story" aria-label="Lyfe by Sonne Systems">
+      <a href="/" class="maker"><img src="../assets/SonneSystemsCompanyLogo.svg" alt="">Sonne Systems</a>
+      <div class="identity"><img src="../assets/lyfe.svg" alt="">Lyfe</div>
+      <a href="/ventures.html" class="about-link">Explore the ecosystem ↗</a>
+    </section>
+    <section class="auth-card">
+      <div class="auth-mark" aria-hidden="true">
+        <img src="../assets/lyfe_logo.png" alt="">
+      </div>
+      <h1 class="auth-title">Open Lyfe</h1>
+      <p class="auth-tag">Your notes, tasks and personal AI.</p>
+      <button class="auth-btn auth-google" data-action="auth-google" type="button">
+        <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <div class="auth-or"><span>or</span></div>
+      <form class="auth-email-form" data-form="auth-email">
+        <label for="auth-email">Email address</label>
+        <div><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="auth-btn" type="submit">Send code</button></div>
+      </form>
+      <form class="auth-email-form auth-otp-form" data-form="auth-otp" hidden>
+        <input name="email" type="hidden">
+        <label for="auth-otp">Six-digit code</label>
+        <div><input id="auth-otp" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000"><button class="auth-btn" type="submit">Verify code</button></div>
+        <small>Use the code sent to your email. It expires shortly.</small>
+        <button class="auth-change-email" data-action="auth-change-email" type="button">Use another email</button>
+      </form>
+      <p class="auth-error" data-auth-error role="alert" hidden></p>
+      <button class="auth-btn auth-guest" data-action="auth-guest" type="button">Continue as guest</button>
+      <p class="auth-fine">Guest work stays in this browser. Sign in for sync.</p>
+      <p class="auth-fine"><a style="color:inherit" href="/ventures.html">Lyfe ecosystem</a> &nbsp; · &nbsp; <a style="color:inherit" href="/lyfe/connect.html">Connect</a> &nbsp; · &nbsp; <a style="color:inherit" href="/aerodeck/">Aerodeck</a></p>
+    </section>
+  </div>
+</div>
 
+<div id="onboard-gate" hidden role="dialog" aria-modal="true" aria-label="Set up your Lyfe"></div>
+
+<div id="modal-root"></div>
+<div id="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="/lyfe/supabase-config.js?v=aero-core-12"></script>
+<script src="/lyfe/cloud.js?v=aero-core-12"></script>
+<script src="/lyfe/aero-core.js?v=lyfe-9"></script>
+<script src="/lyfe/aero-knowledge.js?v=aero-core-10"></script>
+<script src="/aero/rexzen.js?v=9"></script>
+<script src="/lyfe/desk.js?v=9"></script>
+<script src="/lyfe/app.js?v=lyfe-9"></script>
 <div id="sweep" aria-hidden="true"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="54" height="54"></div>
-</body></html>
+</body>
+</html>

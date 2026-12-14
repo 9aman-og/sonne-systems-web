@@ -509,6 +509,10 @@
     ["title", "name", "body", "text", "why", "description", "provider", "kind", "area", "priority", "date", "due", "horizon", "claim", "scope", "memoryType", "query"].forEach(function (key) {
       if (action[key] != null) clean[key] = text(action[key], key === "body" || key === "text" || key === "claim" ? 2000 : 240);
     });
+    if (action.type === "add_task" && clean.due && /^([01]\d|2[0-3]):[0-5]\d$/.test(action.dueTime)) {
+      clean.dueTime = String(action.dueTime);
+      clean.alarm = action.alarm === true;
+    }
     if (action.hours != null && isFinite(Number(action.hours))) clean.hours = Math.max(0, Math.min(24, Number(action.hours)));
     if (action.type === "memory_upsert" && !clean.claim) return null;
     if (action.type === "memory_forget" && !(clean.query || clean.claim)) return null;

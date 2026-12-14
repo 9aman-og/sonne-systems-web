@@ -36,11 +36,13 @@
 
 <link rel="preload" href="/assets/sonne-home/geist.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/sonne-home/site.css?v=6">
-<script src="/assets/sonne-home/main.js?v=6" defer></script>
-<link rel="stylesheet" href="/assets/sonne-home/work.css?v=6">
-<script defer src="/assets/sonne-home/work.js?v=6"></script>
-<script defer src="/assets/sonne-home/cad.js?v=1"></script>
+<link rel="stylesheet" href="/assets/sonne-home/site.css?v=10">
+<script src="/assets/sonne-home/main.js?v=10" defer></script>
+<link rel="stylesheet" href="/assets/sonne-home/work.css?v=10">
+<script defer src="/assets/sonne-home/work.js?v=10"></script>
+<script defer src="/assets/sonne-home/cad.js?v=2"></script>
+<link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
+<script defer src="/assets/sonne-home/movement.js?v=10"></script>
 </head>
 <body id="top" class="devices" data-area="devices">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,14 +52,15 @@
 </header>
 <main id="main">
 <section class="spotlight device-lead"><div class="focus-frame"><img src="/assets/studio/locket-pendant.webp" alt="Aero Locket pendant CAD render" fetchpriority="high"></div>
-<div><p class="eyebrow">Wearable design</p><h1>Devices</h1><p class="intro">Explore the geometry of four wearable designs, from the hinge of a pendant to the fit of a headset.</p><a href="#glasses" class="action">Glasses in 3D</a></div></section>
-<nav class="strip" aria-label="Device index"><a href="#glasses">Glasses</a><a href="#locket">Locket</a><a href="#ecosystem">Signal</a><a href="#neural">Neural</a></nav>
-<section class="hardware" id="glasses"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/studio/glasses-r02.webp" alt="Aero Glasses / Frame and temples"><canvas hidden id="cad" tabindex="0" aria-label="Aero Glasses CAD model. Drag or use arrow keys to rotate."></canvas></div>
-<figcaption><button id="rotate" aria-pressed="false">View in 3D</button><button data-detail aria-pressed="false">Zoom in</button></figcaption><div id="modeltools" hidden><label>Part <select aria-label="Inspect a part"><option value="-1">All parts</option></select></label><button id="reset-cad">Reset view</button></div><output id="model-status" aria-live="polite"></output></figure>
+<div><p class="eyebrow">Wearable design</p><h1>Devices</h1><p class="intro">Explore the geometry of our wearable designs, from the hinge of a pendant to the fit of a headset.</p><a href="#glasses" class="action">Glasses in 3D</a></div></section>
+<nav class="strip" aria-label="Device index"><a href="#glasses">Glasses</a><a href="#locket">Locket</a><a href="#ecosystem">Signal</a><a href="#neural">Neural</a><a href="#view">View</a><a href="#dock">Desk Dock</a></nav>
+<section class="hardware" id="glasses"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/studio/glasses-r02.webp" alt="Aero Glasses / Frame and temples"><canvas hidden id="cad" tabindex="0" aria-label="Aero Glasses CAD model. Use arrow keys to rotate, plus and minus to zoom."></canvas></div>
+<figcaption><button id="rotate" aria-pressed="false">View in 3D</button><button data-detail aria-pressed="false">Zoom in</button>
+<label hidden id="cad-zoom"><input type="range" id="cad-scale" min="70" max="250" value="100" aria-label="Model zoom"><span id="cad-percent" aria-hidden="true">100%</span></label></figcaption><div id="modeltools" hidden><label>Part <select aria-label="Inspect a part"><option value="-1">All parts</option></select></label><button id="reset-cad">Reset view</button></div><output id="model-status" aria-live="polite"></output></figure>
 <div class="lift"><p class="eyebrow">01 / R02 fit model</p><h2>Aero Glasses</h2><p class="copy">The camera window sits flush with the frame. Each temple has its own access door. The CAD model defines the fit and leaves optics and image quality for hardware testing.</p>
 <dl><div><dt>Lens width</dt><dd>49.4 mm</dd></div><div><dt>Bridge</dt><dd>19.2 mm</dd></div></dl><details><summary>Design files</summary><div class="linky"><a href="https://rexzen.si/assets/site/devices/aero-glasses-r02-fit-kit.zip">R02 fit kit</a><a href="https://rexzen.si/assets/site/devices/aero-glasses-r02.glb">Original 3D model</a><a href="https://rexzen.si/assets/site/devices/aero-glasses-r02-engineering.md">Engineering brief</a></div></details></div></section>
-<section class="hardware" id="locket"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/studio/locket.webp" alt="Aero Locket / Mounts"><img class="" loading="lazy" src="/assets/studio/locket-pendant.webp" alt="Aero Locket / Open lid"></div>
-<figcaption><button data-pic="0" aria-pressed="true">Mounts</button><button data-pic="1" aria-pressed="false">Open lid</button><button data-detail aria-pressed="false">Zoom in</button></figcaption></figure>
+<section class="hardware" id="locket"><figure><div class="mounts" role="group" aria-label="Choose a mount"><button data-mount="pendant" aria-pressed="true">Pendant</button><button data-mount="watch" aria-pressed="false">Watch</button><button data-mount="clip" aria-pressed="false">Clip</button><button data-mount="keyring" aria-pressed="false">Keyring</button></div><div class="photo"><img class="shown" loading="lazy" src="/assets/engineering/locket-screen-pendant-open.webp" alt="Aero Locket / Pendant / open"><img class="" loading="lazy" src="/assets/engineering/locket-screen-pendant-closed.webp" alt="Aero Locket / Pendant / closed"><img class="" loading="lazy" src="/assets/engineering/locket-screen-pendant-core.webp" alt="Aero Locket / Pendant / core"></div>
+<figcaption><button data-pic="open" aria-pressed="true">Open</button><button data-pic="closed" aria-pressed="false">Closed</button><button data-pic="core" aria-pressed="false">Core</button><button data-detail aria-pressed="false">Zoom in</button></figcaption></figure>
 <div class="lift"><p class="eyebrow">02 / Mechanical design</p><h2>Aero Locket</h2><p class="copy">A removable collar and hinged lid turn the same display enclosure into a watch or a pendant. The design also accepts a keyring and a clip.</p>
 <dl><div><dt>Core</dt><dd>37 × 48 mm</dd></div><div><dt>Lid travel</dt><dd>108°</dd></div></dl><details><summary>Design files</summary><div class="linky"><a href="https://rexzen.si/assets/site/devices/aero-locket-screen-fit-kit.zip">Fit kit</a><a href="https://rexzen.si/assets/site/devices/aero-locket-screen.glb">Original 3D model</a><a href="https://rexzen.si/assets/site/devices/aero-wearable-drawings.pdf">Drawings</a><a href="https://rexzen.si/assets/site/devices/aero-locket-screen-engineering.md">Engineering brief</a></div></details></div></section>
 <section class="hardware" id="ecosystem"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/engineering/aero-signal-r02.webp" alt="Aero Signal / Over-ear fixture"></div>
@@ -68,26 +71,33 @@
 <figcaption><button data-pic="0" aria-pressed="true">Cap shell</button><button data-pic="1" aria-pressed="false">Contact layout</button><button data-detail aria-pressed="false">Zoom in</button></figcaption></figure>
 <div class="lift"><p class="eyebrow">04 / Layout study</p><h2>Neural</h2><p class="copy">A cap design with a removable array. Switch views to see how the proposed contact positions follow the surface. Signal quality remains untested.</p>
 <dl><div><dt>Layout</dt><dd>D4096</dd></div><div><dt>Design positions</dt><dd>4,096</dd></div></dl><details><summary>Design files</summary><div class="linky"><a href="https://rexzen.si/research/bci/Rexzen-Neural-R0.pdf">Engineering report</a><a href="https://rexzen.si/research/bci/Rexzen-Neural-R0-source.zip">Source package</a></div></details></div></section>
+<section class="hardware" id="view"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/engineering/aero-view.webp" alt="Aero View display frame model"></div><figcaption><button data-detail aria-pressed="false">Zoom in</button></figcaption></figure>
+<div class="lift"><p class="eyebrow">05 / PB01 fit model</p><h2>Aero View</h2><p class="copy">A display frame with separate space for a prescription insert and an optical waveguide. The model tests how the parts fit. The display and eye tracking remain design targets.</p><dl><div><dt>Frame front</dt><dd>135.2 mm</dd></div><div><dt>Bridge</dt><dd>19.2 mm</dd></div></dl><details><summary>Design files</summary><div class="linky"><a href="https://rexzen.si/assets/site/ecosystem/aero-ecosystem-engineering.md">Engineering brief</a><a href="https://rexzen.si/assets/site/ecosystem/aero-device-integration.md">View, Buds and Signal</a></div></details></div></section>
+<section class="hardware" id="dock"><figure><div class="photo"><img class="shown" loading="lazy" src="/assets/engineering/aero-dock.webp" alt="Original Aero Desk Dock mechanical model"></div><figcaption><button data-detail aria-pressed="false">Zoom in</button></figcaption></figure>
+<div class="lift"><p class="eyebrow">06 / Bench hardware</p><h2>Desk Dock</h2><p class="copy">A desktop fixture for checking how the original Locket sits in its cradle. The later screened Locket uses a different rail and contact spacing.</p><dl><div><dt>Footprint</dt><dd>74 × 62 mm</dd></div><div><dt>Recess depth</dt><dd>4.9 mm</dd></div></dl><details><summary>Design files</summary><div class="linky"><a href="https://rexzen.si/assets/site/devices/aero-engineering-spec.md">Engineering specification</a><a href="/downloads/#hardware">Bench files</a></div></details></div></section>
 <a class="next" href="/research.html"><small>Explore next</small><span>Research</span><i aria-hidden="true"></i></a></main>
 
 <footer class="bottom"><div class="sign"><a class="brand" href="/" aria-label="Sonne Systems home"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="39" height="39"><span>Sonne Systems</span></a>
 <a href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></div>
-<nav aria-label="Footer"><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/papers.html">Papers</a><a href="/downloads/">Downloads</a><a href="/about.html">Company</a></nav>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/ventures.html">Lyfe ecosystem</a><a href="/devices/">Devices</a><a href="/research.html">Research</a><a href="/papers.html">Papers</a><a href="/downloads/">Downloads</a><a href="/about.html">Company</a></nav>
 <div class="fine"><span>© 2026 Sonne Systems</span><button data-panel="credits">Credits</button><a href="#top">Back to top</a></div>
 </footer>
 <dialog id="panel" aria-labelledby="panel-title">
   <div class="panelTop"><img src="/assets/SonneSystemsCompanyLogo.svg" width="31" height="31" alt=""><span>Sonne Systems</span><button aria-label="Close" class="close" autofocus></button></div>
   <div id="panel-body"></div>
 </dialog>
-<template id="menu"><h2 id="panel-title" class="sr">Menu</h2>
-<div class="preview" aria-hidden="true"><div data-scene="home" class="selected" style="background-image:url(/assets/sonne-home/orbit.webp)"></div>
-<div data-scene="products" style="background-image:url(/assets/lyfe.svg)"></div>
-<div data-scene="devices" style="background-image:url(/assets/studio/locket.webp)"></div>
-<div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"></div>
-<div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"></div>
-<div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"></div>
-</div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
-<nav aria-label="Products and papers" class="workLinks"><a href="/lyfe/">Open Lyfe</a><a href="/lyfe/connect.html">Connect</a><a href="/aero/">Aero</a><a href="/aerodeck/">Aerodeck</a><a href="/papers.html">Papers</a><a href="/2piarc/">2πarc</a></nav>
+<template id="menu"><h2 id="panel-title" class="sr">Site menu</h2>
+<div class="preview" aria-hidden="true"><div data-scene="home" style="background-image:url(/assets/sonne-home/orbit.webp)"><span>Sonne Systems</span></div>
+<div data-scene="products" style="background-image:url(/assets/sonne-home/ridge.webp)"><span>Software for the day ahead</span></div>
+<div data-scene="devices" style="background-image:url(/assets/studio/glasses-r02.webp)"><span>Aero Glasses / R02</span></div>
+<div data-scene="research" style="background-image:url(/assets/studio/substrate.webp)"><span>Adaptive computing</span></div>
+<div data-scene="projects" style="background-image:url(/assets/engineering/aero-ecosystem.webp)"><span>Aero / Hardware studies</span></div>
+<div data-scene="files" style="background-image:url(/assets/sonne-home/wafer.webp)"><span>Software and design files</span></div>
+<div data-scene="company" style="background-image:url(/assets/studio/horizon.webp)"><span>About Sonne Systems</span></div>
+</div><nav class="menuList" aria-label="Site menu"><a data-scene-link="home" href="/">Home</a><a data-scene-link="products" href="/ventures.html">Lyfe ecosystem</a><a data-scene-link="devices" href="/devices/">Devices</a><a data-scene-link="research" href="/research.html">Research</a><a data-scene-link="projects" href="/projects/">Projects</a><a data-scene-link="files" href="/downloads/">Downloads</a><a data-scene-link="company" href="/about.html">Company</a></nav>
+<div class="jump">
+<nav aria-label="Open apps"><span>Open an app</span><a href="/lyfe/">Lyfe</a><a href="/aero/">Aero</a><a href="/lyfe/connect.html">Aero Connect</a><a href="/aerodeck/">Aerodeck</a></nav>
+<nav aria-label="Read"><span>Explore</span><a href="/focus/">Using Aero</a><a href="/2piarc/">2πarc</a><a href="/papers.html">Papers</a><a href="/lyfe/privacy.html">Privacy</a></nav></div>
 <a class="email" href="mailto:aman@sonnesystems.com">aman@sonnesystems.com</a></template>
 <template id="credits">
   <h2 id="panel-title">Credits</h2>

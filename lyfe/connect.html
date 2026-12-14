@@ -3,46 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lyfe Connect | People and follow-ups</title>
+  <title>Aero Connect | People and follow-ups</title>
   <meta name="description" content="Keep your contacts, project notes and follow-ups together in this browser.">
   <link rel="canonical" href="https://sonnesystems.com/lyfe/connect.html">
   <meta name="theme-color" content="#101112">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" type="image/png" href="../assets/lyfe_connect_logo.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/lyfe_connect_logo.svg">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lyfe Connect | People and follow-ups">
+  <meta property="og:title" content="Aero Connect | People and follow-ups">
   <meta property="og:description" content="Keep your contacts, project notes and follow-ups together in this browser.">
   <meta property="og:url" content="https://sonnesystems.com/lyfe/connect.html">
   <meta property="og:image" content="https://sonnesystems.com/assets/lyfe_connect_logo.png">
-  <meta property="og:image:alt" content="Lyfe Connect interlocking loops">
+  <meta property="og:image:alt" content="Aero Connect interlocking loops">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Lyfe Connect | People and follow-ups">
+  <meta name="twitter:title" content="Aero Connect | People and follow-ups">
   <meta name="twitter:description" content="Keep your contacts, project notes and follow-ups together in this browser.">
   <meta name="twitter:image" content="https://sonnesystems.com/assets/lyfe_connect_logo.png">
   <link rel="manifest" href="connect.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Lyfe Connect">
+  <meta name="apple-mobile-web-app-title" content="Aero Connect">
   <link rel="apple-touch-icon" href="../assets/lyfe_connect_logo.png">
-  <link rel="stylesheet" href="connect.css?v=people7">
+  <link rel="stylesheet" href="connect.css?v=people9">
   <script defer src="supabase-config.js?v=aero-core-12"></script>
   <script defer src="cloud.js?v=aero-core-12"></script>
-  <script defer src="connect.js?v=people7"></script>
+  <script defer src="connect.js?v=people9"></script>
+<script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
+<link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
+<script defer src="/assets/sonne-home/movement.js?v=10"></script>
 </head>
 <body>
 <header>
-  <a href="connect.html" class="word"><img src="../assets/lyfe_connect_logo.svg" alt="">Lyfe Connect</a>
-  <nav><a href="./">Lyfe</a><a href="./#/aero">Aero</a><a href="/ventures.html">Ecosystem ↗</a></nav>
+  <a href="connect.html" class="word"><img src="../assets/lyfe_connect_logo.svg" alt="">Aero Connect</a>
+  <nav><a href="./">Lyfe</a><a href="/aero/">Aero</a><a href="/ventures.html">Ecosystem ↗</a></nav>
 </header>
 <main>
   <div id="profile" hidden><p id="bio"></p><a href="./#/profile">Edit in Lyfe ↗</a></div>
-  <div class="intro"><div><p class="sub" id="mode">Opening your workspace</p><h1>People</h1></div>
+  <div class="intro"><div><p class="sub" id="mode">Opening your workspace</p><h1>People</h1><p id="summary" aria-live="polite"></p></div>
   <button id="new" class="primary" disabled>Add contact <span>+</span></button></div>
-  <div class="tools"><div><a href="#people" id="everyone">All contacts</a><a href="#notifications" id="follow">Follow-ups</a></div><input type="search" id="query" placeholder="Search contacts or notes" aria-label="Search contacts or notes"></div>
+  <div class="tools"><div><a href="#people" id="everyone">All contacts</a><a href="#notifications" id="follow">Follow-ups</a><a id="due" href="#due">Due now</a></div><input type="search" id="query" placeholder="Search contacts or notes" aria-label="Search contacts or notes"></div>
   <p role="status" id="notice"></p>
   <section id="people" aria-label="Contacts"></section>
-  <footer><span>Saved in this browser</span><button id="export" hidden>Export contacts</button><button id="archive" hidden>Export previous workspace</button><a href="privacy.html">Privacy</a></footer>
+  <footer><button id="restore">Import contacts</button><input type="file" accept=".json" id="restore-file" hidden><button id="export" hidden>Export contacts</button><button id="archive" hidden>Export previous workspace</button><a href="https://rexzen.si/assets/site/ecosystem/aero-messenger-setup.md">Messenger setup ↗</a><a href="privacy.html">Privacy</a></footer>
 </main>
 <dialog aria-labelledby="editor-title">
 <form>
@@ -56,5 +59,6 @@
   <p id="error" role="alert"></p>
 </form>
 </dialog>
+<div id="sweep" aria-hidden="true"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="54" height="54"></div>
 </body>
 </html>

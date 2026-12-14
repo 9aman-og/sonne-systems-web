@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Lyfe</title>
+<title>Lyfe | Sonne Systems</title>
+<link rel="canonical" href="https://sonnesystems.com/lyfe/">
+<meta name="description" content="Keep your notes, tasks and calendar in Lyfe. Ask Aero to find a note or help plan your day.">
+<meta property="og:title" content="Lyfe | Sonne Systems">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonnesystems.com/lyfe/">
+<meta property="og:image" content="https://sonnesystems.com/lyfe/icon-512.png">
+<meta property="og:image:alt" content="Lyfe by Sonne Systems">
+<meta property="og:description" content="A workspace for notes, tasks, calendars and personal AI.">
+<meta name="twitter:card" content="summary">
 <script>
 /* apply saved theme before first paint - light=Crystal, dark=Orbit, auto=by clock
    (legacy "day"/"night" values from older backups still resolve) */
@@ -25,24 +34,28 @@
   });
 })();
 </script>
-<link rel="icon" type="image/png" href="favicon-32.png?v=lyfe-7">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=lyfe-7">
+<link rel="icon" type="image/png" href="/lyfe/favicon-32.png?v=lyfe-9">
+<link rel="icon" type="image/png" sizes="192x192" href="/lyfe/icon-192.png?v=lyfe-9">
 
 <!-- installable Android / PWA -->
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/lyfe/manifest.webmanifest">
 <meta name="theme-color" content="#050505">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lyfe">
-<link rel="apple-touch-icon" href="icon-192.png?v=lyfe-7">
+<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-9">
 
 <!-- warm up the photo pipes so Wander and the daily calm land faster -->
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
 <link rel="dns-prefetch" href="https://upload.wikimedia.org">
 <link rel="dns-prefetch" href="https://picsum.photos">
-<link rel="stylesheet" href="styles.css?v=aero-core-14">
-<link rel="stylesheet" href="identity.css?v=7">
+<link rel="stylesheet" href="/lyfe/styles.css?v=aero-core-14">
+<link rel="stylesheet" href="/lyfe/identity.css?v=7">
+<link rel="stylesheet" href="/lyfe/desk.css?v=9">
+<script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
+<link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
+<script defer src="/assets/sonne-home/movement.js?v=10"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,6 +66,7 @@
   <aside id="sidebar">
     <nav id="nav" aria-label="Sections"></nav>
     <div class="side-foot">
+      <a href="/" aria-label="Sonne Systems" class="desk-home"><img src="/assets/SonneSystemsCompanyLogo.svg" width="24" alt=""></a>
       <button class="linklike" data-action="settings">Settings</button>
       <span class="sep" id="signin-sep">·</span>
       <button class="linklike signin-link" id="signin-link" data-action="sign-in-gate">Sign in</button>
@@ -108,19 +122,22 @@
 
 <div id="modal-root"></div>
 <div id="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
-<script src="supabase-config.js?v=aero-core-12"></script>
-<script src="cloud.js?v=aero-core-12"></script>
-<script src="aero-core.js?v=lyfe-7"></script>
-<script src="aero-knowledge.js?v=aero-core-10"></script>
-<script src="app.js?v=lyfe-7"></script>
+<script src="/lyfe/supabase-config.js?v=aero-core-12"></script>
+<script src="/lyfe/cloud.js?v=aero-core-12"></script>
+<script src="/lyfe/aero-core.js?v=lyfe-9"></script>
+<script src="/lyfe/aero-knowledge.js?v=aero-core-10"></script>
+<script src="/aero/rexzen.js?v=9"></script>
+<script src="/lyfe/desk.js?v=9"></script>
+<script src="/lyfe/app.js?v=lyfe-9"></script>
 <script>
 /* register the service worker so Lyfe installs + runs offline on Android.
    only over http/https (not file://). */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js?v=lyfe-7").catch(function () { /* offline install optional */ });
+    navigator.serviceWorker.register("sw.js?v=lyfe-9").catch(function () { /* offline install optional */ });
   });
 }
 </script>
+<div id="sweep" aria-hidden="true"><img src="/assets/SonneSystemsCompanyLogo.svg" alt="" width="54" height="54"></div>
 </body>
 </html>
