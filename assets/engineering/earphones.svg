@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aero Earphones design illustration">
+<style>.liner{display:none}</style><defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".78" y2="1"><stop stop-color="#ededef"/><stop offset=".17" stop-color="#aeb5be"/><stop offset=".48" stop-color="#424950"/><stop offset=".7" stop-color="#191e25"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#080c10"/><stop offset=".17" stop-color="#656a72"/><stop offset=".3" stop-color="#b6bdc5"/><stop offset=".65" stop-color="#282d36"/><stop offset=".88" stop-color="#13171c"/><stop offset="1" stop-color="#4f565d"/></linearGradient>
+<radialGradient id="rubber" cx=".31" cy=".22" r=".85"><stop stop-color="#676e79"/><stop offset=".42" stop-color="#333a43"/><stop offset="1" stop-color="#0b0e14"/></radialGradient>
+<radialGradient id="shadow"><stop stop-opacity=".49"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<pattern id="stitch" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M0 0Q4 3 3 10M8 0Q4 3 5 10" fill="none" stroke="#afb8c3" stroke-width="1.25" opacity=".45"/><path d="M3 0V10" stroke="#050910" opacity=".8"/></pattern>
+<pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.45" fill="#030508"/></pattern>
+</defs>
+<ellipse cx="380" cy="527" rx="306" ry="38" fill="url(#shadow)"/>
+<g transform="rotate(-22 380 310)">
+<g class="tip"><path d="M215 228H360V392H215Z" fill="url(#metal)" stroke="#68707a"/><path d="M198 201C138 201 118 249 118 310S145 421 198 421H251C288 421 304 382 304 310S281 201 251 201Z" fill="url(#rubber)"/><ellipse cx="178" cy="311" rx="60" ry="108" fill="url(#edge)"/><ellipse cx="175" cy="310" rx="43" ry="83" fill="#191f26"/><ellipse cx="184" cy="310" rx="29" ry="61" fill="url(#mesh)"/></g>
+<g class="collar"><ellipse cx="309" cy="310" rx="68" ry="139" fill="url(#edge)" stroke="#131923" stroke-width="3"/><ellipse cx="299" cy="310" rx="57" ry="132" fill="none" stroke="#dadcdd" opacity=".6" stroke-width="7" stroke-dasharray="64 23"/><ellipse cx="310" cy="310" rx="41" ry="91" fill="#1c2128"/></g>
+<g class="housing"><path d="M285 235C307 184 361 141 444 130C545 117 600 170 626 237Q671 360 589 466C544 513 430 491 367 451Q242 365 285 235Z" fill="url(#metal)" stroke="#979fa6" stroke-width="2"/>
+<path d="M423 136C329 170 304 377 424 476" fill="none" stroke="#0d1015" stroke-width="4"/>
+<path d="M427 136C333 171 308 376 428 477" fill="none" stroke="#eff6ff" opacity=".45" stroke-width="2"/>
+<ellipse cx="508" cy="305" rx="131" ry="173" fill="url(#rubber)" stroke="url(#edge)" stroke-width="7"/>
+<ellipse cx="509" cy="305" rx="103" ry="137" fill="#171d24" stroke="#07090d" stroke-width="2"/>
+<ellipse cx="510" cy="305" rx="98" ry="132" fill="url(#rubber)" stroke="#727b86"/>
+<path d="M464 338 510 258 555 341M495 334 512 305 528 333" stroke="#bec8d3" stroke-width="6" stroke-linejoin="round" fill="none"/><rect x="482" y="395" width="57" height="6" rx="3" fill="#ff8351"/><circle cx="372" cy="198" r="6" fill="#101218"/></g></g></svg>
