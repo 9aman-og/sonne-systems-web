@@ -2,8 +2,9 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-shell-14";
+const CACHE = "lyfe-shell-15";
 const SHELL = [
+  "../assets/sonne-home/app-motion.css?v=15",
   "./",
   "./index.html",
   "../assets/sonne-home/movement.css?v=10",

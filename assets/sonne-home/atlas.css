@@ -94,8 +94,8 @@ dl{display:flex;gap:20px 36px;flex-wrap:wrap;margin:32px 0 24px}dt,.paper-type,.
 @media(max-width:520px){.openLyfe{display:none}.menutop,.mast{padding-inline:var(--pad) 14px}.brand img{width:31px}.motion,.menu{min-width:40px}.tools{gap:0}.menutop .brand{font-size:18px}.directory a{font-size:16px}.directory b{font-size:11px}.frames{gap:13px}.underbar{gap:4px}}
 @media(max-width:375px){.underbar a{font-size:0}.underbar a span{font-size:20px}.actions{gap:10px}.hcaption h1{font-size:14.6vw}.hcaption .actions .go{padding:10px 14px}.tag{letter-spacing:.03em}.brand{font-size:17px}}
 @media(max-width:550px){.strip:not(:has(select)){gap:16px;font-size:13px}}
-@view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
 ::view-transition-old(root){animation:pull .49s var(--ease) both}
 ::view-transition-new(root){animation:unveil .58s var(--ease) both}
 .mast{view-transition-name:sonne-top}

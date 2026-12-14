@@ -1,6 +1,6 @@
 """Run with Playwright and its headless Chromium installed. No remote requests."""
 from pathlib import Path
-import sys,threading,http.server,functools,os
+import threading,http.server,functools,os
 from playwright.sync_api import sync_playwright
 class Server(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a): pass
@@ -15,7 +15,7 @@ with sync_playwright() as p:
  def make(w=1200):
   x=b.new_page(viewport={'width':w,'height':842},service_workers='block',reduced_motion='reduce')
   x.route('**/*',lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
-  x.on('pageerror',lambda e: errors.append(str(e)[:140]))
+  x.on('pageerror',lambda e: errors.append((x.url.split('#')[0],str(e)[:140])))
   x.on('dialog',lambda d: (print('Alert',d.message,flush=True),d.accept()))
   x.set_default_timeout(6500)
   return x
