@@ -183,7 +183,7 @@ def check_brand_and_indexing():
         locations = {node.text for node in sitemap.findall(".//s:loc", namespace)}
         expected_locations = {
             "https://sonnesystems.com/devices/glasses/",
-            "https://sonnesystems.com/devices/locket/",
+            "https://sonnesystems.com/devices/zen/",
             "https://sonnesystems.com/devices/earphones/",
             "https://sonnesystems.com/devices/beanie/",
             "https://sonnesystems.com/devices/view/",

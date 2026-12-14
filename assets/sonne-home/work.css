@@ -410,3 +410,25 @@ html .directory .email{margin-top:clamp(24px,4vh,64px);display:inline-block;line
  .row:is(:hover,:focus-visible) strong{translate:6px 0}
 }
 @media(prefers-reduced-motion:reduce){html .read-line{display:none}html .brand img{rotate:none!important}html .directory *{transition:none!important;animation:none!important}}
+
+/* The wrist study opens in place as it enters the viewport. */
+.home #wearables{background:#000;isolation:isolate;align-items:center}
+.home #wearables:after{content:none}
+.home #wearables .focus-frame{z-index:0;inset:7% 2% 7% 42%;mask-image:none;background:#000;overflow:hidden}
+.home #wearables .focus-frame img{position:absolute;inset:0;width:100%;height:100%;object-position:center;object-fit:contain;mask-image:none;transform:translateY(calc(var(--offset,0)*-5%)) scale(calc(1 - var(--away,0)*.1));transition:opacity .38s,scale .8s var(--ease)}
+.home #wearables .focus-frame img+img{opacity:0}
+.home #wearables .focus-frame:is(.open,:focus-visible) img+img{opacity:1}
+.home #wearables .focus-frame:is(.open,:focus-visible) img:first-child{opacity:0}
+.home #wearables .focus-frame:hover img{scale:1.045}
+.home #wearables .lift{position:relative;z-index:1;max-width:42%}
+.home .lyfeHero{background:#ecebe7;color:#0e0e0f}
+.home .lyfeHero .lyfe-sign circle{fill:#fa683a}
+.home .lyfeHero .action:focus-visible{color:#fff}
+.home .hero .scene video[hidden]{display:none}
+@media(max-width:800px){
+ .home #wearables{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;padding-block:55px 84px;gap:30px}
+ .home #wearables .focus-frame{inset:auto;position:relative;display:block;height:min(51svh,101vw)}
+ .home #wearables .lift{max-width:100%}
+ .home #wearables .focus-frame img{object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){.home #wearables .focus-frame img{transform:none}}

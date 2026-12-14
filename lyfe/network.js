@@ -4,10 +4,10 @@
  if(['#due','#notifications','#plans','#people'].includes(location.hash)){location.replace('people.html'+location.hash);return}
  const stock=[
  ['orbit','Sonne Systems','The view from orbit','Watch the sunrise from our opening film. The first light picks out the coastlines as Earth turns.','video','/assets/sonne-home/rise.mp4','/about.html#credits','Film credits'],
- ['glasses','Aero','A closer look at the R02 frame','A removable door on each temple keeps the frame serviceable. Rotate the model and inspect the fit.','image','/assets/studio/glasses-r02.webp','/devices/glasses/','Inspect in 3D'],
+ ['glasses','Aero','A closer look at the R02 frame','A removable door on each temple keeps the frame serviceable. Rotate the model and inspect the fit.','image','/assets/devices/glasses.webp','/devices/glasses/','Inspect in 3D'],
  ['world','Sonne Research','When does a repair expire?','A cached repair passed fresh checks in 191 of 192 trials. A separate stress test asked what happens when the environment changes just after a check.','note','','/research/eos-wm/#reuse','Read the study'],
- ['ocean','Sonne Systems','Ocean','A second landscape for the opening sequence. Switch between orbit and ocean on the homepage.','video','/assets/sonne-home/sea.mp4','/','Explore the site'],
- ['knit','Aero','Beneath the knit','Our flexible beanie study separates the outer shell from the contact liner. Explore the proposed layout and its open questions.','image','/assets/engineering/beanie.svg','/devices/beanie/','Explore the liner']
+ ['ocean','Sonne Systems','Ocean','A study of light on open water.','video','/assets/sonne-home/sea.mp4','/','Explore the site'],
+ ['knit','Aero','Beneath the knit','Our flexible beanie study separates the outer shell from the contact liner. Explore the proposed layout and its open questions.','image','/assets/devices/beanie.webp','/devices/beanie/','Explore the liner']
  ].map(([id,name,title,body,kind,media,url,label])=>({id,name,title,body,kind,media,url,label,author:'@'+name.toLowerCase().replaceAll(' ','-'),headline:'Sonne Systems channel',official:true}))
  const enc=new TextEncoder(),bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
  const pack=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
