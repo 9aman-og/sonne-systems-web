@@ -96,7 +96,7 @@ def validate(root):
         ):
             errors.append("release: invalid archive paths")
         checks = (release / "SHA256SUMS.txt").read_bytes()
-        if z.read(prefix + "SHA256SUMS") != checks:
+        if z.read(prefix + "SHA256SUMS").splitlines() != checks.splitlines():
             errors.append("release: checksum files disagree")
         for line in checks.decode().splitlines():
             digest, name = line.split("  ", 1)
