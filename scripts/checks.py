@@ -180,18 +180,22 @@ def check_brand_and_indexing():
         locations = {node.text for node in sitemap.findall(".//s:loc", namespace)}
         expected_locations = {
             "https://sonnesystems.com/",
-            "https://sonnesystems.com/research.html",
             "https://sonnesystems.com/ventures.html",
+            "https://sonnesystems.com/lyfe/",
             "https://sonnesystems.com/aero/",
-            "https://sonnesystems.com/projects/",
+            "https://sonnesystems.com/lyfe/connect.html",
             "https://sonnesystems.com/focus/",
             "https://sonnesystems.com/aerodeck/",
-            "https://sonnesystems.com/lyfe/",
-            "https://sonnesystems.com/lyfe/connect.html",
-            "https://sonnesystems.com/about.html",
+            "https://sonnesystems.com/store/",
+            "https://sonnesystems.com/projects/",
             "https://sonnesystems.com/devices/",
-            "https://sonnesystems.com/2piarc/",
+            "https://sonnesystems.com/devices/development/",
+            "https://sonnesystems.com/research.html",
+            "https://sonnesystems.com/research/eos-wm/",
+            "https://sonnesystems.com/research/eos-f1/",
+            "https://sonnesystems.com/papers.html",
             "https://sonnesystems.com/downloads/",
+            "https://sonnesystems.com/about.html",
         }
         if locations != expected_locations:
             PROBLEMS.append("indexing: sitemap.xml does not contain exactly the canonical public URLs")

@@ -4,7 +4,7 @@ const {readFileSync} = require('node:fs');
 const {runInNewContext} = require('node:vm');
 const {join} = require('node:path');
 const window = {};
-runInNewContext(readFileSync(join(__dirname,'../aero/rexzen.js'),'utf8'), {window});
+runInNewContext(readFileSync(join(__dirname,'../aero/workspace.js'),'utf8'), {window});
 const api = window.RexAero;
 const now = Date.parse('2026-12-14T22:10:00Z');
 const records = [

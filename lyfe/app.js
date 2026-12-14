@@ -249,10 +249,10 @@ const PADS = {
 };
 
 function aeroBrandMark(px, cls) {
-  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=9" alt=""></span>`;
+  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=12" alt=""></span>`;
 }
 
-const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=9" alt=""></span>`;
+const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=12" alt=""></span>`;
 
 /* small stroke icons - inline svg, themed via currentColor.
    Two visual languages: ORBIT (dark, sharp editorial) and CRYSTAL
@@ -1345,7 +1345,7 @@ function viewProfile() {
     [(state.data.game && state.data.game.streak) || 0, "day streak"],
   ];
 
-  return pageHead("Profile", `<a class="btn" href="/lyfe/connect.html#profile">Open in Connect ↗</a>`, "you, across Lyfe") + `
+  return pageHead("Profile", `<a class="btn" href="/lyfe/people.html#profile">Open private contacts ↗</a>`, "you, across Lyfe") + `
     <section class="profile-hero panel">
       <div class="profile-avatar" aria-hidden="true"><span>${esc(initials)}</span></div>
       <div class="profile-identity">
@@ -1370,7 +1370,7 @@ function viewProfile() {
           <label class="profile-field-wide"><span>About you</span><textarea name="bio" rows="5" maxlength="500" placeholder="Write like a person. Share what you care about, what you are working on, and where someone could help.">${esc(s.bio)}</textarea></label>
           <label class="profile-field-wide"><span>Interests, separated by commas</span><input name="interests" maxlength="240" value="${esc(interests.join(", "))}" placeholder="Design, research, open source"></label>
         </div>
-        <label class="profile-sync"><input type="checkbox" name="connectSync" value="yes" ${s.connectSync ? "checked" : ""}><span><b>Use in Lyfe Connect</b><small>Private Lyfe data stays separate.</small></span></label>
+        <label class="profile-sync"><input type="checkbox" name="connectSync" value="yes" ${s.connectSync ? "checked" : ""}><span><b>Use in private contacts</b><small>Private Lyfe data stays separate.</small></span></label>
         <div class="profile-form-actions"><span>Private by default.</span><button class="btn btn-primary" type="submit">Save profile</button></div>
       </form>
 
@@ -1378,9 +1378,9 @@ function viewProfile() {
         <img src="../assets/lyfe_connect_logo.svg" alt="">
         <span class="eyebrow">LYFE CONNECT</span>
         <h2>One profile. Clear boundaries.</h2>
-        <p>Review the profile details available in Connect.</p>
+        <p>These details stay in your private contacts. Edit your public Lyfe ID separately in Connect.</p>
         <div class="profile-connect-stats"><span><b>${connect.saved}</b> contacts</span><span><b>${connect.threads}</b> notes</span></div>
-        <a class="btn" href="/lyfe/connect.html#profile">Review in Connect ↗</a>
+        <a class="btn" href="/lyfe/people.html#profile">Private contacts ↗</a>
       </aside>
     </div>`;
 }
@@ -2802,11 +2802,11 @@ function settingsModal() {
   const groqReady = !!(window.LyfeCloud && LyfeCloud.configured && LyfeCloud.aeroGatewayEnabled && LyfeCloud.user);
   const sourceToggle = (id, title, detail) => `<label class="aero-source-toggle"><input type="checkbox" name="source_${id}" ${sources[id] === false ? "" : "checked"}><span><b>${esc(title)}</b><small>${esc(detail)}</small></span></label>`;
   openModal(
-    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/lyfe-aero.svg?v=9" alt=""></div>
+    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/lyfe-aero.svg?v=12" alt=""></div>
      <form data-form="settings" class="settings-form">
        <section class="settings-section settings-account">
          <div class="settings-section-copy"><span>01</span><div><h4>Account</h4><p>Your Lyfe identity and sync.</p></div></div>
-         <div>${accountRowHtml()}<a class="settings-inline-link" href="/lyfe/connect.html#profile">Open Connect profile →</a></div>
+         <div>${accountRowHtml()}<a class="settings-inline-link" href="/lyfe/people.html#profile">Private contact details →</a></div>
        </section>
        <section class="settings-section">
          <div class="settings-section-copy"><span>02</span><div><h4>Aero context</h4><p>Choose what Aero may use.</p></div></div>
@@ -2879,8 +2879,8 @@ function viewSaved() {
       <h2>${esc(item.title || "Untitled")}</h2>
       ${item.body ? `<p>${esc(String(item.body).slice(0, 360))}</p>` : ""}
       <footer><span>${esc(item.kind || "item")}</span><button class="linklike danger" type="button" data-action="delete-saved" data-id="${esc(item.id)}">Remove</button></footer>
-    </article>`).join("")}</div>` : `<section class="panel saved-library-empty"><span class="eyebrow">SAVED</span><h2>Useful, not urgent.</h2><p>Keep emails, posts, files, and opportunities here.</p><a class="btn" href="/lyfe/connect.html#notifications">Open Connect →</a></section>`;
-  return pageHead("Saved", `<a class="btn" href="/lyfe/connect.html#notifications">Open Connect →</a>`) + body;
+    </article>`).join("")}</div>` : `<section class="panel saved-library-empty"><span class="eyebrow">SAVED</span><h2>Useful, not urgent.</h2><p>Keep emails, posts, files, and opportunities here.</p><a class="btn" href="/lyfe/people.html#notifications">Open Connect →</a></section>`;
+  return pageHead("Saved", `<a class="btn" href="/lyfe/people.html#notifications">Open Connect →</a>`) + body;
 }
 
 /* ---------------- export / import ---------------- */
@@ -3256,7 +3256,7 @@ function render() {
   // entrance + reveal animations only replay when the view actually changes
   const sameView = renderedView === state.view;
   renderedView = state.view;
-  const aeroEntry = ["sol","today"].includes(state.view) ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/lyfe-aero.svg?v=9" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
+  const aeroEntry = ["sol","today"].includes(state.view) ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/lyfe-aero.svg?v=12" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
   main.innerHTML = `<div class="view-anim${sameView ? " same-view" : ""}">${html}</div>${aeroEntry}`;
 
   syncScrollProgress();
@@ -4061,7 +4061,7 @@ document.addEventListener("submit", (e) => {
       save();
       syncProfileToConnect();
       render();
-      toast(d.settings.connectSync ? "Profile saved and synced to Connect" : "Profile saved in Lyfe");
+      toast(d.settings.connectSync ? "Profile saved in private contacts" : "Profile saved in Lyfe");
       break;
     }
 
@@ -4485,7 +4485,7 @@ const COMMON_COUNTRIES = [
 ];
 
 function lyfeAuthMark() {
-  return `<span class="auth-mark" aria-hidden="true"><img src="../assets/lyfe_logo.png" alt=""></span>`;
+  return `<span class="auth-mark" aria-hidden="true"><img src="../assets/lyfe.svg?v=12" alt=""></span>`;
 }
 
 function showOnboarding() {
@@ -4496,7 +4496,7 @@ function showOnboarding() {
   el.innerHTML =
     `<div class="onb-shell">
       <aside class="onb-story">
-        <div class="onb-brand"><img src="../assets/lyfe_logo.png" alt=""><span>Lyfe</span></div>
+        <div class="onb-brand"><img src="../assets/lyfe.svg?v=12" alt=""><span>Lyfe</span></div>
         <div class="onb-story-main">
           <span class="onb-kicker">LYFE</span>
           <h2>Set up Lyfe</h2>

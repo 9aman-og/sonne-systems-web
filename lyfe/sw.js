@@ -2,7 +2,7 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-studio-10";
+const CACHE = "lyfe-shell-12";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,19 +11,19 @@ const SHELL = [
   "../assets/sonne-home/dusk.webp",
   "./styles.css?v=aero-core-14",
   "./supabase-config.js?v=aero-core-12",
-  "./cloud.js?v=aero-core-12",
+  "./cloud.js?v=network-12",
   "./aero-core.js?v=lyfe-10",
   "./aero-knowledge.js?v=aero-core-10",
-  "./app.js?v=lyfe-10",
-  "./desk.css?v=10",
-  "./desk.js?v=10",
-  "../aero/rexzen.js?v=9",
-  "../assets/lyfe-aero.svg?v=9",
+  "./app.js?v=lyfe-12",
+  "./desk.css?v=12",
+  "./desk.js?v=12",
+  "../aero/workspace.js?v=12",
+  "../assets/lyfe-aero.svg?v=12",
   "../assets/sonne-home/ridge.webp",
-  "./connect.html",
+  "./connect.html","./people.html","./network.js?v=12","./network.css?v=12","../assets/lyfe.svg?v=12",
   "./connect.css?v=people10",
   "./identity.css?v=7",
-  "./connect.js?v=people10",
+  "./connect.js?v=people12",
   "../assets/lyfe.svg",
   "../assets/sonne-home/geist.woff2",
   "../assets/sonne-home/orbit.webp",
@@ -67,14 +67,16 @@ self.addEventListener("fetch", (e) => {
     (req.headers.get("accept") || "").includes("text/html");
 
   if (isDoc) {
+    const pageKey = url.pathname === '/lyfe/' ? './index.html' : './'+url.pathname.split('/').pop();
+    if (!['./connect.html','./index.html','./people.html','./privacy.html'].includes(pageKey)) return;
     // network-first so the app shell updates the moment you're online
     e.respondWith(
       fetch(req, { cache: "no-store" }).then((res) => {
         const copy = res.clone();
-        const pageKey = url.pathname.endsWith("/connect.html") ? "./connect.html" : "./index.html";
+        if (!res.ok || res.redirected) return res;
         caches.open(CACHE).then((c) => c.put(pageKey, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match(req).then((h) => h || caches.match(url.pathname.endsWith("/connect.html") ? "./connect.html" : "./index.html")))
+      }).catch(() => caches.match(pageKey))
     );
     return;
   }

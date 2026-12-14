@@ -340,6 +340,19 @@
       } catch (e) { /* realtime is a bonus, never a blocker */ }
     },
 
+    async publicPosts() {
+      const client = await ensureClient();
+      return client.rpc("lyfe_public_posts");
+    },
+    async postPublic(wire) {
+      if (!sb || !current || !CFG.publicFeedEnabled) throw Error("Sign in to publish");
+      return sb.from("lyfe_network_posts").insert({wire});
+    },
+    async takeDown(id) {
+      if (!sb || !current || !CFG.publicFeedEnabled) throw Error("Sign in to remove a post");
+      return sb.from("lyfe_network_posts").delete().eq("id", id);
+    },
+
     async pullConnect() {
       if (!sb || !current) return null;
       var r = await sb.from(CONNECT_TABLE).select("data, rev").eq("user_id", current.id).maybeSingle();
