@@ -141,8 +141,19 @@ html:root[data-theme] #app .internal-view [data-reveal]{opacity:1;transform:none
 #auth-gate .identity img{transition:transform .6s cubic-bezier(.21,.71,.23,1)}
 #auth-gate .identity:hover img{transform:translateY(-6px) rotate(-4deg)}
 #app .desk-prompt{transition:border-color .25s,box-shadow .25s}
-#app .desk-prompt:focus-within{border-color:#7188ec;box-shadow:0 8px 52px #446af316}
+#app .desk-prompt:focus-within{border-color:#e27147;box-shadow:0 8px 52px #d84d2014}
 #app .desk-send{transition:transform .28s}
 #app .desk-send:hover{transform:translateY(-2px)}
 #app .desk-label img{filter:none}
 @media(prefers-reduced-motion:reduce){#app .air path,#auth-gate .identity img,#app .desk-send{animation:none;transition:none}}
+
+.air-orbit{position:relative;display:grid;place-items:center;margin:0 auto;isolation:isolate;max-width:100%}
+.air-orbit .air{grid-area:1/1;color:#ee6436;opacity:.59;width:clamp(240px,31vw,430px)}
+.air-orbit img{grid-area:1/1;z-index:1;width:clamp(56px,7.2vw,90px);border-radius:26%;box-shadow:0 12px 40px #32170221;animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-5px)}}
+#app .desk-row .desk-send{background:#ff6b38;color:#1b1c1e}
+#app .desk-prompts button{transition:transform .25s,background-color .25s}
+#app .desk-prompts button:hover{transform:translateY(-2px)}
+#app .desk-prompt textarea{line-height:1.45}
+@media(prefers-reduced-motion:reduce){.air-orbit img{animation:none}}
+@media(max-height:680px){.air-orbit img{width:42px}}

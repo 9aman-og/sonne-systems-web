@@ -1,44 +1,33 @@
 # Architecture
 
-## Public website
+## Public site
 
-Sonne Systems uses a multi-page static website hosted on GitHub Pages.
+GitHub Pages serves the repository root. Each public destination has a full HTML document, one canonical URL, page metadata and a structured graph. The sitemap lists the public documents. Legacy project routes direct readers to the corresponding EOS program.
 
-```text
-Browser
-  -> GitHub Pages
-     -> HTML pages for Home, Research, Ventures, Studio, and Papers
-     -> css/styles.css for one shared responsive design system
-     -> js/site.js for shared navigation and progressive interaction
-     -> js/papers.js for local paper decryption
-     -> papers/*.pdf.enc for encrypted research artifacts
-```
+- `assets/sonne-home/atlas.css` and `atlas.js` provide shared navigation, transitions, the Earth and Ocean films, scroll events and motion preferences.
+- `assets/sonne-home/product.js` renders each device on a transparent WebGL canvas. The product image remains available when rendering fails or WebGL is disabled.
+- `assets/sonne-home/cad.js` handles the parts viewer. Use `python scripts/device_models.py` with NumPy installed to rebuild the five additional meshes. The original glasses mesh is retained.
+- `devices/development/` and `releases/hardware/` describe bench studies and fit kits. The two wearable concepts still require engineering and fit validation.
+- `store/` serves print files. There is no payment flow or hardware inventory.
 
-This architecture keeps the public surface fast, indexable, and small. Each page remains useful without JavaScript. JavaScript adds the shared header and footer, reveal pacing, the scroll-led radial sequence, optional sound, and smooth navigation.
+## Lyfe
 
-## Interaction boundaries
+`lyfe/desk.js` links the workspace to Aero. The product page at `/focus/` links to draft starters at `/aero/`. Opening a starter does not submit a prompt. Model configuration and context selection stay under user control.
 
-- Motion is CSS-first and disabled for `prefers-reduced-motion`.
-- Sound is off by default, synthesized with Web Audio, and stored only as a local preference.
-- Mobile navigation uses a real button with `aria-expanded` and closes with Escape.
-- Page changes use a short opacity and position transition, then perform a normal document navigation.
-- Old Demo and Tools URLs redirect to current pages so external links continue to resolve.
+`lyfe/network.js` implements Connect profiles, posts, saved items, films and follows. Each local ID uses a non-exportable signing key in IndexedDB. Clearing site data removes the local identity. Shared links contain readable content in the fragment. A signature checks authorship by a key and cannot establish a person's identity. Treat any shared link as public. `lyfe/people.html` keeps private contacts separate.
 
-## Private paper archive
+Public database publishing defaults to off. Before changing `publicFeedEnabled`, review the migration in `supabase/migrations/`, verify policies in a test project with separate accounts and establish moderation and deletion procedures. Keep service-role keys out of the client.
 
-Each paper is encrypted before it enters the repository.
+## Research
 
-```text
-passphrase
-  -> PBKDF2 SHA-256, 310,000 iterations
-  -> AES-256-GCM key
-  -> SSE1 encrypted file
-  -> decrypted locally with Web Crypto
-```
+`research/eos-wm/` and `research/eos-f1/` describe separate programs. The versioned EOS-WM payload preserves its original source paths, attribution and published file hashes for reproducibility.
 
-The passphrase is never sent to a server. The archive is a collaboration gate for a static site, not an access-control service. Use a server-backed identity and authorization system if per-person access, revocation, or audit logs become necessary.
+`papers.html` has two public engineering reports and a protected collection. `js/papers.js` uses Web Crypto locally. Legacy SSE1 and JSON envelopes use different metadata and key derivation settings. Retain their original identifiers. Never log keys, add protected plaintext to the site or rely on robots.txt for authorization.
+
+Run `python scripts/checks.py` to check indexed pages, archive coverage, release hashes and local links.
 
 ## Backend scaffold
+
 
 `backend/` is a separate FastAPI and SQLite service with tested health, authentication, contact, and security boundaries. It is not currently required by the website.
 

@@ -1,13 +1,13 @@
 (async function(){
  'use strict'
  const q=s=>document.querySelector(s), list=q('#timeline'), writer=q('#writer'),editor=q('#editor'),message=q('#message')
- if(['#due','#notifications','#plans'].includes(location.hash)){location.replace('people.html'+location.hash);return}
+ if(['#due','#notifications','#plans','#people'].includes(location.hash)){location.replace('people.html'+location.hash);return}
  const stock=[
- ['orbit','Sonne Systems','The view from orbit','The digital sunrise behind our homepage. Coastlines come into view as the terminator moves across Earth.','video','/assets/sonne-home/rise.mp4','/about.html#credits','Film credits'],
- ['glasses','Aero','A closer look at the R02 frame','A removable door on each temple keeps the frame serviceable. Rotate the model and inspect the fit.','image','/assets/studio/glasses-r02.webp','/devices/#glasses','Inspect in 3D'],
+ ['orbit','Sonne Systems','The view from orbit','Watch the sunrise from our opening film. The first light picks out the coastlines as Earth turns.','video','/assets/sonne-home/rise.mp4','/about.html#credits','Film credits'],
+ ['glasses','Aero','A closer look at the R02 frame','A removable door on each temple keeps the frame serviceable. Rotate the model and inspect the fit.','image','/assets/studio/glasses-r02.webp','/devices/glasses/','Inspect in 3D'],
  ['world','Sonne Research','When does a repair expire?','A cached repair passed fresh checks in 191 of 192 trials. A separate stress test asked what happens when the environment changes just after a check.','note','','/research/eos-wm/#reuse','Read the study'],
  ['ocean','Sonne Systems','Ocean','A second landscape for the opening sequence. Switch between orbit and ocean on the homepage.','video','/assets/sonne-home/sea.mp4','/','Explore the site'],
- ['knit','Aero','Beneath the knit','Our flexible beanie study separates the outer shell from the contact liner. Explore the proposed layout and its open questions.','image','/assets/engineering/beanie.svg','/devices/#beanie','Explore the liner']
+ ['knit','Aero','Beneath the knit','Our flexible beanie study separates the outer shell from the contact liner. Explore the proposed layout and its open questions.','image','/assets/engineering/beanie.svg','/devices/beanie/','Explore the liner']
  ].map(([id,name,title,body,kind,media,url,label])=>({id,name,title,body,kind,media,url,label,author:'@'+name.toLowerCase().replaceAll(' ','-'),headline:'Sonne Systems channel',official:true}))
  const enc=new TextEncoder(),bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
  const pack=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
@@ -86,14 +86,14 @@
    if(!shown.length)node('p',term?'No matches. Try a different search.':mode==='following'?'Follow a profile from Explore to see its work here.':mode==='saved'?'Save a post from Explore to return to it later.':mode==='profile'?'Create your first post to start your profile.':'This post is unavailable.',list)
    for(const p of shown){
      const article=node('article','',list),by=node('div','',article,'byline')
-     if(p.official){const im=node('img','',by);im.alt='';im.src=p.name==='Aero'?'/assets/lyfe-aero.svg':'/assets/SonneSystemsCompanyLogo.svg'}
+     if(p.official){const im=node('img','',by);im.alt='';im.src=p.name==='Aero'?'/assets/lyfe-aero.svg?v=14':'/assets/SonneSystemsCompanyLogo.svg'}
      else node('strong',p.name[0].toUpperCase(),by,'avatar')
      const user=node('div','',by)
      node('a',p.name,user).href='#id='+p.author
      node('span',p.author+(p.official?' · Official':' · Signed'),user)
      if(p.author!==who&&key){const follows=data.following.includes(p.author);action(by,follows?'Following':'Follow',()=>toggle('following',p.author,p),follows)}
      node('h3',p.title,article);node('p',p.body,article)
-     if(p.official&&p.kind==='video'){const v=node('video','',article);v.src=p.media;v.controls=true;v.preload='none';v.playsInline=true;v.poster=p.media.replace(/(rise|sea)\.mp4$/,p.id+'.webp');v.setAttribute('aria-label',p.title)}
+     if(p.official&&p.kind==='video'){const v=node('video','',article);v.src=p.media;v.controls=true;v.preload='none';v.playsInline=true;v.poster=p.media.replace(/(rise|sea)\.mp4$/,p.id==='orbit'?'orbit.webp':'sea.webp');v.setAttribute('aria-label',p.title)}
      if(p.official&&p.kind==='image'){const img=node('img','',article);img.alt=p.title;img.loading='lazy';img.src=p.media}
      if(p.official)node('a',p.label+' ↗',article,'attachment').href=p.url
      else if(p.media){const a=node('a','Open '+p.kind+' on '+new URL(p.media).hostname+' ↗',article,'attachment');a.href=p.media;a.target='_blank';a.rel='noreferrer noopener nofollow ugc'}
@@ -121,7 +121,7 @@
  }
  async function sync(){
    const response=await LyfeCloud.publicPosts()
-   if(response.error)return
+   if(response.error)throw response.error
    const results=await Promise.allSettled(response.data.map(async row=>({...await verify(row.wire),row:row.id,mine:row.mine})))
    remote=results.filter(t=>t.status==='fulfilled').map(t=>t.value)
    online=true;render()
@@ -143,7 +143,7 @@
  }
  for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>el.closest('dialog').close()
  q('#copy').onclick=async()=>{const field=q('#share textarea');field.select();try{await navigator.clipboard.writeText(field.value);q('#share').close();message.textContent='Share link copied.'}catch{field.focus();field.select()}}
- q('#edit').onclick=edit
+ q('#edit').onclick=()=>{creating=false;edit()}
  let creating=false
  q('#compose').onclick=()=>{if(me.name)writer.showModal();else{creating=true;edit()}}
  editor.onclose=()=>{creating=false}

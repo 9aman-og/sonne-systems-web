@@ -2,7 +2,7 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-shell-12";
+const CACHE = "lyfe-shell-14";
 const SHELL = [
   "./",
   "./index.html",
@@ -14,13 +14,13 @@ const SHELL = [
   "./cloud.js?v=network-12",
   "./aero-core.js?v=lyfe-10",
   "./aero-knowledge.js?v=aero-core-10",
-  "./app.js?v=lyfe-12",
-  "./desk.css?v=12",
-  "./desk.js?v=12",
+  "./app.js?v=lyfe-14",
+  "./desk.css?v=14",
+  "./desk.js?v=14",
   "../aero/workspace.js?v=12",
-  "../assets/lyfe-aero.svg?v=12",
+  "../assets/lyfe-aero.svg?v=14",
   "../assets/sonne-home/ridge.webp",
-  "./connect.html","./people.html","./network.js?v=12","./network.css?v=12","../assets/lyfe.svg?v=12",
+  "./connect.html","./people.html","./network.js?v=14","./network.css?v=12","../assets/lyfe.svg?v=12",
   "./connect.css?v=people10",
   "./identity.css?v=7",
   "./connect.js?v=people12",
@@ -33,10 +33,10 @@ const SHELL = [
   "./legal.css?v=2",
   "../assets/lyfe_connect_logo.png",
   "../assets/lyfe_connect_logo.svg",
-  "../assets/lyfe-aero.svg",
+  "./connect-512.png",
   "../assets/lyfe_logo.png",
   "./manifest.webmanifest",
-  "./icon-192.png?v=lyfe-10",
+  "./icon-192.png?v=lyfe-13",
   "./favicon-32.png?v=lyfe-10",
   "./icon-192.png",
   "./icon-512.png",
@@ -95,7 +95,10 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // versioned static assets: cache-first, then fill the cache
+  // Ignore data endpoints, access tokens and cross-scope navigations.
+  if (req.headers.has("authorization") || !/\.(?:js|css|woff2?|png|svg|webp|webmanifest)$/i.test(url.pathname)) return;
+  if ([...url.searchParams.keys()].some(key => key !== "v")) return;
+  // Versioned static assets are cache-first.
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.status === 200 && res.type === "basic") {

@@ -1,7 +1,24 @@
 'use strict';
 const deskZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let deskDay='', deskDraft='', deskWaiting=0;
-const deskMark='<img src="/assets/lyfe-aero.svg?v=12" width="26" height="26" alt="">';
+const aeroStarts=new Map([['plan','Plan my day'],['task','Add a task to '],['remind','Remind me in 20 minutes to ']]);
+const aeroStart=aeroStarts.get(new URLSearchParams(location.search).get('start'));
+if(location.pathname.startsWith('/aero/') && aeroStart) {
+  const draftObserver=new MutationObserver(()=>{
+    const input=document.getElementById('sol-input');
+    if(!input)return;
+    draftObserver.disconnect();
+    if(!input.value&&!deskDraft){
+      input.value=aeroStart;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    const url=new URL(location.href);
+    url.searchParams.delete('start');
+    history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+  });
+  draftObserver.observe(document.body,{childList:true,subtree:true});
+}
+const deskMark='<img src="/assets/lyfe-aero.svg?v=14" width="26" height="26" alt="">';
 const deskIcon=(name)=>{
   const paths={
     today:'M3 6h18v15H3zM7 3v6m10-6v6M3 11h18m-13 5h3',
@@ -61,10 +78,10 @@ function deskToday(){
   </section><a class="desk-entry" href="/lyfe/people.html#notifications">${deskIcon('people')}Follow-ups <small>${connectSummary().unread||0} due ↗</small></a></div></div></div>`;
 }
 function deskArt(){
-  return '<svg class="air" viewBox="0 0 320 134" fill="none" aria-hidden="true">'+Array.from({length:42},(_,i)=>{
+  return '<div class="air-orbit"><img src="/assets/lyfe-aero.svg?v=14" alt=""><svg class="air" viewBox="0 0 320 134" fill="none" aria-hidden="true">'+Array.from({length:42},(_,i)=>{
     const a=i/41,offset=32*Math.sin(a*Math.PI),y=16+100*a;
     return `<path stroke="currentColor" stroke-width=".95" stroke-opacity="${.32+.65*Math.sin(a*Math.PI)}" d="M 24 74 C 30 ${146-y} 96 ${y-offset} 160 ${67-offset} S 273 ${y+13} 296 60 C 260 ${151-y} 231 ${133-y} 160 ${67+offset} S 52 ${y} 24 74 Z"/>`;
-  }).join('')+'</svg>';
+  }) .join('')+'</svg></div>';
 }
 function deskChat(){
   const d=state.data;

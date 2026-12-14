@@ -249,10 +249,10 @@ const PADS = {
 };
 
 function aeroBrandMark(px, cls) {
-  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=12" alt=""></span>`;
+  return `<span class="aero-brand-mark ${cls || ""}" style="--aero-mark-size:${px}px" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=14" alt=""></span>`;
 }
 
-const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=12" alt=""></span>`;
+const SOL_AVATAR = `<span class="aero-avatar" aria-hidden="true"><img src="../assets/lyfe-aero.svg?v=14" alt=""></span>`;
 
 /* small stroke icons - inline svg, themed via currentColor.
    Two visual languages: ORBIT (dark, sharp editorial) and CRYSTAL
@@ -2802,7 +2802,7 @@ function settingsModal() {
   const groqReady = !!(window.LyfeCloud && LyfeCloud.configured && LyfeCloud.aeroGatewayEnabled && LyfeCloud.user);
   const sourceToggle = (id, title, detail) => `<label class="aero-source-toggle"><input type="checkbox" name="source_${id}" ${sources[id] === false ? "" : "checked"}><span><b>${esc(title)}</b><small>${esc(detail)}</small></span></label>`;
   openModal(
-    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/lyfe-aero.svg?v=12" alt=""></div>
+    `<div class="settings-hero"><div><span class="settings-kicker">LYFE · AERO</span><h3>Settings</h3><p>Account, context, models, and privacy.</p></div><img src="../assets/lyfe-aero.svg?v=14" alt=""></div>
      <form data-form="settings" class="settings-form">
        <section class="settings-section settings-account">
          <div class="settings-section-copy"><span>01</span><div><h4>Account</h4><p>Your Lyfe identity and sync.</p></div></div>
@@ -3256,7 +3256,7 @@ function render() {
   // entrance + reveal animations only replay when the view actually changes
   const sameView = renderedView === state.view;
   renderedView = state.view;
-  const aeroEntry = ["sol","today"].includes(state.view) ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/lyfe-aero.svg?v=12" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
+  const aeroEntry = ["sol","today"].includes(state.view) ? "" : `<button class="aero-global" type="button" data-action="nav" data-view="sol" aria-label="Ask Aero using ${esc(aeroSourceLabel(topSectionOf(state.view)))} context"><img src="../assets/lyfe-aero.svg?v=14" alt=""><span>Ask Aero</span><small>${esc(aeroSourceLabel(topSectionOf(state.view)))}</small></button>`;
   main.innerHTML = `<div class="view-anim${sameView ? " same-view" : ""}">${html}</div>${aeroEntry}`;
 
   syncScrollProgress();

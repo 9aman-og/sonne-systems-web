@@ -1,30 +1,32 @@
 (() => {
-  const canvas = document.querySelector('#cad');
-  const view = document.querySelector('#rotate');
-  const tools = document.querySelector('#modeltools');
-  const status = document.querySelector('#model-status');
+  function mount(section,id) {
+  const find = selector=>section.querySelector(selector);
+  const canvas = find('canvas');
+  const view = find('[data-rotate]');
+  const tools = find('.modeltools');
+  const status = find('.model-status');
   const picker = tools.querySelector('select');
   const stage = canvas.parentElement;
   const zoom = stage.parentElement.querySelector('[data-detail]');
   const ctx = canvas.getContext('2d');
-  const scaleControl = document.querySelector('#cad-scale');
+  const scaleControl = find('.cad-scale');
   const touches = new Map();
   let model, yaw, pitch, frame, magnification=1;
   function setScale(percent) {
     scaleControl.value=String(percent);
     magnification=scaleControl.valueAsNumber/100;
     scaleControl.setAttribute('aria-valuetext',scaleControl.value+'%');
-    document.querySelector('#cad-percent').textContent=scaleControl.value+'%';
+    find('.cad-percent').textContent=scaleControl.value+'%';
     schedule();
   }
   function reset() {
-    yaw = -.47;
+    yaw = id==='earphones'?1.12:-.47;
     pitch = .32;
     picker.value = '-1';
     setScale(100);
   }
   async function readModel(){
-    const response = await fetch('/assets/engineering/glasses.mesh');
+    const response = await fetch('/assets/engineering/'+id+'.mesh');
     if(!response.ok)throw Error('Model unavailable');
     const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
     const data = await new Response(stream).arrayBuffer();
@@ -41,7 +43,7 @@
       normals:take(Int8Array,3*count),indices:take(Uint16Array,size)
     }));
   }
-  // Orthographic projection of the R02 CAD mesh. Depth testing keeps cutouts
+  // Orthographic projection of a local mesh. Depth testing keeps cutouts
   // and overlapping parts visible even on browsers without WebGL.
   function draw(){
     frame = null;
@@ -118,7 +120,7 @@
         model.forEach((p,i)=>picker.add(new Option(p.name,i)));
         reset();
       }catch{
-        status.textContent='3D is unavailable here. Open Design files to download the original model.';
+        status.textContent='3D is unavailable here. Open the files below the description.';
         return;
       }finally{view.disabled=false}
     }
@@ -128,7 +130,7 @@
     view.textContent=open?'Show render':'View in 3D';
     zoom.hidden=open;
     stage.classList.toggle('rotating',open);
-    document.querySelector('#cad-zoom').hidden=!open;
+    find('.cad-zoom').hidden=!open;
     status.textContent=open?'Drag or use arrow keys to rotate. Pinch or use the slider to zoom.':'';
     if(open){schedule();canvas.focus({preventScroll:true})}
   };
@@ -168,10 +170,35 @@
     schedule();
   };
   picker.onchange=()=>setScale(100);
-  document.querySelector('#reset-cad').onclick=reset;
+  find('.reset-cad').onclick=reset;
   new ResizeObserver(schedule).observe(stage);
-  document.querySelector('.device-lead .action').addEventListener('click',()=>{
-    if(canvas.hidden&&!view.disabled)view.click();
+
+  return view;
+  }
+  const main=mount(document.querySelector('#glasses'),'glasses');
+  const openFrame=()=>{if(main.getAttribute('aria-pressed')==='false'&&!main.disabled)main.click()};
+  document.querySelector('.device-lead .action').addEventListener('click',openFrame);
+  if(location.hash==='#glasses')openFrame();
+  const dialog=document.querySelector('#parts-viewer');
+  let current;
+  document.querySelectorAll('[data-model]').forEach(button=>{
+    button.onclick=()=>{
+      const id=button.dataset.model;
+      if(current!==id){
+        const holder=dialog.querySelector('.assembly');
+        holder.replaceChildren(document.querySelector('#parts-template').content.cloneNode(true));
+        const name=document.querySelector('#'+id+' h2').textContent;
+        dialog.querySelector('h2').textContent=name;
+        holder.querySelector('canvas').setAttribute('aria-label',name+' assembly. Rotate with arrow keys and zoom with plus or minus.');
+        if(!button.model){
+          const part=holder.firstElementChild;
+          button.model=part;
+          mount(part,id).click();
+        }else holder.replaceChildren(button.model);
+        current=id;
+      }
+      dialog.showModal();
+    };
   });
-  if(location.hash==='#glasses')view.click();
-})()
+  dialog.querySelector('.dismiss').onclick=()=>dialog.close();
+})();

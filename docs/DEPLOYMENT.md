@@ -4,9 +4,9 @@
 
 Production deploys are automatic: **push to `main` and GitHub Pages rebuilds** (~1 minute).
 
-- Repo: https://github.com/9aman-og/sonnesystems
+- Repo: https://github.com/9aman-og/sonne-systems-web
 - Pages config: branch `main`, root `/`, custom domain `sonnesystems.com` (the `CNAME` file)
-- Pages URL: https://9aman-og.github.io/sonnesystems/ (redirects to the custom domain while it is configured)
+- Pages URL: https://9aman-og.github.io/sonne-systems-web/ (redirects to the custom domain while it is configured)
 
 ### DNS
 
@@ -32,14 +32,14 @@ forwarding is still active.
 After DNS propagates and GitHub issues the certificate, enforce HTTPS:
 
 ```powershell
-& "C:\Program Files\GitHub CLI\gh.exe" api -X PUT repos/9aman-og/sonnesystems/pages -F https_enforced=true
+& "C:\Program Files\GitHub CLI\gh.exe" api -X PUT repos/9aman-og/sonne-systems-web/pages -F https_enforced=true
 ```
 
 ### Checks after a deploy
 
 ```powershell
-& "C:\Program Files\GitHub CLI\gh.exe" api repos/9aman-og/sonnesystems/pages --jq .status          # "built"
-& "C:\Program Files\GitHub CLI\gh.exe" api repos/9aman-og/sonnesystems/pages/builds/latest --jq .status
+& "C:\Program Files\GitHub CLI\gh.exe" api repos/9aman-og/sonne-systems-web/pages --jq .status          # "built"
+& "C:\Program Files\GitHub CLI\gh.exe" api repos/9aman-og/sonne-systems-web/pages/builds/latest --jq .status
 ```
 
 ## Renewing a failed Pages certificate
