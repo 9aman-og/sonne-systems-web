@@ -4485,7 +4485,7 @@ const COMMON_COUNTRIES = [
 ];
 
 function lyfeAuthMark() {
-  return `<span class="auth-mark" aria-hidden="true"><img src="../assets/lyfe.svg?v=12" alt=""></span>`;
+  return `<span class="auth-mark" aria-hidden="true"><img src="../lyfe/lyfe.svg?v=18" alt=""></span>`;
 }
 
 function showOnboarding() {
@@ -4496,7 +4496,7 @@ function showOnboarding() {
   el.innerHTML =
     `<div class="onb-shell">
       <aside class="onb-story">
-        <div class="onb-brand"><img src="../assets/lyfe.svg?v=12" alt=""><span>Lyfe</span></div>
+        <div class="onb-brand"><img src="../lyfe/lyfe.svg?v=18" alt=""><span>Lyfe</span></div>
         <div class="onb-story-main">
           <span class="onb-kicker">LYFE</span>
           <h2>Set up Lyfe</h2>

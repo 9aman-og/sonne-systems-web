@@ -8,7 +8,7 @@
   const current=panel.querySelector('.families [aria-current]');
   if(current)current.parentNode.scrollLeft=Math.max(0,current.offsetLeft-innerWidth/2);
   const resetAngles={
-    glasses:[-.43,.23],locket:[.45,.80],earphones:[1.16,.26],beanie:[-.46,.16],view:[.51,.2],dock:[-.62,.77]
+    glasses:[-.43,.23],locket:[-.39,.31],earphones:[1.16,.26],beanie:[-.46,.16],view:[.51,.2],dock:[-.62,.77]
   };
   const prefers=matchMedia('(prefers-reduced-motion:reduce)');
   const paused=()=>prefers.matches || document.documentElement.classList.contains('paused');
@@ -100,7 +100,7 @@
     const width=Math.round(canvas.clientWidth*scale),height=Math.round(canvas.clientHeight*scale);
     if(width<2||height<2)return;
     if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height}
-    gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.clearColor(0,0,0,1);gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(uniforms.rotation,yaw+entrance*.77+progress*.72,pitch+entrance*.18+progress*.17);
     const diameter=Math.max(...extent),span=['glasses','view'].includes(id)?1.19:1.03;
     const radius=Math.min(width,height*span);
@@ -108,12 +108,14 @@
     gl.uniform1f(uniforms.zoom,1.45/diameter*(1-split*.27)*(1-.10*entrance));
     for(const part of parts){
       const {i,p,n,t,color}=part;
+      // Show the wrist carrier alone. The mount inspector includes the other adapters.
+      if(id==='locket' && i>=27)continue;
       let move=part.center.map((x,j)=>(x-center[j])*.7);
       if(id==='earphones')move=[0,0,diameter*([0,1,2].includes(i)?.26:[5,6].includes(i)?-.4:-.11)];
       if(id==='beanie')move=[0,diameter*(i===0?.39:i<4?-.35:0),0];
       if(id==='locket')move=[move[0]*.6,diameter*(i<8?(.35-i*.09):-.22),move[2]*.68];
       gl.uniform3fv(uniforms.move,move.map(v=>v*split));
-      gl.uniform4fv(uniforms.albedo,color);gl.uniform1f(uniforms.textile,id==='beanie'&&i<2?1:0);
+      gl.uniform4fv(uniforms.albedo,id==='locket' && i===17?[1,.41,.22,1]:color);gl.uniform1f(uniforms.textile,id==='beanie'&&i<2?1:0);
       gl.depthMask(color[3]>=.99);
       gl.bindBuffer(gl.ARRAY_BUFFER,p);gl.vertexAttribPointer(attr[0],3,gl.SHORT,false,0,0);
       gl.bindBuffer(gl.ARRAY_BUFFER,n);gl.vertexAttribPointer(attr[1],3,gl.BYTE,true,0,0);

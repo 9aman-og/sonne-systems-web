@@ -177,7 +177,7 @@
   }
   const main=mount(document.querySelector('#glasses'),'glasses');
   const openFrame=()=>{if(main.getAttribute('aria-pressed')==='false'&&!main.disabled)main.click()};
-  document.querySelector('.device-lead .action').addEventListener('click',openFrame);
+  if(location.hash==='#locket')location.replace('#zen');
   if(location.hash==='#glasses')openFrame();
   const dialog=document.querySelector('#parts-viewer');
   let current;
@@ -187,7 +187,7 @@
       if(current!==id){
         const holder=dialog.querySelector('.assembly');
         holder.replaceChildren(document.querySelector('#parts-template').content.cloneNode(true));
-        const name=document.querySelector('#'+id+' h2').textContent;
+        const name=button.closest('section').querySelector('h2').textContent;
         dialog.querySelector('h2').textContent=name;
         holder.querySelector('canvas').setAttribute('aria-label',name+' assembly. Rotate with arrow keys and zoom with plus or minus.');
         if(!button.model){

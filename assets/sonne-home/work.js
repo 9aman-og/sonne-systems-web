@@ -100,8 +100,8 @@
     mounts.forEach(b=>b.onclick=()=>{
       mark(mounts,b);
       all('img',photo).forEach((img,j)=>{
-        img.src='/assets/engineering/locket-screen-'+b.dataset.mount+'-'+buttons[j].dataset.pic+'.webp';
-        img.alt='Aero Locket / '+b.textContent+' / '+buttons[j].textContent;
+        img.src='/assets/devices/zen-'+b.dataset.mount+'-'+buttons[j].dataset.pic+'.webp';
+        img.alt='Aero Zen / '+b.textContent+' / '+buttons[j].textContent;
       });
       magnify(false);
       replay(photo);

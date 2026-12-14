@@ -49,10 +49,13 @@ with sync_playwright() as p:
  check('signed post, verified link, follow, save, reload and tampering rejection',post)
  def menu():
   x.goto(base+'/')
-  x.click('.menu'); assert x.locator('#index').is_visible()
-  x.keyboard.press('Escape'); assert not x.locator('#index').is_visible()
-  assert x.evaluate("document.querySelector('.hfilm video').paused && !document.querySelector('.rolling')")
-  x.click('.frames button:last-child');assert 'sea' in x.locator('.hfilm video').get_attribute('poster')
+  x.click('.menu'); assert x.locator('#panel').is_visible()
+  x.click('#panel summary:text-is("Devices")')
+  assert x.locator('#panel a[href="/devices/zen/"]').is_visible()
+  x.click('#panel summary:text-is("Research")')
+  assert not x.locator('#panel a[href="/devices/zen/"]').is_visible()
+  x.keyboard.press('Escape'); x.wait_for_selector('#panel',state='hidden')
+  assert x.evaluate("document.querySelector('.hero video').paused && !document.querySelector('.motion,.rolling')")
  check('menu, reduced motion and film',menu)
  def paper():
   x.goto(base+'/papers.html')
@@ -77,9 +80,8 @@ with sync_playwright() as p:
    canvas.wait_for(state='visible')
    canvas.press('ArrowLeft');x.wait_for_timeout(260)
    assert canvas.evaluate("c=>c.width>300&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(n=>n>0)")
-   x.locator(f+' [data-surface]').click()
-   assert x.locator(f+' [data-surface]').get_attribute('aria-pressed')=='true'
-   x.locator(f+' [data-surface]').click()
+   assert not x.locator('[data-surface]').count()
+   assert x.locator(f+' .photo').first.evaluate("e=>getComputedStyle(e).backgroundColor==='rgb(0, 0, 0)'")
    x.locator(f+' select').select_option(index=1)
    x.locator(f+' .reset-cad').click()
    if id!='glasses': x.keyboard.press('Escape')
@@ -88,7 +90,7 @@ with sync_playwright() as p:
   if x.locator('#parts-viewer').is_visible():x.keyboard.press('Escape')
  def mounts():
   x.click('[data-mount=watch]');x.click('[data-pic=core]')
-  assert 'watch-core' in x.locator('#locket .photo .shown').get_attribute('src')
+  assert 'watch-core' in x.locator('#zen .photo .shown').get_attribute('src')
   x.click('#beanie .switches button:last-child')
   assert x.locator('#beanie .apart').is_visible()
  check('mounts and liner',mounts)

@@ -4,7 +4,8 @@
 
 GitHub Pages serves the repository root. Each public destination has a full HTML document, one canonical URL, page metadata and a structured graph. The sitemap lists the public documents. Legacy project routes direct readers to the corresponding EOS program.
 
-- `assets/sonne-home/atlas.css` and `atlas.js` provide shared navigation, transitions, the Earth and Ocean films, scroll events and motion preferences.
+- Run `python scripts/sync_navigation.py` after editing the static menu. Navigation styles live in `navigation.css`. The shared header, directory previews, Earth film and scrolling use `main.js`. Page transitions use `movement.js` and respect reduced motion.
+- `site.css` and `work.css` style the homepage. Other public pages use `atlas.css` and `atlas.js`. Aero Zen is served at `/devices/zen/`. Historic fit kit names and internal mesh identifiers remain unchanged to preserve download links.
 - `assets/sonne-home/product.js` renders each device on a transparent WebGL canvas. The product image remains available when rendering fails or WebGL is disabled.
 - `assets/sonne-home/cad.js` handles the parts viewer. Use `python scripts/device_models.py` with NumPy installed to rebuild the five additional meshes. The original glasses mesh is retained.
 - `devices/development/` and `releases/hardware/` describe bench studies and fit kits. The two wearable concepts still require engineering and fit validation.

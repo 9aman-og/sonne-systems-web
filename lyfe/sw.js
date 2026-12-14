@@ -2,26 +2,25 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-shell-15";
+const CACHE = "lyfe-shell-18";
 const SHELL = [
-  "../assets/sonne-home/app-motion.css?v=15",
   "./",
   "./index.html",
-  "../assets/sonne-home/movement.css?v=10",
-  "../assets/sonne-home/movement.js?v=10",
+  "../assets/sonne-home/movement.css?v=18",
+  "../assets/sonne-home/movement.js?v=18",
   "../assets/sonne-home/dusk.webp",
   "./styles.css?v=aero-core-14",
   "./supabase-config.js?v=aero-core-12",
   "./cloud.js?v=network-12",
   "./aero-core.js?v=lyfe-10",
   "./aero-knowledge.js?v=aero-core-10",
-  "./app.js?v=lyfe-14",
+  "./app.js?v=lyfe-18",
   "./desk.css?v=14",
-  "./desk.js?v=14",
+  "./desk.js?v=18",
   "../aero/workspace.js?v=12",
   "../assets/lyfe-aero.svg?v=14",
   "../assets/sonne-home/ridge.webp",
-  "./connect.html","./people.html","./network.js?v=14","./network.css?v=12","../assets/lyfe.svg?v=12",
+  "./connect.html","./people.html","./network.js?v=18","./network.css?v=12","../lyfe/lyfe.svg?v=18",
   "./connect.css?v=people10",
   "./identity.css?v=7",
   "./connect.js?v=people12",

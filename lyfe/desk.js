@@ -40,7 +40,7 @@ function deskNav(){
   const current=topSectionOf(state.view),chat=current==='sol';
   const items=[['today','Today','today'],['sol','Aero',''],['tracking','Tasks','tasks'],['library','Library','library'],['profile','Profile','profile']];
   const nav=items.map(([id,label,glyph])=>`<button data-action="nav" data-view="${id}" ${current===id?'aria-current="page"':''}>${glyph?deskIcon(glyph):deskMark}${label}</button>`).join('');
-  document.getElementById('nav').innerHTML=`<a class="desk-brand" href="/lyfe/"><img src="/assets/lyfe.svg?v=12" alt="" width="30" height="30">Lyfe</a><div class="desk-tabs">${nav}<a href="/lyfe/connect.html">${deskIcon('people')}Connect</a></div>`;
+  document.getElementById('nav').innerHTML=`<a class="desk-brand" href="/lyfe/"><img src="/lyfe/lyfe.svg?v=18" alt="" width="30" height="30">Lyfe</a><div class="desk-tabs">${nav}<a href="/lyfe/connect.html">${deskIcon('people')}Connect</a></div>`;
   document.title=(chat?'Aero':(items.find(i=>i[0]===current)?.[1]||'Today')+' | Lyfe')+' · Sonne Systems';
   document.body.classList.toggle('in-chat',chat);
 }
