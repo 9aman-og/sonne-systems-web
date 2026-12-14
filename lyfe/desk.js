@@ -1,6 +1,6 @@
 'use strict';
 const deskZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
-let deskDay='', deskWaiting=0;
+let deskDay='', deskDraft='', deskWaiting=0;
 const deskMark='<img src="/assets/lyfe-aero.svg?v=9" width="26" height="26" alt="">';
 const deskIcon=(name)=>{
   const paths={
@@ -53,7 +53,7 @@ function deskToday(){
   ${tasks.length?`<ul class="task-list">${tasks.slice(0,8).map(t=>taskRow(t)).join('')}</ul>${tasks.length>8?'<button data-action="nav" data-view="tasks">Show all tasks →</button>':''}`:'<p class="desk-hint">No open tasks for this day.</p>'}</section>
   <section><div class="desk-row"><h2>Recent notes</h2><button data-action="nav" data-view="notes">Library ↗</button></div>
   ${notes.map(n=>`<button class="desk-entry" data-action="open-note" data-id="${esc(n.id)}">${deskIcon('note')}<strong>${esc(n.title||snippet(n.body)||'Untitled')}</strong><small>${new Date(n.updatedAt||n.createdAt).toLocaleDateString('en',{day:'numeric',month:'short'})}</small></button>`).join('')||'<button class="desk-entry" data-action="new-pad" data-kind="notes">＋ Write your first note</button>'}</section>
-  ${gmailRailHtml()}
+  ${window.LyfeCloud?.gmailToken?gmailRailHtml():'<button class="desk-entry inbox-link" data-action="settings">'+deskIcon('import')+'Connect Gmail <small>Settings ↗</small></button>'}
   </div><div><section>${deskWeek()}<p class="desk-hint">${scheduled.length?done+' of '+scheduled.length+' scheduled tasks completed':'Nothing scheduled for this date'}</p></section>
   <section><div class="desk-row"><h2>Projects</h2><button data-action="new-project">＋ New</button></div>
   ${projects.slice(0,4).map(p=>`<button class="desk-entry" data-action="nav" data-view="projects">${deskIcon('memory')}<strong>${esc(p.name)}</strong><small>${data.tasks.filter(t=>t.projectId===p.id&&t.status!=='done').length} open</small></button>`).join('')||'<p class="desk-hint">Group related tasks in a project.</p>'}
@@ -67,7 +67,11 @@ function deskArt(){
   }).join('')+'</svg>';
 }
 function deskChat(){
-  const d=state.data,log=d.chat.map(bubbleHtml).join(''),provider=d.settings.provider||'auto';
+  const d=state.data;
+  const intro=['I’m Aero.','I use the Lyfe context you allow and preview changes before they happen.','Ask what matters now, or show me a workflow you repeat.'];
+  const hasOldIntro=intro.every((line,i)=>d.chat[i]?.role==='sol'&&d.chat[i].text===line);
+  const log=d.chat.slice(hasOldIntro?intro.length:0).map(bubbleHtml).join('');
+  const provider=d.settings.provider||'auto';
   return `<div class="desk-chat ${log?'has-chat':''}"><div class="desk-row chat-top">
     <div class="desk-label">${deskMark}Aero</div><div class="chat-options">
     <button aria-label="Chat history" data-desk="threads">${deskIcon('clock')}<span>History</span></button><button aria-label="New chat" data-desk="fresh">${deskIcon('add')}<span>New chat</span></button><button data-desk="options" aria-label="Chat tools">•••</button></div></div>
@@ -92,7 +96,12 @@ function deskChat(){
 function deskPlan(text,context){
   if(!RexAero.acceptsPlannerRequest(text))return false;
   const now=Date.now(), policy=state.data.settings.aeroSources||{};
-  const records=policy.today===false||policy.tracking===false?[]:state.data.tasks.map(t=>({...t,type:'task',due:t.due&&t.dueTime?new Date(taskDueMs(t)).toISOString():t.due}));
+  if(policy.today===false&&/^(?:\/plan|(?:help me )?plan |what.+(?:next|agenda|calendar))/i.test(text)){
+    pushChat('user',text);
+    pushChat('sol','Today is turned off. Open Sources and enable Today to plan from your tasks.');
+    return true;
+  }
+  const records=policy.today===false?[]:state.data.tasks.map(t=>({...t,type:'task',due:t.due&&t.dueTime?new Date(taskDueMs(t)).toISOString():t.due}));
   const memories=RexAero.rankMemory(text,context.memories.map(m=>({id:m.id,title:m.claim,body:'',tags:[],kind:m.type,enabled:true,confidence:m.confidence,importance:.5,updatedAt:new Date(m.updatedAt||now).toISOString()})));
   const result=RexAero.plannerReply({question:text,now:new Date(now).toISOString(),timezone:deskZone,context:{records,calendar:[],memories}},now);
   const actions=result.actions.map(a=>{
@@ -146,7 +155,7 @@ async function deskImport(file){
       if(r.type==='task'){
         const timed=typeof r.due==='string'&&r.due.includes('T')&&Number.isFinite(Date.parse(r.due))?new Date(r.due):null;
         state.data.tasks.push({...common,title:r.title,due:timed?isoOf(timed):validDate(r.due),dueTime:timed?timed.toTimeString().slice(0,5):'',projectId:r.projectId||null,notes:r.body||'',status:done?'done':'open',area:'Personal',priority:'Medium',completedAt:done?now:null});
-      }else if(r.type==='project')state.data.projects.push({...common,name:r.title,description:r.body,area:'Work',status:done?'completed':'active'});
+      }else if(r.type==='project')state.data.projects.push({...common,name:r.title,description:r.body,area:'Work',status:done?'completed':'active',progress:done?100:0,targetDate:null});
       else state.data.notes.unshift({...common,title:r.title,body:r.body||'',tags:r.tags||[],pinned:false});
     }
     if(save(false,true)){closeModal();render();toast('Added to Lyfe')}else{state.data=loadData();toast('Could not import. Check available space or reload.');}
@@ -161,10 +170,14 @@ document.addEventListener('click',e=>{
     case 'threads':deskHistory();break;
     case 'fresh':case 'restore':{
       if(deskWaiting)return toast('Wait for the current reply.');
+      const input=document.getElementById('sol-input');
+      if(input?.value.trim())return toast('Send or clear the draft before switching chats.');
       const threads=d.threads||=[];
       const next=Number.isInteger(index)?threads.splice(index,1)[0]:[];
       if(d.chat.length)threads.unshift(d.chat);
-      d.chat=next||[];save(false,true);closeModal();render();break;
+      d.chat=next||[];
+      if(!save(false,true)){state.data=loadData();toast('Could not switch chats. Check available space or reload.')}
+      closeModal();render();break;
     }
     case 'forget':
       confirmDialog('Delete this saved conversation?',()=>{d.threads.splice(index,1);save(false,true);deskHistory()},'Delete');break;

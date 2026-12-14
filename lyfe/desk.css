@@ -120,6 +120,9 @@ html:root[data-theme] #app #main.internal-view{padding-bottom:calc(94px + var(--
 #app .desk-intro h1{font-size:clamp(28px,8vw,38px)}
 #app .desk-chat .bubble{max-width:91%;font-size:15px}
 }
+#app .desk-columns section.home-gmail{padding:20px;border:1px solid var(--hair-soft);margin-top:16px}
+#app .desk-day .inbox-link{color:var(--ink-2);margin-top:8px}
+#app .desk-day .desk-entry{justify-content:flex-start}
 @media(max-height:680px){.air{max-height:10vh}.desk-chat{min-height:360px}.desk-intro .air{display:none}.desk-chat:not(.has-chat) .desk-compose{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html:root[data-theme] #app #sidebar,html:root[data-theme] #app #sidebar #nav{flex-wrap:nowrap}

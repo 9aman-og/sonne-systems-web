@@ -3230,6 +3230,8 @@ setInterval(() => {
 function render() {
   renderNav();
   const main = document.getElementById("main");
+  const pendingDraft = document.getElementById("sol-input");
+  if (pendingDraft) deskDraft = pendingDraft.value;
   main.classList.toggle("internal-view", !["today", "sol"].includes(state.view));
   main.dataset.view = state.view;
   let html = "";
@@ -3269,6 +3271,7 @@ function render() {
   if (state.view === "sol") {
     scrollChat();
     const inp = document.getElementById("sol-input");
+    if (inp) inp.value = deskDraft;
     if (inp && matchMedia("(pointer:fine)").matches) inp.focus({preventScroll:true});
   }
 }
@@ -3871,7 +3874,7 @@ document.addEventListener("submit", (e) => {
       const button = f.querySelector("button[type=submit]");
       if (button) { button.disabled = true; button.textContent = "Checking..."; }
       setAuthError("");
-      LyfeCloud.verifyEmailOtp(email, token).then(() => enterCloud()).catch(error => {
+      LyfeCloud.verifyEmailOtp(email, token).then(() => booted ? location.reload() : enterCloud()).catch(error => {
         const message = error && error.message ? error.message : "That code could not be verified";
         setAuthError(message);
         toast(message);
@@ -4239,20 +4242,12 @@ document.addEventListener("keydown", (e) => {
     cmdMove(e.key === "ArrowDown" ? 1 : -1);
     return;
   }
-  // the Wander card lives on Today; ← → flips places when focus is not in a field
-  if (state.view === "today" && (e.key === "ArrowRight" || e.key === "ArrowLeft") &&
-      !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const ae = document.activeElement;
-    const typing = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable);
-    if (!typing && !document.querySelector("#modal-root .overlay")) {
-      e.preventDefault();
-      let next = state.wanderIndex;
-      while (PLACES.length > 1 && next === state.wanderIndex) next = Math.floor(Math.random() * PLACES.length);
-      state.wanderIndex = next;
-      state.factIndex = Math.floor(Math.random() * FACTS.length);
-      sfxClick("chip");
-      render();
-    }
+  if (state.view === "today" && e.target.matches(".desk-dates [data-day]") &&
+      ["ArrowLeft", "ArrowRight"].includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    deskDay = addDaysISO(e.target.dataset.day, e.key === "ArrowLeft" ? -1 : 1);
+    render();
+    document.querySelector('.desk-dates [aria-pressed="true"]')?.focus({preventScroll:true});
     return;
   }
   if (e.key === "Escape" && document.querySelector("#modal-root .overlay")) {

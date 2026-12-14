@@ -2,7 +2,7 @@
    HTML is network-first (always fresh when online); versioned assets cache-first. */
 "use strict";
 
-const CACHE = "lyfe-studio-9";
+const CACHE = "lyfe-studio-10";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,18 +12,18 @@ const SHELL = [
   "./styles.css?v=aero-core-14",
   "./supabase-config.js?v=aero-core-12",
   "./cloud.js?v=aero-core-12",
-  "./aero-core.js?v=lyfe-9",
+  "./aero-core.js?v=lyfe-10",
   "./aero-knowledge.js?v=aero-core-10",
-  "./app.js?v=lyfe-9",
-  "./desk.css?v=9",
-  "./desk.js?v=9",
+  "./app.js?v=lyfe-10",
+  "./desk.css?v=10",
+  "./desk.js?v=10",
   "../aero/rexzen.js?v=9",
   "../assets/lyfe-aero.svg?v=9",
   "../assets/sonne-home/ridge.webp",
   "./connect.html",
-  "./connect.css?v=people9",
+  "./connect.css?v=people10",
   "./identity.css?v=7",
-  "./connect.js?v=people9",
+  "./connect.js?v=people10",
   "../assets/lyfe.svg",
   "../assets/sonne-home/geist.woff2",
   "../assets/sonne-home/orbit.webp",
@@ -36,8 +36,8 @@ const SHELL = [
   "../assets/lyfe-aero.svg",
   "../assets/lyfe_logo.png",
   "./manifest.webmanifest",
-  "./icon-192.png?v=lyfe-9",
-  "./favicon-32.png?v=lyfe-9",
+  "./icon-192.png?v=lyfe-10",
+  "./favicon-32.png?v=lyfe-10",
   "./icon-192.png",
   "./icon-512.png",
 ];

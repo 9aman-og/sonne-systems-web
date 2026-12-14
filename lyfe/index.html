@@ -34,8 +34,8 @@
   });
 })();
 </script>
-<link rel="icon" type="image/png" href="/lyfe/favicon-32.png?v=lyfe-9">
-<link rel="icon" type="image/png" sizes="192x192" href="/lyfe/icon-192.png?v=lyfe-9">
+<link rel="icon" type="image/png" href="/lyfe/favicon-32.png?v=lyfe-10">
+<link rel="icon" type="image/png" sizes="192x192" href="/lyfe/icon-192.png?v=lyfe-10">
 
 <!-- installable Android / PWA -->
 <link rel="manifest" href="/lyfe/manifest.webmanifest">
@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lyfe">
-<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-9">
+<link rel="apple-touch-icon" href="/lyfe/icon-192.png?v=lyfe-10">
 
 <!-- warm up the photo pipes so Wander and the daily calm land faster -->
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
@@ -52,7 +52,7 @@
 <link rel="dns-prefetch" href="https://picsum.photos">
 <link rel="stylesheet" href="/lyfe/styles.css?v=aero-core-14">
 <link rel="stylesheet" href="/lyfe/identity.css?v=7">
-<link rel="stylesheet" href="/lyfe/desk.css?v=9">
+<link rel="stylesheet" href="/lyfe/desk.css?v=10">
 <script>try{if(sessionStorage.getItem("sonne-enter")===location.pathname){document.documentElement.classList.add("arrive");sessionStorage.removeItem("sonne-enter")}}catch{}</script>
 <link rel="stylesheet" href="/assets/sonne-home/movement.css?v=10">
 <script defer src="/assets/sonne-home/movement.js?v=10"></script>
@@ -124,17 +124,17 @@
 <div id="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="/lyfe/supabase-config.js?v=aero-core-12"></script>
 <script src="/lyfe/cloud.js?v=aero-core-12"></script>
-<script src="/lyfe/aero-core.js?v=lyfe-9"></script>
+<script src="/lyfe/aero-core.js?v=lyfe-10"></script>
 <script src="/lyfe/aero-knowledge.js?v=aero-core-10"></script>
 <script src="/aero/rexzen.js?v=9"></script>
-<script src="/lyfe/desk.js?v=9"></script>
-<script src="/lyfe/app.js?v=lyfe-9"></script>
+<script src="/lyfe/desk.js?v=10"></script>
+<script src="/lyfe/app.js?v=lyfe-10"></script>
 <script>
 /* register the service worker so Lyfe installs + runs offline on Android.
    only over http/https (not file://). */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js?v=lyfe-9").catch(function () { /* offline install optional */ });
+    navigator.serviceWorker.register("sw.js?v=lyfe-10").catch(function () { /* offline install optional */ });
   });
 }
 </script>
